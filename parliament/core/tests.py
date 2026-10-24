@@ -1,8 +1,16 @@
+import ast
 import datetime
+import gettext
+import os
+import re
 
-from django.test import TestCase
+from django.conf import settings
+from django.test import SimpleTestCase, TestCase
+from django.utils import translation
 
-from parliament.core.models import SittingDay
+from parliament.core.models import Session, SittingDay
+from parliament.formats.en import formats as en_formats
+from parliament.formats.fr import formats as fr_formats
 from parliament.core.views import next_sitting_context
 
 
@@ -47,3 +55,71 @@ class NextSittingContextTest(TestCase):
         self.assertIsNone(c['next_sitting'])
         self.assertFalse(c['sitting_today'])
         self.assertFalse(c['next_sitting_far'])
+
+    def test_when_in_french(self):
+        with translation.override('fr'):
+            self.assertEqual(SittingDay(date=datetime.date(2026, 9, 28)).when(datetime.date(2026, 9, 26)), 'le lundi')
+            self.assertEqual(SittingDay(date=datetime.date(2026, 10, 5)).when(datetime.date(2026, 9, 26)), 'le lundi 5 octobre')
+
+
+class FrenchTranslationTest(SimpleTestCase):
+
+    po_path = os.path.join(settings.LOCALE_PATHS[0], 'fr', 'LC_MESSAGES', 'django.po')
+
+    def _po_catalog(self):
+        """The .po's entries keyed like GNUTranslations._catalog, plus the fuzzy keys."""
+        with open(self.po_path, encoding='utf-8') as f:
+            entries = f.read().split('\n\n')[1:]  # skip the header
+        catalog, fuzzy = {}, set()
+        for entry in entries:
+            lines = entry.split('\n')
+            fields, field = {}, None
+            for line in lines:
+                if line.startswith('"'):
+                    fields[field] += ast.literal_eval(line)
+                elif line and not line.startswith('#'):
+                    field, value = line.split(' ', 1)
+                    fields[field] = ast.literal_eval(value)
+            key = fields.get('msgctxt', '') + '\x04' + fields['msgid'] if 'msgctxt' in fields else fields['msgid']
+            if any(l.startswith('#,') and 'fuzzy' in l for l in lines):
+                fuzzy.add(key)
+            if 'msgid_plural' in fields:
+                for field, value in fields.items():
+                    if field.startswith('msgstr['):
+                        catalog[(key, int(field[7:-1]))] = value
+            else:
+                catalog[key] = fields['msgstr']
+        return catalog, fuzzy
+
+    def test_po_fully_translated(self):
+        catalog, fuzzy = self._po_catalog()
+        self.assertEqual(fuzzy, set())
+        self.assertEqual([k for k, v in catalog.items() if not v], [])
+
+    def test_mo_compiled_from_current_po(self):
+        with open(self.po_path.replace('.po', '.mo'), 'rb') as f:
+            mo_catalog = gettext.GNUTranslations(f)._catalog
+        mo_catalog.pop('')  # header
+        self.assertEqual(self._po_catalog()[0], mo_catalog, "Run compilemessages")
+
+    def test_format_modules_match(self):
+        names = lambda m: {n for n in dir(m) if n.isupper()}
+        self.assertEqual(names(en_formats), names(fr_formats) - {'TIME_FORMAT'})
+
+    def test_code_uses_defined_formats(self):
+        # Django renders an unknown format name as a literal format string
+        defined = {n for n in dir(en_formats) if n.isupper()} | {'DATE_FORMAT', 'TIME_FORMAT'}
+        for root, dirs, files in os.walk(settings.PROJ_ROOT):
+            dirs[:] = [d for d in dirs if d not in ('static', 'locale')]
+            for name in files:
+                if not name.endswith(('.html', '.inc', '.txt', '.mjml', '.py')):
+                    continue
+                with open(os.path.join(root, name), encoding='utf-8') as f:
+                    for used in re.findall(r'[\'"]([A-Z_]+_FORMAT)[\'"]', f.read()):
+                        self.assertIn(used, defined, os.path.join(root, name))
+
+    def test_session_name(self):
+        session = Session(name='45th Parliament, 1st session', parliamentnum=45, sessnum=1)
+        self.assertEqual(str(session), '45th Parliament, 1st session')
+        with translation.override('fr'):
+            self.assertEqual(str(session), '45e législature, 1re session')

@@ -1,4 +1,4 @@
 {% extends "politicians/electedmember_list.html" %}
 
-{% block breadcrumbs %}<li><a href="{% url "politicians" %}">MPs</a></li> <li>Former</li>{% endblock %}
+{% load i18n %}{% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> <li>{% trans "Former" %}</li>{% endblock %}
 {% block formerlink %}{% endblock %}

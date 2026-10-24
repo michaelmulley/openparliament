@@ -5,6 +5,7 @@ import string
 from django.conf import settings
 from django.db import models
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from parliament.core.models import Session
 from parliament.core.parsetools import slugify
@@ -81,7 +82,7 @@ class Committee(models.Model):
         if 'committee' in self.name_en.lower():
             return self.name
         else:
-            return self.name + ' Committee'
+            return _('%s Committee') % self.name
 
     def to_api_dict(self, representation):
         d = dict(
@@ -146,7 +147,7 @@ class CommitteeActivity(models.Model):
 
     @property
     def type(self):
-        return 'Study' if self.study else 'Activity'
+        return _('Study') if self.study else _('Activity')
 
     class Meta:
         verbose_name_plural = 'Committee activities'

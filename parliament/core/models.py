@@ -11,8 +11,11 @@ from django.core.files.base import ContentFile
 from django.urls import reverse
 from django.db import models
 from django.template.defaultfilters import slugify
-from django.utils import dateformat
+from django.contrib.humanize.templatetags.humanize import ordinal
+from django.utils import formats
+from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 
 import lxml.etree
 import lxml.html
@@ -567,7 +570,18 @@ class Session(models.Model):
         ordering = ('-start',)
 
     def __str__(self):
-        return self.name
+        if not (self.parliamentnum and self.sessnum):
+            # Not filled in yet, e.g. a session just added in the admin
+            return self.name
+        # self.name is in English; build a translated name from the numbers
+        session_names = {
+            1: _('%(parliament)s Parliament, 1st session'),
+            2: _('%(parliament)s Parliament, 2nd session'),
+            3: _('%(parliament)s Parliament, 3rd session'),
+            4: _('%(parliament)s Parliament, 4th session'),
+        }
+        # French ordinals come back as 45<sup>e</sup>
+        return session_names[self.sessnum] % {'parliament': strip_tags(ordinal(self.parliamentnum))}
         
     def has_votes(self):
         return bool(self.votequestion_set.all().count())
@@ -800,19 +814,19 @@ class SittingDay(models.Model):
         return (self.date - today).days
 
     def when(self, today=None):
-        """An English phrase locating the sitting relative to today:
+        """A phrase locating the sitting relative to today:
         'today', 'tomorrow', 'on Thursday', or 'on Monday, September 21st'."""
         if today is None:
             today = datetime.date.today()
         days_away = self.days_away(today)
         if days_away == 0:
-            return 'today'
+            return _('today')
         if days_away == 1:
-            return 'tomorrow'
+            return _('tomorrow')
         if 1 < days_away < 7:
-            return 'on ' + dateformat.format(self.date, 'l')
-        fmt = 'l, F jS' if self.date.year == today.year else 'l, F jS, Y'
-        return 'on ' + dateformat.format(self.date, fmt)
+            return _('on %s') % formats.date_format(self.date, 'l')
+        fmt = 'WEEKDAY_MONTH_DAY_FORMAT' if self.date.year == today.year else 'WEEKDAY_DATE_FORMAT'
+        return _('on %s') % formats.date_format(self.date, fmt)
 
 class SiteNews(models.Model):
     """Entries for the semi-blog on the openparliament homepage."""

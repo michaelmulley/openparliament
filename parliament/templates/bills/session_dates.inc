@@ -1,0 +1,1 @@
+{% load i18n %}<p>{% with start=session.start|date:"LONG_DATE_FORMAT" end=session.end|date:"LONG_DATE_FORMAT" %}{% if session.end %}{% blocktrans %}This session began on {{ start }} and ended on {{ end }}.{% endblocktrans %}{% else %}{% blocktrans %}This session began on {{ start }}.{% endblocktrans %}{% endif %}{% endwith %}</p>

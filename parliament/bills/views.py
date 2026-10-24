@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404
 from django.template import loader
 from django.template.defaultfilters import date as format_date
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 from django.views.decorators.vary import vary_on_headers
 
 from parliament.bills.models import Bill, VoteQuestion, MemberVote
@@ -98,7 +99,7 @@ class BillDetailView(ModelDetailView):
             'votequestions': bill.votequestion_set.all().order_by('-date', '-number'),
             'allow_single_page': True,
             'tab': tab,
-            'title': ('Bill %s' % bill.number) + (' (Historical)' if bill.session.end else ''),
+            'title': (_('Bill %s (Historical)') if bill.session.end else _('Bill %s')) % bill.number,
             'statements_full_date': True,
             'statements_context_link': tab == 'mentions',
             'similar_bills': bill.similar_bills.all().order_by('-session_id', '-introduced')[:8],
@@ -168,7 +169,7 @@ class BillListView(ModelListView):
             'session_list': sessions,
             'votes': votes,
             'session': sessions[0],
-            'title': 'Bills & Votes',
+            'title': _('Bills & Votes'),
             'recently_debated': recently_debated,
         }
 
@@ -192,7 +193,7 @@ class BillSessionListView(ModelListView):
             'object_list': bills,
             'session': session,
             'votes': votes,
-            'title': 'Bills for the %s' % session
+            'title': _('Bills for the %s') % session
         }
         return HttpResponse(t.render(c, request))
 bills_for_session = BillSessionListView.as_view()
@@ -244,7 +245,7 @@ class VoteListView(ModelListView):
         c = {
             'object_list': self.get_qs(request).filter(session=session),
             'session': session,
-            'title': 'Votes for the %s' % session
+            'title': _('Votes for the %s') % session
         }
         return HttpResponse(t.render(c, request))
 votes_for_session = VoteListView.as_view()

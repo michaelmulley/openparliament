@@ -1,16 +1,16 @@
 {% extends "politicians/base.html" %}
-{% load highlighting ours %}
+{% load highlighting ours i18n %}
 {% block headextra %}
 {% if member.current %}
-<link rel="alternate" type="application/rss+xml" title="{{ pol.name }}: Statements in the House of Commons" href="{% url "politician_statement_feed" pol_id=pol.id %}">
-<link rel="alternate" type="application/rss+xml" title="{{ pol.name }}: Recent Activity" href="{% url "politician_activity_feed" pol_id=pol.id %}">
+<link rel="alternate" type="application/rss+xml" title="{% blocktrans with name=pol.name %}{{ name }}: Statements in the House of Commons{% endblocktrans %}" href="{% url "politician_statement_feed" pol_id=pol.id %}">
+<link rel="alternate" type="application/rss+xml" title="{% blocktrans with name=pol.name %}{{ name }}: Recent Activity{% endblocktrans %}" href="{% url "politician_activity_feed" pol_id=pol.id %}">
 {% endif %}
-	<meta name="description" content="Search through {{ pol.name }}'s recent activity, votes, and speeches in the House.">
+	<meta name="description" content="{% blocktrans with name=pol.name %}Search through {{ name }}'s recent activity, votes, and speeches in the House.{% endblocktrans %}">
 {% endblock headextra %}
 {% block contentclass %}politician wide-context-col{% endblock %}
 {% block contentdiv %} itemscope itemtype="http://schema.org/Person"{% endblock %}
-{% block pagetitle %}{{ pol }}{% if member.current %}, {{ member.party.short_name }} MP for {{ member.riding.name }}{% endif %}{% endblock %}
-{% block breadcrumbs %}<li><a href="{% url "politicians" %}">MPs</a></li> {% if not member.current %}<li><a href="{% url "former_mps" %}">Former</a></li> <li><a href="{% url "former_mps" %}#{{ member.riding.province }}">{% else %}<li><a href="{% url "politicians" %}#{{ member.riding.province }}">{% endif %}{{ member.riding.province|expand_province }}</a></li> <li>{{ pol.name}}</li>{% endblock %}
+{% block pagetitle %}{{ pol }}{% if member.current %}, {% blocktrans with party=member.party.short_name riding=member.riding.name mp=pol|mp_title %}{{ party }} {{ mp }} for {{ riding }}{% endblocktrans %}{% endif %}{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> {% if not member.current %}<li><a href="{% url "former_mps" %}">{% trans "Former" %}</a></li> <li><a href="{% url "former_mps" %}#{{ member.riding.province }}">{% else %}<li><a href="{% url "politicians" %}#{{ member.riding.province }}">{% endif %}{{ member.riding.province|expand_province }}</a></li> <li>{{ pol.name}}</li>{% endblock %}
 
 {% block pageheading_override %}
 <div class="row align-right">
@@ -22,47 +22,47 @@
 <div class="row">
 <div class="context-col">
     {% if pol.headshot %}
-        <div class="headshot"><img class="headshot" src="{{ pol.headshot.url }}" itemprop="image" alt=""><span>House of Commons photo</span></div>
+        <div class="headshot"><img class="headshot" src="{{ pol.headshot.url }}" itemprop="image" alt=""><span>{% trans "House of Commons photo" %}</span></div>
     {% endif %}
     {% if member.current %}
-        <h3>Track {{ pol.name_given }}</h3>
+        <h3>{% blocktrans with name=pol.name_given %}Track {{ name }}{% endblocktrans %}</h3>
         <ul class="bulleted">
-            <li><a href="{% url "alerts_pol_signup" %}?politician={{ pol.id }}">Get e-mail</a> whenever {{ pol|heshe|lower }} speaks in House debates</li>
-            <li>Subscribe to feeds (<a href="/about/rss/">learn more</a>) of <a href="{% url "politician_activity_feed" pol_id=pol.id %}" class="feed">recent activity</a> or <a href="{% url "politician_statement_feed" pol_id=pol.id %}" class="feed">statements in the House</a></li>
+            {% url "alerts_pol_signup" as signup_url %}<li>{% blocktrans with pol_id=pol.id heshe=pol|heshe|lower %}<a href="{{ signup_url }}?politician={{ pol_id }}">Get e-mail</a> whenever {{ heshe }} speaks in House debates{% endblocktrans %}</li>
+            {% url "politician_activity_feed" pol_id=pol.id as activity_feed_url %}{% url "politician_statement_feed" pol_id=pol.id as statement_feed_url %}<li>{% blocktrans trimmed %}Subscribe to feeds (<a href="/about/rss/">learn more</a>) of <a href="{{ activity_feed_url }}" class="feed">recent activity</a> or <a href="{{ statement_feed_url }}" class="feed">statements in the House</a>{% endblocktrans %}</li>
         </ul>
     {% endif %}   
 
     {% with pol.info as info %}
 
     {% if member.current and info.email %}
-    <h3>Your Say</h3>
+    <h3>{% trans "Your Say" %}</h3>
     <ul class="bulleted">
-        <li><a href="./contact/">Contact {{ pol.name_given }}</a></li>
+        <li><a href="./contact/">{% blocktrans with name=pol.name_given %}Contact {{ name }}{% endblocktrans %}</a></li>
     </ul>
     {% endif %}
 
     {% if not show_statements %}
-    <h3>In Parliament</h3>
+    <h3>{% trans "In Parliament" %}</h3>
     <ul class="bulleted">
-    	<li><a href="/search/?q=MP%3A%20%22{{ pol.identifier|urlencode }}%22%20Type%3A%20%22debate%22&amp;sort=date+desc">Speeches</a> in House debates</li>
+    	<li><a href="/search/?q=MP%3A%20%22{{ pol.identifier|urlencode }}%22%20Type%3A%20%22debate%22&amp;sort=date+desc">{% trans "Speeches" %}</a> {% trans "in House debates" %}</li>
     </ul>
     {% endif %}
 
 
 	{% if member.current %}
-    <h3>Elsewhere</h3>
+    <h3>{% trans "Elsewhere" %}</h3>
     <ul class="bulleted">
-        {% if info.web_site %}<li><a href="{{ info.web_site }}">{{ pol|hisher }} site</a></li>{% endif %}
-        {% if pol.parlpage %}<li>On the <a href="{{ pol.parlpage }}">Parliament</a> site</li>{% endif %}
-        {% if info.twitter %}<li><a href="http://twitter.com/{{ info.twitter }}">Twitter</a> (and Twitter messages <a href="http://twitter.com/search?q=%40{{ info.twitter }}">to {{ pol|himher|lower }}</a>)</li>{% endif %}
+        {% if info.web_site %}<li><a href="{{ info.web_site }}">{% blocktrans with hisher=pol|hisher %}{{ hisher }} site{% endblocktrans %}</a></li>{% endif %}
+        {% if pol.parlpage %}<li>{% blocktrans with url=pol.parlpage %}On the <a href="{{ url }}">Parliament</a> site{% endblocktrans %}</li>{% endif %}
+        {% if info.twitter %}<li>{% blocktrans with twitter=info.twitter himher=pol|himher|lower %}<a href="http://twitter.com/{{ twitter }}">Twitter</a> (and Twitter messages <a href="http://twitter.com/search?q=%40{{ twitter }}">to {{ himher }}</a>){% endblocktrans %}</li>{% endif %}
         {% if info.wikipedia_id %}<li><a href="http://en.wikipedia.org/wiki/index.html?curid={{ info.wikipedia_id }}">Wikipedia</a></li>{% endif %}
     </ul>
     {% endif %}
 
     {% if info.favourite_word %}
-    <h3>Crucial Fact</h3>
+    <h3>{% trans "Crucial Fact" %}</h3>
     <ul class="bulleted">
-        <li>{{ pol|hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> {% if member.current %}is{% else %}was{% endif %} <strong>{{ info.favourite_word }}</strong>.</li>
+        <li>{% with hisher=pol|hisher word=info.favourite_word %}{% if member.current %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> is <strong>{{ word }}</strong>.{% endblocktrans %}{% else %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> was <strong>{{ word }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</li>
     </ul>
     {% endif %}
 
@@ -70,11 +70,11 @@
 </div>
 <div class="main-col">
     {% if member %}
-        <h2>{% if not member.current %}Last in Parliament {{ member.end_date|date:"F Y"}}, as {% endif %}<span itemprop="affiliation" itemscope itemtype="http://schema.org/Organization"><span itemprop="name">{{ member.party.short_name }}</span></span> <span {% if member.current %} itemprop="jobTitle"{% endif %}>MP for {{ member.riding }}</span></h2>
+        <h2>{% if not member.current %}{% blocktrans with end=member.end_date|date:"F Y" %}Last in Parliament {{ end }}, as{% endblocktrans %} {% endif %}<span itemprop="affiliation" itemscope itemtype="http://schema.org/Organization"><span itemprop="name">{{ member.party.short_name }}</span></span> <span {% if member.current %} itemprop="jobTitle"{% endif %}>{% blocktrans with riding=member.riding mp=pol|mp_title %}{{ mp }} for {{ riding }}{% endblocktrans %}</span></h2>
     {% endif %}
 
     {% with pol.latest_candidate as candidate %}{% if candidate %}
-        <p><strong>{% if candidate.elected %}Won{% else %}Lost{% endif %}</strong> {{ pol|hisher|lower }} last election, {% if candidate.election.byelection %}a byelection {% endif %}in {{ candidate.election.date|date:"Y" }}, with {{ candidate.votepercent|floatformat:"0" }}% of the vote.</p>
+        <p>{% with hisher=pol|hisher:"f"|lower year=candidate.election.date|date:"Y" percent=candidate.votepercent|floatformat:"0" %}{% if candidate.elected %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% else %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% endif %}{% endwith %}</p>
     {% endif %}{% endwith %}
 
     {% include "search/searchbox.inc" with placeholder=search_placeholder prepend_filter="MP" prepend_value=pol.identifier %}
@@ -113,7 +113,7 @@
     {% endif %}
 
     {% else %}{# else show_statements #}
-    <h2>Statements in the House</h2>
+    <h2>{% trans "Statements in the House" %}</h2>
     <div id="paginated_wrapped">
         <div id="paginated">
         {% include "hansards/statement_page_politician_view.inc" %}

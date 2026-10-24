@@ -1,27 +1,27 @@
 {% extends "base.html" %}
-{% load static compress %}
-{% block breadcrumbs %}{{ block.super }}Search{% endblock %}
-{% block pagetitle %}Search: {{ query }}{% endblock %}
+{% load static compress i18n %}
+{% block breadcrumbs %}{{ block.super }}{% trans "Search" %}{% endblock %}
+{% block pagetitle %}{% blocktrans %}Search: {{ query }}{% endblocktrans %}{% endblock %}
 {% block pageheading_override %}{% endblock %}
 {% block content %}
 <div class="row align-right">
 	<div class="main-col" id="main_search_controls">
 		<noscript>
 			<form method="get" action="."><div>
-				<input type="text" id="page_searchbox" name="q" value="{{ query }}"><input type="submit" class="btn" id="searchbutton" value="Search">
+				<input type="text" id="page_searchbox" name="q" value="{{ query }}"><input type="submit" class="btn" id="searchbutton" value="{% trans "Search" %}">
 			</div></form>
 		</noscript>
 		<div id="visual_search"></div>
-		<p class="search_options jsonly">Refine by <a data-add-facet="MP">MP</a>, <a data-add-facet="Party">party</a>, <a data-add-facet="Committee">committee</a>, <a data-add-facet="Province">province</a>, or <a data-add-facet="Type">result type</a>.</p>
+		<p class="search_options jsonly">{% blocktrans trimmed %}Refine by <a data-add-facet="MP">MP</a>, <a data-add-facet="Party">party</a>, <a data-add-facet="Committee">committee</a>, <a data-add-facet="Province">province</a>, or <a data-add-facet="Type">result type</a>.{% endblocktrans %}</p>
 	</div>
 </div>
 <div class="row">
 	<div class="context-col">
-		<ul class="accordion" id="search_leftbar_toggler"><li class="accordion-item"><a class="accordion-title">Tools</a></li></ul>
+		<ul class="accordion" id="search_leftbar_toggler"><li class="accordion-item"><a class="accordion-title">{% trans "Tools" %}</a></li></ul>
 		<div id="search_leftbar">
 			<div id="add_alert" style="display:none;padding-bottom: 20px;">
-				<p><strong>Get email</strong> when new items match this search:</p> 
-				<div style="text-align: center"><button class="button" type="button">Create an alert</button></div>
+				<p>{% blocktrans %}<strong>Get email</strong> when new items match this search:{% endblocktrans %}</p> 
+				<div style="text-align: center"><button class="button" type="button">{% trans "Create an alert" %}</button></div>
 			</div>
 		</div>
 	</div>

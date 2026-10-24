@@ -1,9 +1,9 @@
 {% extends "bills/base.html" %}
-{% load ours %}
-{% block breadcrumbs %}{{ block.super }}<li><a href="{% url "bills" %}">Bills</a></li>
-<li><a href="{% url "bills_for_session" session_id=session.id %}">{{ session }}</a></li> <li>Votes</li>{% endblock %}
+{% load ours i18n %}
+{% block breadcrumbs %}{{ block.super }}<li><a href="{% url "bills" %}">{% trans "Bills" %}</a></li>
+<li><a href="{% url "bills_for_session" session_id=session.id %}">{{ session }}</a></li> <li>{% trans "Votes" %}</li>{% endblock %}
 {% block content %}
-<div class="row align-right"><div class="main-col"><p>This session began on {{ session.start|date:"F jS, Y" }}{% if session.end %} and ended on {{ session.end|date:"F jS, Y" }}{% endif %}.</p></div></div>
+<div class="row align-right"><div class="main-col">{% include "bills/session_dates.inc" %}</div></div>
 
 {% regroup object_list by date.month as months %}
 {% for month in months %}

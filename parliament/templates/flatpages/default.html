@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block navlinks_about %}class="active"{% endblock %}
-{% block breadcrumbs %}<li>About</li>{% endblock %}
+{% load i18n %}{% block breadcrumbs %}<li>{% trans "About" %}</li>{% endblock %}
 {% block pagetitle %}{{ flatpage.title }}{% endblock %}
 {% block pageheading %}{{ flatpage.title }}{% endblock %}
 

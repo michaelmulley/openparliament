@@ -1,4 +1,4 @@
-{% if GOOGLE_CLIENT_ID %}
+{% load i18n %}{% if GOOGLE_CLIENT_ID %}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <div id="g_id_onload" data-client_id="{{ GOOGLE_CLIENT_ID }}" data-context="signin" data-ux_mode="popup" data-callback="onGoogleSignIn"
     data-auto_prompt="false">
@@ -20,9 +20,9 @@ function onGoogleSignIn(resp) {
         	window.location.reload();
         },
         error: function(res, status, xhr) {
-            OP.utils.notify("Oops! There was a problem logging you in. Please let us know if this persists.", 'error');
+            OP.utils.notify("{{ _("Oops! There was a problem logging you in. Please let us know if this persists.")|escapejs }}", 'error');
         }
     });
 }
 </script>
-{% else %}Oops! Google signin isn't configured properly -- if you see this error, please let us know.{% endif %}
+{% else %}{% trans "Oops! Google signin isn't configured properly -- if you see this error, please let us know." %}{% endif %}

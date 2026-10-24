@@ -12,6 +12,7 @@ from django.urls import reverse
 from django.core.exceptions import PermissionDenied
 from django.core.mail import send_mail, mail_admins
 from django.core.signing import Signer, TimestampSigner, BadSignature
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 
 from django_recaptcha.fields import ReCaptchaField
@@ -84,7 +85,7 @@ def politician_hansard_signup(request):
         'form': form,
         'success': success,
         'pol': pol,
-        'title': 'Email alerts for %s' % pol.name,
+        'title': _('Email alerts for %s') % pol.name,
     }
     t = loader.get_template("alerts/signup.html")
     return HttpResponse(t.render(c, request))
@@ -95,7 +96,7 @@ def politician_hansard_signup(request):
 def alerts_list(request):
     if not request.authenticated_email:
         return render(request, 'alerts/list_unauthenticated.html',
-            {'title': 'Email alerts'})
+            {'title': _('Email alerts')})
 
     user = User.objects.get(email=request.authenticated_email)
 
@@ -109,7 +110,7 @@ def alerts_list(request):
     c = {
         'alerts_user': user,
         'subscriptions': subscriptions,
-        'title': 'Your email alerts'
+        'title': _('Your email alerts')
     }
     resp = HttpResponse(t.render(c, request))
     # resp.set_cookie(
@@ -198,7 +199,7 @@ def politician_hansard_subscribe(request, signed_key):
 @never_cache
 def unsubscribe(request, key):
     ctx = {
-        'title': 'Email alerts'
+        'title': _('Email alerts')
     }
     try:
         subscription_id = Signer(salt='alerts_unsubscribe').unsign(key)

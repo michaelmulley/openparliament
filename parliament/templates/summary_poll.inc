@@ -1,7 +1,7 @@
-<div class="summary_poll"><span {% if hl %}class="hl"{% endif %}>Was this summary helpful and accurate?</span><br>
-    <button class="button hollow small" onclick="OP.summary_poll_vote(3, '{{summary.id}}', '{{ summary|escapejs }}')">Yes</button>
-    <button class="button hollow small" onclick="OP.summary_poll_vote(2, '{{summary.id}}', '{{ summary|escapejs }}')">Sort of</button>
-    <button class="button hollow small" onclick="OP.summary_poll_vote(1, '{{summary.id}}', '{{ summary|escapejs }}')">No</button></div>
+{% load i18n %}<div class="summary_poll"><span {% if hl %}class="hl"{% endif %}>{% trans "Was this summary helpful and accurate?" %}</span><br>
+    <button class="button hollow small" onclick="OP.summary_poll_vote(3, '{{summary.id}}', '{{ summary|escapejs }}')">{% trans "Yes" %}</button>
+    <button class="button hollow small" onclick="OP.summary_poll_vote(2, '{{summary.id}}', '{{ summary|escapejs }}')">{% trans "Sort of" %}</button>
+    <button class="button hollow small" onclick="OP.summary_poll_vote(1, '{{summary.id}}', '{{ summary|escapejs }}')">{% trans "No" %}</button></div>
 
 <script type="text/javascript">
 OP.summary_poll_vote = function(vote, summaryId, description) {
@@ -18,20 +18,20 @@ OP.summary_poll_vote = function(vote, summaryId, description) {
         if (!response.ok) {
             throw new Error('Network response was not ok for poll vote');
         }
-        var message = "Thanks for your feedback!";
+        var message = "{{ _("Thanks for your feedback!")|escapejs }}";
         if (vote < 3) {
-            var maillink = '<a href="mailto:michael@openparliament.ca?subject=' + encodeURIComponent('Summary feedback: ' + description + " " + summaryId) + '">email</a>';
-            message += " I'd appreciate an " + maillink + " to point out what you didn't like, or write below:";
+            var mailto = 'mailto:michael@openparliament.ca?subject=' + encodeURIComponent('Summary feedback: ' + description + " " + summaryId);
+            message += " {{ _("I’d appreciate an <a href='%(mailto)s'>email</a> to point out what you didn’t like, or write below:")|escapejs }}".replace('%(mailto)s', mailto);
             pollDiv.innerHTML = `
                 <span>${message}</span><br>
-                <textarea id="summary_feedback_text" rows="3" style="width: 100%; max-width: 600px; display: inline-block; margin: 5px 0;" placeholder="What was inaccurate or unhelpful?"></textarea><br>
-                <button id="submit_summary_feedback" class="button hollow" style="margin: 0">Send</button>
+                <textarea id="summary_feedback_text" rows="3" style="width: 100%; max-width: 600px; display: inline-block; margin: 5px 0;" placeholder="{{ _("What was inaccurate or unhelpful?")|escapejs }}"></textarea><br>
+                <button id="submit_summary_feedback" class="button hollow" style="margin: 0">{{ _("Send")|escapejs }}</button>
             `;
 
             document.getElementById('submit_summary_feedback').addEventListener('click', function() {
                 const feedbackText = document.getElementById('summary_feedback_text').value;
                 if (feedbackText.trim() === '') {
-                    alert('Please enter your feedback.');
+                    alert("{{ _("Please enter your feedback.")|escapejs }}");
                     return;
                 }
 
@@ -48,10 +48,10 @@ OP.summary_poll_vote = function(vote, summaryId, description) {
                     if (!feedbackResponse.ok) {
                         throw new Error('Network response was not ok for feedback submission');
                     }
-                    pollDiv.innerHTML = '<span>Thank you for sending your feedback!</span>';
+                    pollDiv.innerHTML = '<span>{{ _("Thank you for sending your feedback!")|escapejs }}</span>';
                 })
                 .catch(error => {
-                    pollDiv.innerHTML = '<span>Sorry, there was an error submitting your feedback. Please try again later.</span>';
+                    pollDiv.innerHTML = '<span>{{ _("Sorry, there was an error submitting your feedback. Please try again later.")|escapejs }}</span>';
                     throw error;
                 });
             });
@@ -61,7 +61,7 @@ OP.summary_poll_vote = function(vote, summaryId, description) {
         }
     })
     .catch(error => {
-        pollDiv.innerHTML = '<span>Sorry, there was an error recording your vote. Please try again later.</span>';
+        pollDiv.innerHTML = '<span>{{ _("Sorry, there was an error recording your vote. Please try again later.")|escapejs }}</span>';
         throw error;
     });
 }

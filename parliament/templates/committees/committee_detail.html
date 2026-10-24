@@ -1,5 +1,5 @@
 {% extends "committees/base.html" %}
-{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">Committees</a></li> <li>{{ committee.short_name }}</li>{% endblock %}
+{% load i18n %}{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">{% trans "Committees" %}</a></li> <li>{{ committee.short_name }}</li>{% endblock %}
 {% block content %}
 <div class="row align-right">
 
@@ -7,9 +7,9 @@
 			{% include "search/searchbox.inc" with prepend_filter="Committee" prepend_value=committee.slug placeholder=search_placeholder %}
 			<p style="margin-top: 20px;">
 				{% if committee.parent %}
-				This is a subcommittee of the <a href="{{ committee.parent.get_absolute_url }}">{{ committee.parent }}</a> committee.</p>
+				{% blocktrans with parent_url=committee.parent.get_absolute_url parent=committee.parent %}This is a subcommittee of the <a href="{{ parent_url }}">{{ parent }}</a> committee.{% endblocktrans %}</p>
 				{% endif %}
-				This committee&rsquo;s page on <a href="{{ committee.get_source_url }}">Parliament&rsquo;s site</a> is much more comprehensive than this page.
+				{% blocktrans with url=committee.get_source_url %}This committee’s page on <a href="{{ url }}">Parliament’s site</a> is much more comprehensive than this page.{% endblocktrans %}
 			</p>
 	</div>
 </div>
@@ -17,7 +17,7 @@
 	<div class="wordcloud"></div>
 
 <div class="row">
-    <div class="context-col"><h2>Meetings</h2></div>
+    <div class="context-col"><h2>{% trans "Meetings" %}</h2></div>
     <div class="main-col">
 	{% include "committees/meeting_list.html.inc" %}
 	</div>
@@ -25,7 +25,7 @@
 
 	{% if subcommittees %}
 		<div class="row">
-			<div class="context-col"><h2>Subcommittee{{ subcommittees|pluralize }}</h2></div>
+			<div class="context-col"><h2>{% blocktrans count n=subcommittees|length %}Subcommittee{% plural %}Subcommittees{% endblocktrans %}</h2></div>
 			<div class="main-col">
 				<div class="row tile dense small-up-1 medium-up-2">
 					{% for subc in subcommittees %}<div class="column column-block"><a href="{{ subc.get_absolute_url }}">{{ subc }}</a></div>{% endfor %}
@@ -36,7 +36,7 @@
 
 	{% if recent_studies %}
 	<div class="row">
-		<div class="context-col"><h2>Recent studies</h2></div>
+		<div class="context-col"><h2>{% trans "Recent studies" %}</h2></div>
 		<div class="main-col">
 			<div class="row tile dense small-up-1 medium-up-2">
 				{% for study in recent_studies %}
@@ -48,7 +48,7 @@
 	{% endif %}
 	{% if archive_years %}
 	<div class="row">
-		<div class="context-col"><h2>Archive</h2></div>
+		<div class="context-col"><h2>{% trans "Archive" %}</h2></div>
 		<div class="main-col">
 			<div class="row tile dense small-up-2 medium-up-4">
 				{% for year in archive_years %}<div class="column column-block"><a href="{% url "committee_year_archive" slug=committee.slug year=year %}">{{ year }}</a></div>{% endfor %}

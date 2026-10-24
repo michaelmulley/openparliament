@@ -1,33 +1,33 @@
-{% extends "alerts/base.html" %}
+{% extends "alerts/base.html" %}{% load i18n %}
 
 {% block content %}
 {% if not request.session.pending_alert %}
 <div class="row">
-	<div class="context-col"><h2>What you get</h2></div>
-	<div class="main-col"><p>An automated email, every time something happens in Parliament that matches your interests.</p>
-	<p>For example:</p>
+	<div class="context-col"><h2>{% trans "What you get" %}</h2></div>
+	<div class="main-col"><p>{% trans "An automated email, every time something happens in Parliament that matches your interests." %}</p>
+	<p>{% trans "For example:" %}</p>
 	{% include "alerts/search_examples.inc.html" %}
 	</div>
 </div>
 {% endif %}
 <div class="row">
-	<div class="context-col"><h2>Get started</h2></div>
-	<noscript><div class="focus"><p>You need to enable JavaScript.</p></div></noscript>
+	<div class="context-col"><h2>{% trans "Get started" %}</h2></div>
+	<noscript><div class="focus"><p>{% trans "You need to enable JavaScript." %}</p></div></noscript>
 	<div class="main-col jsonly">
-			<p>If you have an account with Google, that&rsquo;s the easiest way to sign in:</p>
+			<p>{% trans "If you have an account with Google, that’s the easiest way to sign in:" %}</p>
 			{% include "accounts/google-signin.inc.html" %}
-			<p>Otherwise, enter your email address below, and we'll email a link that allows you to sign in:</p>
+			<p>{% trans "Otherwise, enter your email address below, and we'll email a link that allows you to sign in:" %}</p>
 			{% include "accounts/email-signin.inc.html" %}
 	</div>
 </div>
 {% endblock %}
 
-{% block javascript %}
+{% block js %}
 {{ block.super }}
 {% if request.session.pending_alert %}
 <script type="text/javascript">
 $(function() {
-	OP.utils.notify("Sign in below to create your alert for {{ request.session.pending_alert|escapejs }}", 'warning', { hideAfter: 0});
+	OP.utils.notify("{% filter escapejs %}{# notify() escapes HTML itself #}{% blocktrans with alert=request.session.pending_alert|safe %}Sign in below to create your alert for {{ alert }}{% endblocktrans %}{% endfilter %}", 'warning', { hideAfter: 0});
 });
 </script>
 {% endif %}

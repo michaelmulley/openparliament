@@ -1,8 +1,8 @@
 {% extends "hansards/base.html" %}
 
-{% load ours %}
+{% load ours i18n %}
 
-{% block breadcrumbs %}<li><a href="{% url "debates" %}">Debates</a></li> <li>{{ year|date:"Y" }}</li>{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "debates" %}">{% trans "Debates" %}</a></li> <li>{{ year|date:"Y" }}</li>{% endblock %}
 
 {% block content %}
 
@@ -13,8 +13,8 @@
 	<div class="main-col">
 		<div class="row tile small-up-2 medium-up-3 large-up-4">{% for hansard in month.list %}
 			<div class="column column-block">
-				<a href="{{ hansard.get_absolute_url }}">{{ hansard.date|date:"F jS" }}</a>
-				{% with hansard.most_frequent_word as wotd %}{% if wotd %}<br><span class="wordoftheday" title="This is the word that came up the most, compared to other similar debates" data-tooltip>{{ wotd }}</span>{% endif %}{% endwith %}
+				<a href="{{ hansard.get_absolute_url }}">{{ hansard.date|date:"LONG_MONTH_DAY_FORMAT" }}</a>
+				{% with hansard.most_frequent_word as wotd %}{% if wotd %}<br><span class="wordoftheday" title="{% trans "This is the word that came up the most, compared to other similar debates" %}" data-tooltip>{{ wotd }}</span>{% endif %}{% endwith %}
 			</div>
 		{% endfor %}</div>
 	</div>

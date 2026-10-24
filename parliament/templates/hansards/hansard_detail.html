@@ -1,8 +1,8 @@
 {% extends "hansards/base.html" %}
-{% block pagetitle %}{% if highlight_statement %}{% if highlight_statement.name_info.display_name %}{{ highlight_statement.name_info.display_name }}, {% endif %}&quot;{{ highlight_statement.topic }}&quot; on {% else %}Debates of {% endif %}{{ hansard.date|date:"N jS, Y" }}{% endblock %}
-{% block pageheading %}Debates of {{ hansard.date|date:"N jS, Y" }}{% endblock %}
+{% load i18n %}{% block pagetitle %}{% with date=hansard.date|date:"ABBR_DATE_FORMAT" %}{% if highlight_statement %}{% if highlight_statement.name_info.display_name %}{{ highlight_statement.name_info.display_name }}, {% endif %}{% blocktrans with topic=highlight_statement.topic %}&quot;{{ topic }}&quot; on {{ date }}{% endblocktrans %}{% else %}{% blocktrans %}Debates of {{ date }}{% endblocktrans %}{% endif %}{% endwith %}{% endblock %}
+{% block pageheading %}{% blocktrans with date=hansard.date|date:"ABBR_DATE_FORMAT" %}Debates of {{ date }}{% endblocktrans %}{% endblock %}
 
-{% block breadcrumbs %}<li><a href="{% url "debates" %}">Debates</a></li> <li><a href="{% url "debates_by_year" year=hansard.date.year %}">{{ hansard.date.year }}</a></li> <li>{{ hansard.date|date:"F jS" }}</li>{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "debates" %}">{% trans "Debates" %}</a></li> <li><a href="{% url "debates_by_year" year=hansard.date.year %}">{{ hansard.date.year }}</a></li> <li>{{ hansard.date|date:"LONG_MONTH_DAY_FORMAT" }}</li>{% endblock %}
 
 {% block headextra %}
 
@@ -14,14 +14,14 @@
 
 {% block content %}
 <div class="row align-right">
-	<div class="main-col"><p>House of Commons Hansard #{{ hansard.number }} of the {{ hansard.session }}. (The <a href="{{ hansard.url }}" data-hoc-doc-url>original version</a> is on Parliament's site.)
-	{% with hansard.most_frequent_word as wotd %}{% if wotd %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ wotd }}</strong>.{% endif %}{% endwith %}</p></div>
+	<div class="main-col"><p>{% blocktrans trimmed with number=hansard.number session=hansard.session url=hansard.url %}House of Commons Hansard #{{ number }} of the {{ session }}. (The <a href="{{ url }}" data-hoc-doc-url>original version</a> is on Parliament's site.){% endblocktrans %}
+	{% with hansard.most_frequent_word as wotd %}{% if wotd %}{% blocktrans trimmed %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ wotd }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</p></div>
 </div>
 
 <div class="row columns wordcloud"></div>
 
 <div class="row">
-	<div class="context-col"><h2>Topics</h2></div>
+	<div class="context-col"><h2>{% trans "Topics" %}</h2></div>
 	<div class="main-col">
 		{% if hansard_topics_ai_summary %}{% include "ai_warning.inc" %}{% endif %}
 		{% include "hansards/topics_list.inc" with topics_data=hansard_topics_data document=hansard only %}

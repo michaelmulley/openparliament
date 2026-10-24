@@ -98,7 +98,7 @@
 
 <div class="content {% block contentclass %}{% endblock %}" {% block contentdiv %}{% endblock %}>
 
-  <nav aria-label="You are here:" role="navigation" class="row">
+  <nav aria-label="{% trans 'You are here:' %}" role="navigation" class="row">
     <ul class="breadcrumbs small-12 columns">{% block breadcrumbs_all %}
       <li><a href="/">{% trans "Home" %}</a></li>
       {% block breadcrumbs %}{% endblock %}{% endblock breadcrumbs_all %}
@@ -127,10 +127,10 @@
     <a href="{% url "votes" %}">{% trans "Votes" %}</a>
   </div>
   <div class="links-col">
-    <strong>More</strong><br>
-    <a href="/about/#contact">Feedback / Contact</a><br>
-    <a href="/labs/haiku/">Haiku</a><br>
-    <a href="/api/">Developers</a> {% if request.apibrowser_url %}(<a href="{{ request.apibrowser_url }}" rel="nofollow">JSON</a>){% endif %}
+    <strong>{% trans "More" %}</strong><br>
+    <a href="/about/#contact">{% trans "Feedback / Contact" %}</a><br>
+    <a href="/labs/haiku/">{% trans "Haiku" %}</a><br>
+    <a href="/api/">{% trans "Developers" %}</a> {% if request.apibrowser_url %}(<a href="{{ request.apibrowser_url }}" rel="nofollow">JSON</a>){% endif %}
   </div>
 </footer>
 

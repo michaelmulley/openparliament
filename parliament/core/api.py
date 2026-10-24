@@ -6,6 +6,7 @@ from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.http import HttpResponse, Http404, HttpResponseBadRequest
 from django.middleware.cache import FetchFromCacheMiddleware as DjangoFetchFromCacheMiddleware
 from django.shortcuts import render
+from django.utils import translation
 from django.utils.html import escape
 from django.views.decorators.cache import never_cache
 from django.views.generic import View
@@ -88,13 +89,15 @@ class APIView(View):
             if method == 'get':
                 return self.format_not_allowed(request)
             return self.http_method_not_allowed(request)
-        try:
-            result = handler(request, **kwargs)
-        except BadRequest as e:
-            return HttpResponseBadRequest(escape(str(e)), content_type='text/plain')
+        # The API's labels are English on both sites
+        with translation.override('en' if request.api_request else translation.get_language()):
+            try:
+                result = handler(request, **kwargs)
+            except BadRequest as e:
+                return HttpResponseBadRequest(escape(str(e)), content_type='text/plain')
 
-        processor = getattr(self, 'process_' + format, self.process_default)
-        resp = processor(result, request, **kwargs)
+            processor = getattr(self, 'process_' + format, self.process_default)
+            resp = processor(result, request, **kwargs)
 
         if self.allow_cors and method == 'get' and request.META.get('HTTP_ORIGIN'):
             # CORS
@@ -221,7 +224,9 @@ class APIFilters(object):
         """Returns a filter function for a database field with defined choices;
         the filter will work whether provided the internal DB value or the display
         value."""
-        choices = model._meta.get_field(field_name).choices
+        # Built at import time, so set the API's English explicitly
+        with translation.override('en'):
+            choices = [(value, str(label)) for value, label in model._meta.get_field(field_name).choices]
         def inner(qs, view, filter_name, filter_extra, val):
             try:
                 search_val = next(c[0] for c in choices

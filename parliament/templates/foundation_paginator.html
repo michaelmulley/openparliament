@@ -29,7 +29,7 @@
     <li><a href="{{ pagination_url }}?{% if get_params %}{{ get_params }}&amp;{% endif %}singlepage=1">{% trans "All" %}</a></li>
   {% endif %}
   {% if has_next %}
-    <li class="pagination-next"><a href="{{ pagination_url }}{% if get_params %}?{{ get_params }}&amp;{% else %}?{% endif %}page={{ next }}">Next </a></li>
+    <li class="pagination-next"><a href="{{ pagination_url }}{% if get_params %}?{{ get_params }}&amp;{% else %}?{% endif %}page={{ next }}">{% trans "Next" %}</a></li>
   {% else %}<li class="pagination-next disabled">{% trans "Next" %}</li>
   {% endif %}
   {% endif %}

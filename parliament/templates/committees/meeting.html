@@ -1,25 +1,25 @@
 {% extends "committees/base.html" %}
-{% block pagetitle %}{{ committee.short_name }} Committee on {{ meeting.date|date:"N jS, Y" }}{% endblock %}
-{% block pageheading %}{{ committee.short_name }} Committee on {{ meeting.date|date:"N jS, Y" }}{% endblock %}
-{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">Committees</a></li> <li><a href="{{ committee.get_absolute_url }}">{{ committee.short_name }}</a></li> <li><a href="{% url "committee_year_archive" slug=committee.slug year=meeting.date.year %}">{{ meeting.date.year }}</a></li> <li>{{ meeting.date|date:"N j" }}</li>{% endblock %}
+{% load i18n %}{% block pagetitle %}{% blocktrans with committee=committee.short_name date=meeting.date|date:"ABBR_DATE_FORMAT" %}{{ committee }} Committee on {{ date }}{% endblocktrans %}{% endblock %}
+{% block pageheading %}{% blocktrans with committee=committee.short_name date=meeting.date|date:"ABBR_DATE_FORMAT" %}{{ committee }} Committee on {{ date }}{% endblocktrans %}{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">{% trans "Committees" %}</a></li> <li><a href="{{ committee.get_absolute_url }}">{{ committee.short_name }}</a></li> <li><a href="{% url "committee_year_archive" slug=committee.slug year=meeting.date.year %}">{{ meeting.date.year }}</a></li> <li>{{ meeting.date|date:"ABBR_MONTH_DAY_FORMAT" }}</li>{% endblock %}
 
 {% block content %}
 <div class="row align-right">
 <div class="main-col">
-	<p>This is meeting #{{ meeting.number }} for <a href="{{ committee.get_absolute_url }}">{{ committee.name }}</a> in the {{ meeting.session }}.</p>
-	<p>The transcript is not {% if not meeting.in_camera %}yet{% endif %} available{% if meeting.minutes_url %}, though the <a href="{{ meeting.minutes_url }}">minutes</a> are (on Parliament&rsquo;s site){% endif %}.
-	{% if meeting.in_camera %}That&rsquo;s because the meeting {% if meeting.future %}is scheduled to be{% else %}was{% endif %} held <em>in camera</em>&mdash;that is, the majority of the members chose to <strong>exclude the public</strong> from the meeting.
-	{% else %}{% if meeting.future %}That&rsquo;s because it <strong>hasn&rsquo;t happened yet</strong>. The meeting&rsquo;s scheduled for {{ meeting.start_time }} on {{ meeting.date|date:"N jS" }}. {% if meeting.notice_url %}You can read the <a href="{{ meeting.notice_url }}">meeting notice</a> on Parliament&rsquo;s site.{% endif %}
-		{% else %}It can take ten days for transcripts to be published.{% endif %}
+	<p>{% blocktrans with number=meeting.number committee_url=committee.get_absolute_url committee=committee.name session=meeting.session %}This is meeting #{{ number }} for <a href="{{ committee_url }}">{{ committee }}</a> in the {{ session }}.{% endblocktrans %}</p>
+	<p>{% with minutes_url=meeting.minutes_url %}{% if meeting.in_camera %}{% if minutes_url %}{% blocktrans %}The transcript is not available, though the <a href="{{ minutes_url }}">minutes</a> are (on Parliament’s site).{% endblocktrans %}{% else %}{% trans "The transcript is not available." %}{% endif %}{% else %}{% if minutes_url %}{% blocktrans %}The transcript is not yet available, though the <a href="{{ minutes_url }}">minutes</a> are (on Parliament’s site).{% endblocktrans %}{% else %}{% trans "The transcript is not yet available." %}{% endif %}{% endif %}{% endwith %}
+	{% if meeting.in_camera %}{% if meeting.future %}{% blocktrans trimmed %}That’s because the meeting is scheduled to be held <em>in camera</em>&mdash;that is, the majority of the members chose to <strong>exclude the public</strong> from the meeting.{% endblocktrans %}{% else %}{% blocktrans trimmed %}That’s because the meeting was held <em>in camera</em>&mdash;that is, the majority of the members chose to <strong>exclude the public</strong> from the meeting.{% endblocktrans %}{% endif %}
+	{% else %}{% if meeting.future %}{% blocktrans trimmed with time=meeting.start_time date=meeting.date|date:"ABBR_MONTH_DAY_FORMAT" %}That’s because it <strong>hasn’t happened yet</strong>. The meeting’s scheduled for {{ time }} on {{ date }}.{% endblocktrans %} {% if meeting.notice_url %}{% blocktrans with url=meeting.notice_url %}You can read the <a href="{{ url }}">meeting notice</a> on Parliament’s site.{% endblocktrans %}{% endif %}
+		{% else %}{% trans "It can take ten days for transcripts to be published." %}{% endif %}
 	{% endif %}
 	</p>
-	{% if meeting.webcast_url %}<p>A <a href="{{ meeting.webcast_url }}" target="_blank">{% if meeting.televised %}video{% else %}recording{% endif %}</a> is available from Parliament.</p>{% endif %}
+	{% if meeting.webcast_url %}<p>{% with url=meeting.webcast_url %}{% if meeting.televised %}{% blocktrans %}A <a href="{{ url }}" target="_blank">video</a> is available from Parliament.{% endblocktrans %}{% else %}{% blocktrans %}A <a href="{{ url }}" target="_blank">recording</a> is available from Parliament.{% endblocktrans %}{% endif %}{% endwith %}</p>{% endif %}
 </div>
 </div>
 
 {% if meeting.activities_list %}
 	<div class="row">
-		<div class="context-col"><h2>On the agenda</h2></div>
+		<div class="context-col"><h2>{% trans "On the agenda" %}</h2></div>
 		<div class="main-col"><div class="row tile dense small-up-1 medium-up-2">{% for activity in meeting.activities_list %}<div class="column column-block threeline overflowtip"><a href="{{ activity.get_absolute_url }}">{{ activity }}</a></div>{% endfor %}</div></div>
 	</div>
 {% endif %}

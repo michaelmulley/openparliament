@@ -1,36 +1,36 @@
 {% extends "politicians/base.html" %}
 
-{% load ours %}
+{% load ours i18n %}
 
-{% block breadcrumbs %}<li><a href="{% url "politicians" %}">MPs</a></li> <li><a href="{% url "politicians" %}#{{ pol.current_member.riding.province }}">{{ pol.current_member.riding.province|expand_province }}</a></li> <li><a href="{{ pol.get_absolute_url }}">{{ pol.name}}</a></li> <li>Contact</li>{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> <li><a href="{% url "politicians" %}#{{ pol.current_member.riding.province }}">{{ pol.current_member.riding.province|expand_province }}</a></li> <li><a href="{{ pol.get_absolute_url }}">{{ pol.name}}</a></li> <li>{% trans "Contact" %}</li>{% endblock %}
 
 {% block content %}
 <div class="row">
-	<div class="context-col"><h2>Rules of Engagement</h2></div>
+	<div class="context-col"><h2>{% trans "Rules of Engagement" %}</h2></div>
 	<div class="main-col">
 		<ul class="bulleted inside">
-			<li>If {{ pol.name }} is your MP, introduce yourself as a <strong>constituent</strong>&mdash;MPs tend to put much more stock in letters from inside their districts.</li>
-			<li>Be brief and <strong>respectful</strong>.</li>
-			<li>Try to ask a <strong>specific</strong> question.</li>
+			<li>{% blocktrans trimmed with name=pol.name %}If {{ name }} is your MP, introduce yourself as a <strong>constituent</strong>&mdash;MPs tend to put much more stock in letters from inside their districts.{% endblocktrans %}</li>
+			<li>{% blocktrans %}Be brief and <strong>respectful</strong>.{% endblocktrans %}</li>
+			<li>{% blocktrans %}Try to ask a <strong>specific</strong> question.{% endblocktrans %}</li>
 		</ul>
 	</div>
 </div>
 <div class="row">
-	<div class="context-col"><h2>Paper &amp; Voice</h2></div>
+	<div class="context-col"><h2>{% trans "Paper & Voice" %}</h2></div>
 	<div class="main-col">
 		<div class="row tile small-up-1 medium-up-2 large-up-3">
 			<div class="column column-block">
 				<h3>Ottawa</h3>
-				<p>{{ pol.name }}<br>House of Commons<br>Ottawa, ON<br>K1A 0A6</p><p>(No postage required!)</p>
+				<p>{{ pol.name }}<br>{% trans "House of Commons" %}<br>Ottawa, ON<br>K1A 0A6</p><p>{% trans "(No postage required!)" %}</p>
        			{% if info.phone %}
-       				<p>Phone: {{ info.phone }}
-            		{% if info.fax %}<br>Fax: {{ info.fax }}{% endif %}
+       				<p>{% trans "Phone:" %} {{ info.phone }}
+            		{% if info.fax %}<br>{% trans "Fax:" %} {{ info.fax }}{% endif %}
             		</p>
             	{% endif %}
             </div>
             <div class="column column-block">
-            	<h3>Constituency</h3>
-    			<p>{% if info.constituency_offices %}{{ info.constituency_offices|linebreaksbr }}{% else %}Doesn't look like we have that address. {% if pol.parlpage %}Try the official <a href="{{ pol.parlpage }}">Parliament site</a>.{% endif %}{% endif %}</p>
+            	<h3>{% trans "Constituency" %}</h3>
+    			<p>{% if info.constituency_offices %}{{ info.constituency_offices|linebreaksbr }}{% else %}{% trans "Doesn't look like we have that address." %} {% if pol.parlpage %}{% blocktrans with url=pol.parlpage %}Try the official <a href="{{ url }}">Parliament site</a>.{% endblocktrans %}{% endif %}{% endif %}</p>
     		</div>
     	</div>
    	</div>
@@ -38,8 +38,8 @@
 
 {% if info.email %}
 <div class="row">
-	<div class="context-col"><h2>E-mail</h2></div>
-	<div class="main-col"><p>You can reach the office of {{ pol.name }} at <a href="mailto:{{ info.email }}">{{ info.email }}</a></p></div>
+	<div class="context-col"><h2>{% trans "E-mail" %}</h2></div>
+	<div class="main-col"><p>{% blocktrans with name=pol.name email=info.email %}You can reach the office of {{ name }} at <a href="mailto:{{ email }}">{{ email }}</a>{% endblocktrans %}</p></div>
 </div>
 {% endif %}
 {% endblock content %}

@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.http import HttpResponse, Http404, HttpResponsePermanentRedirect, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.template import loader
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.generic.dates import (ArchiveIndexView, YearArchiveView, MonthArchiveView)
 from django.views.decorators.vary import vary_on_headers
 
@@ -242,12 +243,12 @@ def statement_permalink(request, doc, statement, template, **kwargs):
         who = statement.politician.name
     else:
         who = statement.who
-    title = who
-    
     if statement.topic:
-        title += ' on %s' % statement.topic
+        title = _('%(who)s on %(topic)s') % {'who': who, 'topic': statement.topic}
     elif 'committee' in kwargs:
-        title += ' at the ' + kwargs['committee'].title
+        title = _('%(who)s at the %(committee)s') % {'who': who, 'committee': kwargs['committee'].title}
+    else:
+        title = who
 
     t = loader.get_template(template)
     ctx = {
@@ -305,7 +306,7 @@ class DebateIndexView(TitleAdder, ArchiveIndexView, APIArchiveView):
     queryset = Document.debates.all()
     date_field = 'date'
     template_name = "hansards/hansard_archive.html"
-    page_title='The Debates of the House of Commons'
+    page_title = gettext_lazy('The Debates of the House of Commons')
 index = DebateIndexView.as_view()
 
 class DebateYearArchive(TitleAdder, YearArchiveView, APIArchiveView):
@@ -313,7 +314,7 @@ class DebateYearArchive(TitleAdder, YearArchiveView, APIArchiveView):
     date_field = 'date'
     make_object_list = True
     template_name = "hansards/hansard_archive_year.html"
-    page_title = lambda self: 'Debates from %s' % self.get_year()
+    page_title = lambda self: _('Debates from %s') % self.get_year()
 by_year = DebateYearArchive.as_view()
 
 class DebateMonthArchive(TitleAdder, MonthArchiveView, APIArchiveView):
@@ -322,7 +323,7 @@ class DebateMonthArchive(TitleAdder, MonthArchiveView, APIArchiveView):
     make_object_list = True
     month_format = "%m"
     template_name = "hansards/hansard_archive_year.html"
-    page_title = lambda self: 'Debates from %s' % self.get_year()
+    page_title = lambda self: _('Debates from %s') % self.get_year()
 by_month = DebateMonthArchive.as_view()
 
 class HansardAnalysisView(TextAnalysisView):

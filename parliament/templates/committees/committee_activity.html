@@ -1,15 +1,15 @@
 {% extends "committees/base.html" %}
-{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">Committees</a></li> <li><a href="{{ committee.get_absolute_url }}">{{ committee.short_name }}</a></li> <li>{{ activity.type }}</li>{% endblock %}
+{% load i18n %}{% block breadcrumbs %}<li><a href="{% url "committee_list" %}">{% trans "Committees" %}</a></li> <li><a href="{{ committee.get_absolute_url }}">{{ committee.short_name }}</a></li> <li>{{ activity.type }}</li>{% endblock %}
 
 {% block content %}
 <div class="row align-right">
 <div class="main-col">
-	<p>This is {% if activity.study %}a <strong>study</strong>{% else %}an <strong>activity</strong>{% endif %} of the House <a href="{{ committee.get_absolute_url }}">{{ committee }}</a> committee. There&rsquo;s probably much more information available on <a href="{{ activity.get_source_url }}">Parliament&rsquo;s site</a>.</p>
+	<p>{% with committee_url=committee.get_absolute_url source_url=activity.get_source_url %}{% if activity.study %}{% blocktrans %}This is a <strong>study</strong> of the House <a href="{{ committee_url }}">{{ committee }}</a> committee.{% endblocktrans %}{% else %}{% blocktrans %}This is an <strong>activity</strong> of the House <a href="{{ committee_url }}">{{ committee }}</a> committee.{% endblocktrans %}{% endif %} {% blocktrans %}There’s probably much more information available on <a href="{{ source_url }}">Parliament’s site</a>.{% endblocktrans %}{% endwith %}</p>
 </div>
 </div>
 
 <div class="row">
-<div class="context-col"><h2>Meetings</h2></div>
+<div class="context-col"><h2>{% trans "Meetings" %}</h2></div>
 <div class="main-col">
 	{% include "committees/meeting_list.html.inc" with include_year=1 %}
 </div>

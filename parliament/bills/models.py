@@ -8,6 +8,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.db import models
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from parliament.committees.models import Committee, CommitteeMeeting
 from parliament.core.models import Session, ElectedMember, Politician, Party
@@ -63,38 +64,38 @@ class BillManager(models.Manager):
 @register_search_model
 class Bill(models.Model): 
     CHAMBERS = (
-        ('C', 'House'),
-        ('S', 'Senate'),
+        ('C', _('House')),
+        ('S', _('Senate')),
     )
     STATUS_CODES = {
-        'BillNotActive': 'Not active',
-        'WillNotBeProceededWith': 'Dead',
-        'RoyalAssentAwaiting': 'Awaiting royal assent',
-        'BillDefeated': 'Defeated',
-        'HouseAtReportStage': 'Report stage (House)',
-        'SenateAtReportStage': 'Report stage (Senate)',
-        'RoyalAssentGiven': 'Law (royal assent given)',
-        'SenateAt1stReading': 'First reading (Senate)',
-        'HouseAt1stReading': 'First reading (House)',
-        'HouseAtReferralToCommitteeBeforeSecondReading': 'Referral to committee before 2nd reading (House)',
-        'HouseAt2ndReading': 'Second reading (House)',
-        'HouseAtReportStageAndSecondReading': 'Report stage and second reading (House)',
-        'SenateAt2ndReading': 'Second reading (Senate)',
-        'SenateAt3rdReading': 'Third reading (Senate)',
-        'HouseAt3rdReading': 'Third reading (House)',
-        'HouseInCommittee': 'In committee (House)',
-        'SenateInCommittee': 'In committee (Senate)',
-        'SenateConsiderationOfCommitteeReport': 'Considering committee report (Senate)',
-        'HouseConsiderationOfCommitteeReport': 'Considering committee report (House)',
-        'SenateConsiderationOfAmendments': 'Considering amendments (Senate)',
-        'HouseConsiderationOfAmendments': 'Considering amendments (House)',
-        'Introduced': 'Introduced',
-        'ProForma': 'Not a real bill (bills C-1 and S-1 are weird procedural relics)',
-        'SenateBillWaitingHouse': 'Senate bill, now waiting to be considered in the House',
-        'HouseBillWaitingSenate': 'Bill passed the House, now waiting to be considered in the Senate',
-        'OutsideOrderPrecedence': "Outside the Order of Precedence (a private member's bill that hasn't yet won the draw that determines which private member's bills can be debated)",
-        'SenConsideringHouseAmendments': 'At consideration in the Senate of amendments made by the House of Commons',
-        'HouseConsideringSenAmendments': 'At consideration in the House of Commons of amendments made by the Senate',
+        'BillNotActive': _('Not active'),
+        'WillNotBeProceededWith': _('Dead'),
+        'RoyalAssentAwaiting': _('Awaiting royal assent'),
+        'BillDefeated': _('Defeated'),
+        'HouseAtReportStage': _('Report stage (House)'),
+        'SenateAtReportStage': _('Report stage (Senate)'),
+        'RoyalAssentGiven': _('Law (royal assent given)'),
+        'SenateAt1stReading': _('First reading (Senate)'),
+        'HouseAt1stReading': _('First reading (House)'),
+        'HouseAtReferralToCommitteeBeforeSecondReading': _('Referral to committee before 2nd reading (House)'),
+        'HouseAt2ndReading': _('Second reading (House)'),
+        'HouseAtReportStageAndSecondReading': _('Report stage and second reading (House)'),
+        'SenateAt2ndReading': _('Second reading (Senate)'),
+        'SenateAt3rdReading': _('Third reading (Senate)'),
+        'HouseAt3rdReading': _('Third reading (House)'),
+        'HouseInCommittee': _('In committee (House)'),
+        'SenateInCommittee': _('In committee (Senate)'),
+        'SenateConsiderationOfCommitteeReport': _('Considering committee report (Senate)'),
+        'HouseConsiderationOfCommitteeReport': _('Considering committee report (House)'),
+        'SenateConsiderationOfAmendments': _('Considering amendments (Senate)'),
+        'HouseConsiderationOfAmendments': _('Considering amendments (House)'),
+        'Introduced': _('Introduced'),
+        'ProForma': _('Not a real bill (bills C-1 and S-1 are weird procedural relics)'),
+        'SenateBillWaitingHouse': _('Senate bill, now waiting to be considered in the House'),
+        'HouseBillWaitingSenate': _('Bill passed the House, now waiting to be considered in the Senate'),
+        'OutsideOrderPrecedence': _("Outside the Order of Precedence (a private member's bill that hasn't yet won the draw that determines which private member's bills can be debated)"),
+        'SenConsideringHouseAmendments': _('At consideration in the Senate of amendments made by the House of Commons'),
+        'HouseConsideringSenAmendments': _('At consideration in the House of Commons of amendments made by the Senate'),
     }
 
     STATUS_STRING_TO_STATUS_CODE = {
@@ -257,7 +258,7 @@ class Bill(models.Model):
 
     @property
     def status(self):
-        return self.STATUS_CODES.get(self.status_code, 'Unknown')
+        return self.STATUS_CODES.get(self.status_code, _('Unknown'))
 
     @property
     def dead(self):
@@ -275,7 +276,7 @@ class Bill(models.Model):
             'title_fr': self._search_title('fr'),
             'number': self.number,
             'url': self.get_absolute_url(),
-            'session': str(self.session),
+            'session': self.session.name,
             'doctype': 'bill',
             # Short titles are what people call bills ("Online Streaming Act")
             'topic_en': self.short_title_en or None,
@@ -338,7 +339,7 @@ class Bill(models.Model):
                 private_member_bill=self.privatemember,
                 legisinfo_url=self.get_legisinfo_url(),
                 status_code=self.status_code,
-                status={'en': self.status}
+                status={'en': str(self.status)}
             )
         return d    
 
@@ -367,9 +368,9 @@ class BillText(models.Model):
 
         
 VOTE_RESULT_CHOICES = (
-    ('Y', 'Passed'), # Agreed to
-    ('N', 'Failed'), # Negatived
-    ('T', 'Tie'),
+    ('Y', _('Passed')), # Agreed to
+    ('N', _('Failed')), # Negatived
+    ('T', _('Tie')),
 )
 class VoteQuestion(models.Model):
     
@@ -467,10 +468,10 @@ class VoteQuestion(models.Model):
             'session_id': self.session_id, 'number': self.number})
 
 VOTE_CHOICES = [
-    ('Y', 'Yes'),
-    ('N', 'No'),
-    ('P', 'Paired'),
-    ('A', "Didn't vote"),
+    ('Y', pgettext_lazy('vote', 'Yes')),
+    ('N', pgettext_lazy('vote', 'No')),
+    ('P', _('Paired')),
+    ('A', _("Didn't vote")),
 ]
 class MemberVote(models.Model):
     
@@ -495,7 +496,7 @@ class MemberVote(models.Model):
             'ballot': self.get_vote_display(),
         }
 
-VOTE_CHOICES_PARTY = VOTE_CHOICES + [('F', "Free vote")]            
+VOTE_CHOICES_PARTY = VOTE_CHOICES + [('F', _("Free vote"))]            
 class PartyVote(models.Model):
     
     votequestion = models.ForeignKey(VoteQuestion, on_delete=models.CASCADE)

@@ -1,38 +1,38 @@
 {% extends "bills/base.html" %}
-{% load markup %}
+{% load markup i18n %}
 
-{% block pagetitle %}Vote #{{ vote.number }} on {{ vote.date|date:"F jS, Y" }}{% endblock %}
-{% block pageheading %}Vote #{{ vote.number }} on {{ vote.date|date:"F jS, Y" }}{% endblock %}
-{% block breadcrumbs %}{{ block.super }}<li><a href="{% url "bills" %}">Bills</a></li>
+{% block pagetitle %}{% blocktrans with number=vote.number date=vote.date|date:"LONG_DATE_FORMAT" %}Vote #{{ number }} on {{ date }}{% endblocktrans %}{% endblock %}
+{% block pageheading %}{% blocktrans with number=vote.number date=vote.date|date:"LONG_DATE_FORMAT" %}Vote #{{ number }} on {{ date }}{% endblocktrans %}{% endblock %}
+{% block breadcrumbs %}{{ block.super }}<li><a href="{% url "bills" %}">{% trans "Bills" %}</a></li>
 <li><a href="{% url "bills_for_session" session_id=vote.session.id %}">{{ vote.session }}</a></li>
-<li><a href="{% url "votes_for_session" session_id=vote.session.id %}">Votes</a></li> <li>#{{ vote.number }}</li>{% endblock %}
+<li><a href="{% url "votes_for_session" session_id=vote.session.id %}">{% trans "Votes" %}</a></li> <li>#{{ vote.number }}</li>{% endblock %}
 
 {% block content %}
 {% if vote.bill %}
 <div class="row">
-	<div class="context-col"><h2>Bill</h2></div>
+	<div class="context-col"><h2>{% trans "Bill" %}</h2></div>
 	<div class="main-col"><p><a href="{{ vote.bill.get_absolute_url }}">{{ vote.bill.number }}</a> {{ vote.bill.name }}</p></div>
 </div>
 {% endif %}
 <div class="row">
-	<div class="context-col"><h2>Vote topic</h2></div>
+	<div class="context-col"><h2>{% trans "Vote topic" %}</h2></div>
 	<div class="main-col">{{ vote.description|markdown }}
-    {% if vote.context_statement %}<p><a href="{{ vote.context_statement.get_absolute_url }}">See context in the Debates.</a></p>{% endif %}
+    {% if vote.context_statement %}<p><a href="{{ vote.context_statement.get_absolute_url }}">{% trans "See context in the Debates." %}</a></p>{% endif %}
 	</div>
 </div>
 
 <div class="row">
-	<div class="context-col"><h2>Result</h2></div>
+	<div class="context-col"><h2>{% trans "Result" %}</h2></div>
 	<div class="columns"><div class="row tile small-up-2 medium-up-3">
 		<div class="column column-block {% if vote.result == 'Y' %} winner{% endif %}" style="line-height: 2">
-			<span class="tag voteresult_Y">Yes</span> {{ vote.yea_total }}<br>
+			<span class="tag voteresult_Y">{% trans "Yes" context "vote" %}</span> {{ vote.yea_total }}<br>
 			{% for party in parties_y %}<span class="tag partytag_{{ party.slug|lower }}">{{ party.short_name }}</span> {% endfor %}
 		</div>
 		<div class="column column-block{% if vote.result == 'N' %} winner{% endif %}" style="line-height: 2">
-			<span class="tag voteresult_N">No</span> {{ vote.nay_total }}<br>
+			<span class="tag voteresult_N">{% trans "No" context "vote" %}</span> {{ vote.nay_total }}<br>
 			{% for party in parties_n %}<span class="tag partytag_{{ party.slug|lower }}">{{ party.short_name }}</span> {% endfor %}
 		</div>
-		<div class="column column-block oneline">{% if vote.paired_total %}<span class="tag voteresult_P" data-tooltip title="Paired means &quot;I would vote with my party. But instead I'll vote neither yea nor nay. It's part of a deal to balance out the missing vote of an absent member from an opposing party&mdash;the member I'm 'paired' with.&quot;"><span class="tipunderline">Paired</span></span> {{ vote.paired_total }}{% endif %} </div>
+		<div class="column column-block oneline">{% if vote.paired_total %}<span class="tag voteresult_P" data-tooltip title="{% trans "Paired means “I would vote with my party. But instead I’ll vote neither yea nor nay. It’s part of a deal to balance out the missing vote of an absent member from an opposing party—the member I’m ‘paired’ with.”" %}"><span class="tipunderline">{% trans "Paired" %}</span></span> {{ vote.paired_total }}{% endif %} </div>
 	</div></div>
 </div>
 

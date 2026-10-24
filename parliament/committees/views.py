@@ -6,6 +6,7 @@ from django.urls import reverse
 from django.http import HttpResponse, HttpResponsePermanentRedirect, Http404
 from django.shortcuts import get_object_or_404, render
 from django.template import loader
+from django.utils.translation import gettext as _
 
 from parliament.committees.models import Committee, CommitteeMeeting, CommitteeActivity
 from parliament.core.api import ModelListView, ModelDetailView, APIFilters
@@ -41,7 +42,7 @@ class CommitteeListView(ModelListView):
         ).distinct()[:12]
         return render(request, "committees/committee_list.html", {
             'object_list': committees,
-            'title': 'House Committees',
+            'title': _('House Committees'),
             'recent_studies': recent_studies
         })
 committee_list = CommitteeListView.as_view()
@@ -80,9 +81,7 @@ class CommitteeView(ModelDetailView):
         except IndexError:
             pass
 
-        title = cmte.name
-        if 'Committee' not in title and not cmte.parent:
-            title += ' Committee'
+        title = cmte.name if cmte.parent else cmte.title
 
         t = loader.get_template("committees/committee_detail.html")
         c = {
@@ -93,7 +92,7 @@ class CommitteeView(ModelDetailView):
             'archive_years': meeting_years,
             'subcommittees': Committee.objects.filter(parent=cmte, display=True, sessions=Session.objects.current()),
             'include_year': newest_year != datetime.date.today().year,
-            'search_placeholder': "Search %s transcripts" % cmte.short_name,
+            'search_placeholder': _("Search %s transcripts") % cmte.short_name,
             'wordcloud_js': TextAnalysis.objects.get_wordcloud_js(
                 reverse('committee_analysis', kwargs={'committee_slug': slug})),
         }
@@ -113,7 +112,7 @@ def committee_year_archive(request, slug, year):
     ).distinct()
 
     return render(request, "committees/committee_year_archive.html", {
-        'title': "%s Committee in %s" % (cmte, year),
+        'title': _("%(committee)s in %(year)s") % {'committee': cmte.title, 'year': year},
         'committee': cmte,
         'meetings': meetings,
         'studies': studies,

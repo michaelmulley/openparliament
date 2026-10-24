@@ -1,14 +1,14 @@
-{% load json pagination %}
+{% load json pagination i18n %}
 {% if page %}
 <div class="row search_header" data-years="{{ chart_years|join:"," }}" data-values="{{ chart_values|join:"," }}" data-sort="{{ sort }}" data-discontinuity="{{ discontinuity }}">
-		<div class="columns small-12 medium-4 result_summary">{% if page.paginator.count == 0%}<h2>No results found</h2>{% elif page.paginator.count == 1 %}{# The lone result #}{% else %}Results <strong>{{ page.start_index }}</strong>-<strong>{{ page.end_index }}</strong> of <strong>{{ page.paginator.count }}</strong>{% endif %}</div>
+		<div class="columns small-12 medium-4 result_summary">{% if page.paginator.count == 0%}<h2>{% trans "No results found" %}</h2>{% elif page.paginator.count == 1 %}{# The lone result #}{% else %}{% blocktrans with start=page.start_index end=page.end_index count=page.paginator.count %}Results <strong>{{ start }}</strong>-<strong>{{ end }}</strong> of <strong>{{ count }}</strong>{% endblocktrans %}{% endif %}</div>
 		{% if page.paginator.count > 5 %}
-			<div class="columns small-12 medium-8 sort_options">{% if 'date' in sort %}<a href="?q={{ query|urlencode }}" data-sort="">Sort by relevance</a>{% else %}Sorted by relevance{% endif %} | {% if 'date' in sort %}Sorted{% else %}Sort{% endif %} by date: {% if 'desc' in sort %}newest first{% else %}<a href="?q={{ query|urlencode }}&amp;sort=date+desc" data-sort="date desc">newest first</a>{% endif %} / {% if 'asc' in sort %}oldest first{% else %}<a href="?q={{ query|urlencode }}&amp;sort=date+asc" data-sort="date asc">oldest first</a>{% endif %}</div>
+			<div class="columns small-12 medium-8 sort_options">{% if 'date' in sort %}<a href="?q={{ query|urlencode }}" data-sort="">{% trans "Sort by relevance" %}</a>{% else %}{% trans "Sorted by relevance" %}{% endif %} | {% if 'date' in sort %}{% trans "Sorted by date:" %}{% else %}{% trans "Sort by date:" %}{% endif %} {% if 'desc' in sort %}{% trans "newest first" %}{% else %}<a href="?q={{ query|urlencode }}&amp;sort=date+desc" data-sort="date desc">{% trans "newest first" %}</a>{% endif %} / {% if 'asc' in sort %}{% trans "oldest first" %}{% else %}<a href="?q={{ query|urlencode }}&amp;sort=date+asc" data-sort="date asc">{% trans "oldest first" %}</a>{% endif %}</div>
 		{% endif %}
 </div>
 {% if suggestion %}
 <div class="row search_suggestion">
-	<div class="columns small-12"><p>Did you mean <a href="?q={{ suggestion|urlencode }}"><strong>{{ suggestion }}</strong></a>?</p></div>
+	<div class="columns small-12">{% with suggestion_url=suggestion|urlencode %}<p>{% blocktrans %}Did you mean <a href="?q={{ suggestion_url }}"><strong>{{ suggestion }}</strong></a>?{% endblocktrans %}</p>{% endwith %}</div>
 </div>
 {% endif %}
 {% for result in page.object_list %}
@@ -23,20 +23,20 @@
 
 {% if result.django_ct == 'hansards.statement' %}
     <div class="search-main-col">
-    	<p><a href="{{ result.url }}#hl" class="statement_topic">{% if result.topic %}{{ result.topic }}{% elif result.committee %}{{ result.committee }} committee{% else %}House debate{% endif %}</a> &nbsp;{{ result.text }}</p>
+    	<p><a href="{{ result.url }}#hl" class="statement_topic">{% if result.topic %}{{ result.topic }}{% elif result.committee %}{% blocktrans with committee=result.committee %}{{ committee }} committee{% endblocktrans %}{% else %}{% trans "House debate" %}{% endif %}</a> &nbsp;{{ result.text }}</p>
     </div>
     <div class="search-context-col">
-		<p>{{ result.date|date:"F jS, Y"}}<span class="br slash"></span>{% if result.committee %}Committee meeting{% else %}House debate{% endif %}</p>
+		<p>{{ result.date|date:"LONG_DATE_FORMAT"}}<span class="br slash"></span>{% if result.committee %}{% trans "Committee meeting" %}{% else %}{% trans "House debate" %}{% endif %}</p>
 		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% else %}<strong>{{ result.politician }}</strong>{% endif %}{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party }}</span>{% endif %}</p>
 	</div>    
 {% endif %}
 
 {% if result.django_ct == 'bills.bill' %}
 	<div class="search-main-col">
-		<p><a href="{{ result.url }}">Bill {{ result.number }}</a> <span class="pol_affil">{{ result.title }}</span></p><p>{{ result.text }}</p>
+		<p><a href="{{ result.url }}">{% blocktrans with number=result.number %}Bill {{ number }}{% endblocktrans %}</a> <span class="pol_affil">{{ result.title }}</span></p><p>{{ result.text }}</p>
 	</div>
 	<div class="search-context-col">
-		<p>{{ result.date|date:"F jS, Y"}}<br>Bill</p>
+		<p>{{ result.date|date:"LONG_DATE_FORMAT"}}<br>{% trans "Bill" %}</p>
 		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party }}</span>{% endif %}{% endif %}</p>
 	</div>
 {% endif %}

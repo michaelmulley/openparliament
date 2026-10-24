@@ -1,12 +1,12 @@
 {% extends "politicians/base.html" %}
-{% load ours %}
+{% load ours i18n %}
 
-{% block breadcrumbs %}{{ block.super }}<li>Current MPs</li>{% endblock %}
+{% block breadcrumbs %}{{ block.super }}<li>{% trans "Current MPs" %}</li>{% endblock %}
 {% block contentclass %}wide-context-col{% endblock %}
 {% block content %}
 {% block formerlink %}
 <div class="row align-right">
-	<div class="main-col"><p><strong>Looking for your MP?</strong> Enter your postal code in the search field at the upper right of the page. <strong>Looking for an ex-Member?</strong> See our list of <a href="{% url "former_mps" %}">former MPs</a> (since 1994).</p></div>
+	<div class="main-col">{% url "former_mps" as former_url %}<p>{% blocktrans trimmed %}<strong>Looking for your MP?</strong> Enter your postal code in the search field at the upper right of the page. <strong>Looking for an ex-Member?</strong> See our list of <a href="{{ former_url }}">former MPs</a> (since 1994).{% endblocktrans %}</p></div>
 </div>
 {% endblock %}
 
@@ -16,7 +16,7 @@
 	<div class="context-col"><a name="{{ province.grouper }}"></a><h2>{{ province.grouper|expand_province }}</h2></div>
 	<div class="columns"><div class="row tile dense small-up-2 medium-up-3 large-up-4">
 		{% for member in province.list %}
-		<div class="column column-block"><a href="{{ member.politician.get_absolute_url }}" data-tooltip title="{{ member.party.short_name }} for {{ member.riding.dashed_name }}">{{ member.politician }}</a></div>
+		<div class="column column-block"><a href="{{ member.politician.get_absolute_url }}" data-tooltip title="{% blocktrans with party=member.party.short_name riding=member.riding.dashed_name %}{{ party }} for {{ riding }}{% endblocktrans %}">{{ member.politician }}</a></div>
 		{% endfor %}
 	</div></div>
 </div>

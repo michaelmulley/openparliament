@@ -11,6 +11,7 @@ from django.core.paginator import Paginator, InvalidPage, EmptyPage
 from django.http import HttpResponse, Http404, HttpResponsePermanentRedirect
 from django.shortcuts import get_object_or_404
 from django.template import loader
+from django.utils.translation import gettext as _
 from django.views.decorators.vary import vary_on_headers
 
 from parliament.activity.models import Activity
@@ -75,7 +76,7 @@ class CurrentMPView(ModelListView):
         t = loader.get_template('politicians/electedmember_list.html')
         c = {
             'object_list': self.get_qs(),
-            'title': 'Current Members of Parliament'
+            'title': _('Current Members of Parliament')
         }
         return HttpResponse(t.render(c, request))
 current_mps = CurrentMPView.as_view()
@@ -101,7 +102,7 @@ class FormerMPView(ModelListView):
 
         c = {
             'object_list': object_list,
-            'title': 'Former MPs (since 1994)'
+            'title': _('Former MPs (since 1994)')
         }
         t = loader.get_template("politicians/former_electedmember_list.html")
         return HttpResponse(t.render(c, request))
@@ -164,7 +165,7 @@ class PoliticianView(ModelDetailView):
             'statements_politician_view': True,
             'show_statements': show_statements,
             'activities': activity.iter_recent(Activity.public.filter(politician=pol)),
-            'search_placeholder': "Search %s in Parliament" % pol.name,
+            'search_placeholder': _("Search %s in Parliament") % pol.name,
             'wordcloud_js': TextAnalysis.objects.get_wordcloud_js(
                 key=pol.get_absolute_url() + 'text-analysis/')
         }
@@ -188,7 +189,7 @@ def contact(request, pol_id=None, pol_slug=None):
     c = {
         'pol': pol,
         'info': pol.info(),
-        'title': 'Contact %s' % pol.name
+        'title': _('Contact %s') % pol.name
     }
     t = loader.get_template("politicians/contact.html")
     return HttpResponse(t.render(c, request))

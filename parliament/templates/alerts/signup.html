@@ -1,25 +1,25 @@
 {% extends "alerts/base.html" %}
-{% load ours %}
+{% load ours i18n %}
 
 {% block content %}
 
 {% if success %}
 <div class="row align-right">
-	<div class="main-col"><p>We've got your e-mail. <strong>But there's one more step.</strong></p>
-	<p>Any second now, you should receive a confirmation e-mail from us. It'll contain a link you need to click on in order to activate your alert.</p>
-	<p>If you don't receive this confirmation within a few minutes, check your Junk or Spam e-mail folder. (If it's there, you should add <span class="code">alerts@contact.openparliament.ca</span> to your address book to prevent our future e-mails from being junked.) If you still can't find it, try signing up again.</p>
-	<p>Thanks!</p></div>
+	<div class="main-col"><p>{% blocktrans %}We've got your e-mail. <strong>But there's one more step.</strong>{% endblocktrans %}</p>
+	<p>{% trans "Any second now, you should receive a confirmation e-mail from us. It'll contain a link you need to click on in order to activate your alert." %}</p>
+	<p>{% blocktrans trimmed %}If you don't receive this confirmation within a few minutes, check your Junk or Spam e-mail folder. (If it's there, you should add <span class="code">alerts@contact.openparliament.ca</span> to your address book to prevent our future e-mails from being junked.) If you still can't find it, try signing up again.{% endblocktrans %}</p>
+	<p>{% trans "Thanks!" %}</p></div>
 </div>
 {% else %}
 <div class="row">
-	<div class="context-col"><h2>What you'll get</h2></div>
+	<div class="context-col"><h2>{% trans "What you'll get" %}</h2></div>
 	<div class="main-col">
-	    <p>A message whenever {{ pol.name }} speaks during the debates of the House, telling you exactly what {{ pol|heshe|lower }} said. No more than one e-mail per day. The e-mail gets sent as soon as we process a given day's debates, which is usually the morning after.</p>
+	    <p>{% blocktrans trimmed with name=pol.name heshe=pol|heshe|lower %}A message whenever {{ name }} speaks during the debates of the House, telling you exactly what {{ heshe }} said. No more than one e-mail per day. The e-mail gets sent as soon as we process a given day's debates, which is usually the morning after.{% endblocktrans %}</p>
 	</div>
 </div>
 
 <div class="row">
-	<div class="context-col"><h2>Sign up</h2></div>
+	<div class="context-col"><h2>{% trans "Sign up" %}</h2></div>
 	<div class="main-col">
 		<form class="signup" action="." method="POST">
 			{{ form.non_field_errors }}
@@ -29,7 +29,7 @@
 				</span>
 				{{ form.email }}
 				<div class="input-group-button">
-					<input type="submit" class="button" value="Sign up" />
+					<input type="submit" class="button" value="{% trans "Sign up" %}" />
 				</div>
 			</div>
 		{% for field in form %}
@@ -45,4 +45,4 @@
 
 {% endblock content %}
 
-{% block breadcrumbs %}<li><a href="{% url "politicians" %}">MPs</a></li> {% if not pol.latest_member.current %}<li><a href="{% url "former_mps" %}">Former</a></li> <li><a href="{% url "former_mps" %}#{{ pol.latest_member.riding.province }}">{% else %}<li><a href="{% url "politicians" %}#{{ pol.latest_member.riding.province }}">{% endif %}{{ pol.latest_member.riding.province|expand_province }}</a></li> <li><a href="{{ pol.get_absolute_url }}">{{ pol.name }}</a></li> <li>Alerts</li>{% endblock %}
+{% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> {% if not pol.latest_member.current %}<li><a href="{% url "former_mps" %}">{% trans "Former" %}</a></li> <li><a href="{% url "former_mps" %}#{{ pol.latest_member.riding.province }}">{% else %}<li><a href="{% url "politicians" %}#{{ pol.latest_member.riding.province }}">{% endif %}{{ pol.latest_member.riding.province|expand_province }}</a></li> <li><a href="{{ pol.get_absolute_url }}">{{ pol.name }}</a></li> <li>{% trans "Alerts" %}</li>{% endblock %}

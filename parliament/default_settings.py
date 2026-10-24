@@ -32,9 +32,8 @@ USE_I18N = True
 
 LOCALE_PATHS = [os.path.join(PROJ_ROOT, 'locale')]
 
-# If you set this to False, Django will not format dates, numbers and
-# calendars according to the current locale
-USE_L10N = True
+# Per-language named date formats (see parliament/formats/en/formats.py)
+FORMAT_MODULE_PATH = 'parliament.formats'
 
 # Absolute path to the directory that holds media.
 # Example: "/home/media/media.lawrence.com/"

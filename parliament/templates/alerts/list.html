@@ -1,11 +1,11 @@
-{% extends "alerts/base.html" %}
+{% extends "alerts/base.html" %}{% load i18n %}
 
 {% block content %}
 <div class="row align-right">
-	<div class="main-col"><p>You&rsquo;re signed in as <strong>{{ alerts_user.email }}</strong>. If that&rsquo;s not who you want to be today, <a href="#" class="auth-logout">sign out</a>.</p>
+	<div class="main-col"><p>{% blocktrans with email=alerts_user.email %}You’re signed in as <strong>{{ email }}</strong>. If that’s not who you want to be today, <a href="#" class="auth-logout">sign out</a>.{% endblocktrans %}</p>
 
 	{% if alerts_user.email_bouncing %}
-	<p class="inline-error">We've been having trouble delivering email to {{ alerts_user.email }}, and have disabled your account as a result. Please <a class="maillink">get in touch</a> and we'll try to figure out the problem.</p>
+	<p class="inline-error">{% blocktrans trimmed with email=alerts_user.email %}We've been having trouble delivering email to {{ email }}, and have disabled your account as a result. Please <a class="maillink">get in touch</a> and we'll try to figure out the problem.{% endblocktrans %}</p>
 	{% endif %}
 	</div>
 
@@ -13,14 +13,14 @@
 
 {% if subscriptions %}
 <div class="row">
-	<div class="context-col"><h2>Existing alerts</h2></div>
+	<div class="context-col"><h2>{% trans "Existing alerts" %}</h2></div>
 	<div class="main-col">
 	<table id="subscriptions" class="table-striped" style="width: 80%">
 		{% for sub in subscriptions %}
 		<tr data-subscription-id="{{ sub.id }}">
 			<td style="padding-right: 30px; width: 75%;font-style: italic;">{{ sub.topic }}</td>
-			<td>{% if sub.active %}<button class="button" type="button" data-action="disable">Pause</button>{% else %}<button class="button success" data-action="enable">Enable</button>{% endif %}</td>
-			<td><button class="button alert delete" data-action="delete">Delete</button></td>
+			<td>{% if sub.active %}<button class="button" type="button" data-action="disable">{% trans "Pause" %}</button>{% else %}<button class="button success" data-action="enable">{% trans "Enable" %}</button>{% endif %}</td>
+			<td><button class="button alert delete" data-action="delete">{% trans "Delete" %}</button></td>
 		</tr>
 		{% endfor %}
 	</table>
@@ -29,15 +29,15 @@
 {% endif %}
 
 <div class="row">
-	<div class="context-col"><h2>Creating alerts</h2></div>
-	<div class="main-col"><p>To create an alert, use our <a href="/search/">search</a> to look for something like:</p>
+	<div class="context-col"><h2>{% trans "Creating alerts" %}</h2></div>
+	<div class="main-col"><p>{% blocktrans %}To create an alert, use our <a href="/search/">search</a> to look for something like:{% endblocktrans %}</p>
 	{% include "alerts/search_examples.inc.html" %}
-	<p>Then click the <strong>Create an alert</strong> button on the left of the search page.</p>
+	<p>{% blocktrans %}Then click the <strong>Create an alert</strong> button on the left of the search page.{% endblocktrans %}</p>
 	</div>
 </div>
 {% endblock %}
 
-{% block breadcrumbs %}<li>Alerts</li>{% endblock %}
+{% block breadcrumbs %}<li>{% trans "Alerts" %}</li>{% endblock %}
 
 {% block js %}
 {{ block.super }}
@@ -48,7 +48,7 @@ $(function() {
 		var $row = $button.closest('tr');
 		var subscription = $row.data('subscription-id');
 		if (!subscription) {
-			return OP.utils.notify("Oh dear. Something went wrong.", 'error');
+			return OP.utils.notify("{{ _("Oh dear. Something went wrong.")|escapejs }}", 'error');
 		}
 		var url = '/alerts/' + subscription + '/';
 		var action = $button.attr('data-action');
@@ -58,10 +58,10 @@ $(function() {
 			url: url,
 			success: function(data) {
 				if (action === 'enable') {
-					$button.attr('data-action', 'disable').removeClass('success').text('Pause');
+					$button.attr('data-action', 'disable').removeClass('success').text("{{ _("Pause")|escapejs }}");
 				}
 				else if (action === 'disable') {
-					$button.attr('data-action', 'enable').addClass('success').text('Enable');
+					$button.attr('data-action', 'enable').addClass('success').text("{{ _("Enable")|escapejs }}");
 				}
 				else if (action === 'delete') {
 					$row.fadeOut();
