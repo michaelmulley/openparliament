@@ -485,7 +485,8 @@ class Politician(Person):
             'party': member.party.short_name_en,
             'party_slug': member.party.slug,
             'province': member.riding.province,
-            'riding': member.riding.name_en,
+            'riding_en': member.riding.name_en.replace('--', '—'),
+            'riding_fr': member.riding.name_fr.replace('--', '—') or None,
             'riding_search': ' '.join(filter(None, {member.riding.name_en: 1, member.riding.name_fr: 1})),
             'title_key': list(filter(None, dict.fromkeys(
                 title_key(n) for n in [self.name, member.riding.name_en, member.riding.name_fr]))) or None,
@@ -633,9 +634,9 @@ if settings.LANGUAGE_CODE.startswith('fr'):
         ('NB', 'Nouveau-Brunswick'),
         ('NS', 'Nouvelle-Écosse'),
         ('PE', 'Île-du-Prince-Édouard'),
-        ('NL', 'Terre-Neuve & Labrador'),
+        ('NL', 'Terre-Neuve-et-Labrador'),
         ('YT', 'Yukon'),
-        ('NT', 'Territories du Nord-Ouest'),
+        ('NT', 'Territoires du Nord-Ouest'),
         ('NU', 'Nunavut'),
     )
 else:

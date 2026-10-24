@@ -102,13 +102,12 @@ def parse_date_filter(value):
 def politician_result_html(party_short_name, party_slug, riding, end_year=None):
     """The one-line description shown for an MP in search results."""
     from django.utils.html import escape
-    return '%s<span class="tag partytag_%s">%s</span> MP for %s%s' % (
-        'was ' if end_year else '',
-        escape(str(party_slug).lower()),
-        escape(party_short_name),
-        escape(riding),
-        f' until {end_year}' if end_year else '',
-    )
+    from django.utils.translation import gettext as _
+    party = '<span class="tag partytag_%s">%s</span>' % (escape(str(party_slug).lower()), escape(party_short_name))
+    if end_year:
+        return _('was %(party)s MP for %(riding)s until %(year)s') % {
+            'party': party, 'riding': escape(riding), 'year': end_year}
+    return _('%(party)s MP for %(riding)s') % {'party': party, 'riding': escape(riding)}
 
 
 def title_key(text):

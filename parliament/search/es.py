@@ -43,7 +43,7 @@ QUERY_FIELDS = {
     'fr': ['text_fr', 'bill_text_fr', 'topic_fr^1.5', 'title_fr^1.5', 'speaker', 'riding_search', 'boosted^3'],
 }
 HIGHLIGHT_FIELDS = {'en': ['text_en', 'bill_text_en'], 'fr': ['text_fr', 'bill_text_fr']}
-LANGUAGE_FIELDS = ('text', 'topic', 'title', 'committee')
+LANGUAGE_FIELDS = ('text', 'topic', 'title', 'committee', 'riding')
 
 # All terms required up to three; beyond that, a quarter may be missing.
 MINIMUM_SHOULD_MATCH = '3<-25%'
@@ -440,7 +440,8 @@ def _parse_date(value: str) -> datetime.datetime:
     return datetime.datetime.fromisoformat(value.replace('Z', ''))
 
 
-def _process_hit(hit: dict, language: str, full_text: bool, snippets: int = 1) -> dict:
+def _process_hit(hit: dict, language: str, full_text: bool, party_labels: dict[str, str] | None,
+                 snippets: int = 1) -> dict:
     doc = hit['_source']
     doc['id'] = hit['_id']
     doc['score'] = hit.get('_score')
@@ -451,9 +452,11 @@ def _process_hit(hit: dict, language: str, full_text: bool, snippets: int = 1) -
         value = doc.get(f'{field}_{language}') or doc.get(f'{field}_en')
         if value is not None:
             doc[field] = value
+    if doc.get('party'):
+        doc['party_label'] = party_labels[doc['party']] if party_labels else doc['party']
     if doc.get('doctype') == 'mp':
         doc['text'] = mark_safe(politician_result_html(
-            doc.get('party', ''), doc.get('party_slug', ''),
+            doc.get('party_label', ''), doc.get('party_slug', ''),
             doc.get('riding', ''), doc.get('end_year')))
     else:
         highlights = hit.get('highlight', {})
@@ -475,9 +478,11 @@ def _process_hit(hit: dict, language: str, full_text: bool, snippets: int = 1) -
 
 class SearchResults:
 
-    def __init__(self, response: dict, language: str, full_text: bool, snippets: int = 1):
+    def __init__(self, response: dict, language: str, full_text: bool, party_labels: dict[str, str] | None,
+                 snippets: int = 1):
         self.hits = response['hits']['total']['value']
-        self.docs = [_process_hit(h, language, full_text, snippets) for h in response['hits']['hits']]
+        self.docs = [_process_hit(h, language, full_text, party_labels, snippets)
+                     for h in response['hits']['hits']]
         self.aggregations = response.get('aggregations', {})
 
     @property
@@ -519,7 +524,7 @@ class SearchQuery(BaseSearchQuery):
 
     def __init__(self, query, start=0, limit=15, user_params={},
                  facet=False, full_text=False, minimum_should_match=MINIMUM_SHOULD_MATCH,
-                 language=None, ids=None, snippets=1):
+                 language=None, ids=None, snippets=1, party_labels=None):
         super().__init__(query)
         self.start = start
         self.limit = limit
@@ -529,6 +534,9 @@ class SearchQuery(BaseSearchQuery):
         self.minimum_should_match = minimum_should_match
         self.ids = ids  # restrict to these document identifiers
         self.snippets = snippets  # highlighted passages per result
+        # Party names are indexed in English (they're the Party: filter values);
+        # this optionally maps them to display names
+        self.party_labels = party_labels
         self.language = language or settings.LANGUAGE_CODE[:2]
         if self.language not in QUERY_FIELDS:
             self.language = 'en'
@@ -571,7 +579,8 @@ class SearchQuery(BaseSearchQuery):
     def results(self) -> SearchResults:
         if not getattr(self, '_results', None):
             response = get_es_client().search(index=get_alias_name(), body=self.get_search_body())
-            self._results = SearchResults(response, self.language, self.full_text, self.snippets)
+            self._results = SearchResults(response, self.language, self.full_text, self.party_labels,
+                                          self.snippets)
         return self._results
 
     @property

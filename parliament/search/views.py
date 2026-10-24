@@ -9,12 +9,15 @@ from django.conf import settings
 from django.contrib.syndication.views import Feed
 from django.http import HttpResponse, Http404, HttpResponseRedirect, HttpResponsePermanentRedirect
 from django.template import loader
+from django.utils.html import escape
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 from django.views.decorators.vary import vary_on_headers
 
 import requests
 
-from parliament.core.models import Politician, Session, ElectedMember, Riding, RidingPostcodeCache
+from parliament.core.models import (Politician, Session, ElectedMember, Party, Riding,
+                                    RidingPostcodeCache, PROVINCE_LOOKUP)
 from parliament.core.views import closed, flatpage_response
 from parliament.core.utils import is_ajax
 from parliament.search.es import SearchQuery
@@ -51,11 +54,13 @@ def search(request):
             pagenum = 1
         startfrom = (pagenum - 1) * PER_PAGE
 
+        party_labels = {p.short_name_en: p.short_name for p in Party.objects.all()}
         query_obj = SearchQuery(query,
             start=startfrom,
             limit=PER_PAGE,
             user_params=request.GET,
-            facet=True)
+            facet=True,
+            party_labels=party_labels)
 
         ctx = dict(
             query=query,
@@ -65,6 +70,8 @@ def search(request):
             chart_years=[c[0] for c in query_obj.date_counts],
             chart_values=[c[1] for c in query_obj.date_counts],
             facet_fields=query_obj.facet_fields,
+            party_labels=party_labels,
+            province_labels=PROVINCE_LOOKUP,
             page=SearchPaginator(query_obj.documents, query_obj.hits,
                 pagenum, PER_PAGE)
         )
@@ -95,27 +102,27 @@ def try_postcode_first(request):
     except AmbiguousPostcodeException as e:
         # for example, K7L4V3 or J7B1R5
         ec_url = e.ec_url if e.ec_url else EC_POSTCODE_URL % postcode
-        return flatpage_response(request, "You’ve got a confusing postcode",
-            mark_safe("""Some postal codes might cross riding boundaries. It looks like yours is one of them.
-                To find out who your MP is, visit <a href="%s">Elections Canada</a> and
-                tell them your full address.""" % ec_url))
+        return flatpage_response(request, _("You’ve got a confusing postcode"),
+            mark_safe(_('Some postal codes might cross riding boundaries. It looks like yours is one of them. '
+                'To find out who your MP is, visit <a href="%(url)s">Elections Canada</a> and '
+                'tell them your full address.') % {'url': escape(ec_url)}))
     except Exception:
         logger.exception(f"postcode search problem for {postcode}")
 
     if not riding:
-        return flatpage_response(request, "Can’t find that postcode",
-            mark_safe("""We’re having trouble figuring out where that postcode is.
-                Try asking <a href="http://elections.ca/">Elections Canada</a> who your MP is."""))
+        return flatpage_response(request, _("Can’t find that postcode"),
+            mark_safe(_('We’re having trouble figuring out where that postcode is. '
+                'Try asking <a href="http://elections.ca/">Elections Canada</a> who your MP is.')))
     try:
         member = ElectedMember.objects.get(end_date__isnull=True, riding=riding)
         return adaptive_redirect(request, member.politician.get_absolute_url())
     except ElectedMember.DoesNotExist:
-        return flatpage_response(request, "Ain’t nobody lookin’ out for you",
-            mark_safe("""It looks like that postal code is in the riding of %s. There is no current
-            Member of Parliament for that riding. By law, a byelection must be called within
-            180 days of a resignation causing a vacancy. (If you think we’ve got our facts
-            wrong about your riding or MP, please send an <a class='maillink'>e-mail</a>.)"""
-            % riding.dashed_name))
+        return flatpage_response(request, _("Ain’t nobody lookin’ out for you"),
+            mark_safe(_("It looks like that postal code is in the riding of %(riding)s. There is no current "
+            "Member of Parliament for that riding. By law, a byelection must be called within "
+            "180 days of a resignation causing a vacancy. (If you think we’ve got our facts "
+            "wrong about your riding or MP, please send an <a class='maillink'>e-mail</a>.)")
+            % {'riding': escape(riding.dashed_name)}))
     except ElectedMember.MultipleObjectsReturned:
         raise Exception("Too many MPs for postcode %s" % postcode)
     

@@ -3,6 +3,7 @@ import unittest
 from unittest import mock
 
 from django.test import SimpleTestCase, override_settings
+from django.utils import translation
 
 from parliament.search import es_index
 from parliament.search.es import (
@@ -346,8 +347,8 @@ DOCS = [
     {
         'id': 'core.politician.5', 'django_ct': 'core.politician', 'django_id': '5',
         'doctype': 'mp', 'url': '/politicians/amelie-belanger/', 'politician': 'Amélie Bélanger',
-        'party': 'Liberal', 'party_slug': 'Lib', 'province': 'QC', 'riding': 'Québec Centre',
-        'riding_search': 'Québec Centre', 'boosted': 'Amélie Bélanger Liberal Party of Canada Liberal',
+        'party': 'Liberal', 'party_slug': 'Lib', 'province': 'QC', 'riding_en': 'Québec Centre',
+        'riding_fr': 'Québec-Centre', 'riding_search': 'Québec Centre', 'boosted': 'Amélie Bélanger Liberal Party of Canada Liberal',
         'title_key': ['amelie belanger', 'quebec centre'],
     },
 ]
@@ -434,6 +435,11 @@ class ElasticsearchIntegrationTests(SimpleTestCase):
                          '<span class="tag partytag_lib">Liberal</span> MP for Québec Centre')
         # ...but only if the whole query fits the name
         self.assertNotIn('/politicians/amelie-belanger/', self.urls('Bélanger rebate'))
+
+    def test_mp_result_in_french(self):
+        with translation.override('fr'):
+            doc = self.search('Amélie Bélanger', language='fr', party_labels={'Liberal': 'Libéral', 'Conservative': 'Conservateur'}).documents[0]
+            self.assertEqual(str(doc['text']), '<span class="tag partytag_lib">Libéral</span>, Québec-Centre')
 
     def test_riding_name_finds_mp(self):
         self.assertEqual(self.urls('"Québec Centre"'), ['/politicians/amelie-belanger/'])

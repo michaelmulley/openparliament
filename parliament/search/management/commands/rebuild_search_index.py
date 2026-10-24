@@ -42,6 +42,7 @@ re-indexed in place into the live index."""
             unregistered = [m for m in models if m not in get_search_models()]
             if unregistered:
                 raise CommandError(f"Not registered for search: {unregistered}")
+            es_index.update_mappings(client=client)
             for model in models:
                 qs = model.search_get_qs()
                 if options['since']:

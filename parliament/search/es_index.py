@@ -148,7 +148,8 @@ MAPPINGS = {
         "party": _keyword(),
         "party_slug": _display_only(),
         "province": _keyword(),
-        "riding": _display_only(),
+        "riding_en": _display_only(),
+        "riding_fr": _display_only(),
         # Searchable at ordinary weight: a place name shouldn't make the MP
         # outrank everything, the way a name match should.
         "riding_search": _searchable_text('en'),
@@ -243,6 +244,13 @@ def create_index(name: str, client: Elasticsearch | None = None, bulk_load: bool
     client.indices.create(index=name, settings=index_settings, mappings=MAPPINGS)
     logger.info("Created index %s", name)
     return name
+
+
+def update_mappings(client: Elasticsearch | None = None) -> None:
+    """Add any fields new to MAPPINGS to the live index. (Changing an existing
+    field's mapping needs a full rebuild.)"""
+    client = client or get_es_client()
+    client.indices.put_mapping(index=get_alias_name(), properties=MAPPINGS["properties"])
 
 
 def finish_bulk_load(name: str, client: Elasticsearch | None = None) -> None:

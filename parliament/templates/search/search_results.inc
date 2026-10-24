@@ -27,7 +27,7 @@
     </div>
     <div class="search-context-col">
 		<p>{{ result.date|date:"LONG_DATE_FORMAT"}}<span class="br slash"></span>{% if result.committee %}{% trans "Committee meeting" %}{% else %}{% trans "House debate" %}{% endif %}</p>
-		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% else %}<strong>{{ result.politician }}</strong>{% endif %}{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party }}</span>{% endif %}</p>
+		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% else %}<strong>{{ result.politician }}</strong>{% endif %}{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party_label }}</span>{% endif %}</p>
 	</div>    
 {% endif %}
 
@@ -37,7 +37,7 @@
 	</div>
 	<div class="search-context-col">
 		<p>{{ result.date|date:"LONG_DATE_FORMAT"}}<br>{% trans "Bill" %}</p>
-		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party }}</span>{% endif %}{% endif %}</p>
+		<p>{% if result.politician_id %}<a href="/politicians/{{ result.politician_id }}/" class="pol_name">{{ result.politician }}</a>{% if result.party %}<span class="br space"></span><span class="tag partytag_{{ result.party|slugify }}">{{ result.party_label }}</span>{% endif %}{% endif %}</p>
 	</div>
 {% endif %}
 
@@ -49,28 +49,37 @@
 {% endif %}{# endif page #}
 <script type="text/javascript">
 	$(document).one('contentLoad', function() {
+		var partyLabels = {{ party_labels|json }};
+		var provinceLabels = {{ province_labels|json }};
+		var doctypeLabels = {
+			debate: "{{ _("House debate")|escapejs }}",
+			committee: "{{ _("Committee meeting")|escapejs }}",
+			mp: "{{ _("Person")|escapejs }}",
+			bill: "{{ _("Bill")|escapejs }}"
+		};
 		var facetData = [
 			{
 				filterName: 'Party',
-				pluralName: 'Parties',
-				rawValues: {{ facet_fields.party|json }}
+				moreLabel: "{{ _("more parties")|escapejs }}",
+				rawValues: {{ facet_fields.party|json }},
+				labelFunc: function(v) { return partyLabels[v]; }
 			},
 			{
 				filterName: 'Province',
-				pluralName: 'Provinces',
+				moreLabel: "{{ _("more provinces")|escapejs }}",
 				rawValues: {{ facet_fields.province|json }},
-				labelFunc: function(v) { return OP.PROVINCES[v]; }
+				labelFunc: function(v) { return provinceLabels[v]; }
 			},
 			{
 				filterName: 'Person',
-				pluralName: 'People',
+				moreLabel: "{{ _("more people")|escapejs }}",
 				rawValues: {{ facet_fields.politician|json }}
 			},
 			{
 				filterName: 'Type',
-				pluralName: 'Result Type',
+				moreLabel: "{{ _("more result types")|escapejs }}",
 				rawValues: {{ facet_fields.doctype|json }},
-				labelFunc: function(v) { return OP.search.DOCTYPES[v]; }
+				labelFunc: function(v) { return doctypeLabels[v]; }
 			}
 		];
 		$(document).trigger('op_search_results_loaded', {
