@@ -7,7 +7,7 @@ $(function() {
         if (this.href) {
             window.history.pushState(null, null, this.href);
             if ($(this).hasClass('show_paginated_div')) {
-                $(this).html('Loading...');
+                $(this).html(gettext('Loading…'));
             }
             $('#paginated').find('.pagination').addClass('loading');
             window.OP.AJAXNavigate(this.href);

@@ -120,7 +120,7 @@ OP.auth = {
             url: '/accounts/logout/',
             success: function() { window.location.reload(); },
             error: function (res, status, xhr) {
-                OP.utils.notify("Oops! There was a problem logging you out.", 'error');
+                OP.utils.notify(gettext("Oops! There was a problem logging you out."), 'error');
             }
         });
     }

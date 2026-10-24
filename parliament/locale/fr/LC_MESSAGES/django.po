@@ -1,16 +1,9 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 22:47-0400\n"
+"POT-Creation-Date: 2026-10-24 15:21-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -254,35 +247,35 @@ msgstr "Chercher dans les transcriptions du comité : %s"
 msgid "%(committee)s in %(year)s"
 msgstr "%(committee)s, en %(year)s"
 
-#: parliament/core/models.py:575
+#: parliament/core/models.py:578
 #, python-format
 msgid "%(parliament)s Parliament, 1st session"
 msgstr "%(parliament)s législature, 1re session"
 
-#: parliament/core/models.py:576
+#: parliament/core/models.py:579
 #, python-format
 msgid "%(parliament)s Parliament, 2nd session"
 msgstr "%(parliament)s législature, 2e session"
 
-#: parliament/core/models.py:577
+#: parliament/core/models.py:580
 #, python-format
 msgid "%(parliament)s Parliament, 3rd session"
 msgstr "%(parliament)s législature, 3e session"
 
-#: parliament/core/models.py:578
+#: parliament/core/models.py:581
 #, python-format
 msgid "%(parliament)s Parliament, 4th session"
 msgstr "%(parliament)s législature, 4e session"
 
-#: parliament/core/models.py:820
+#: parliament/core/models.py:823
 msgid "today"
 msgstr "aujourd’hui"
 
-#: parliament/core/models.py:822
+#: parliament/core/models.py:825
 msgid "tomorrow"
 msgstr "demain"
 
-#: parliament/core/models.py:824 parliament/core/models.py:826
+#: parliament/core/models.py:827 parliament/core/models.py:829
 #, python-format
 msgid "on %s"
 msgstr "le %s"
@@ -473,6 +466,62 @@ msgstr "Chercher %s au Parlement"
 #, python-format
 msgid "Contact %s"
 msgstr "Contacter %s"
+
+#: parliament/search/utils.py:108
+#, python-format
+msgid "was %(party)s MP for %(riding)s until %(year)s"
+msgstr "%(party)s, %(riding)s, jusqu’en %(year)s"
+
+#: parliament/search/utils.py:110
+#, python-format
+msgid "%(party)s MP for %(riding)s"
+msgstr "%(party)s, %(riding)s"
+
+#: parliament/search/views.py:103
+msgid "You’ve got a confusing postcode"
+msgstr "Votre code postal est ambigu"
+
+#: parliament/search/views.py:104
+#, python-format
+msgid ""
+"Some postal codes might cross riding boundaries. It looks like yours is one "
+"of them. To find out who your MP is, visit <a href=\"%(url)s\">Elections "
+"Canada</a> and tell them your full address."
+msgstr ""
+"Certains codes postaux chevauchent plusieurs circonscriptions, et le vôtre "
+"semble en faire partie. Pour savoir qui est votre député, consultez <a "
+"href=\"%(url)s\">Élections Canada</a> en indiquant votre adresse complète."
+
+#: parliament/search/views.py:111
+msgid "Can’t find that postcode"
+msgstr "Code postal introuvable"
+
+#: parliament/search/views.py:112
+msgid ""
+"We’re having trouble figuring out where that postcode is. Try asking <a "
+"href=\"http://elections.ca/\">Elections Canada</a> who your MP is."
+msgstr ""
+"Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"http://"
+"elections.ca/\">Élections Canada</a> qui est votre député."
+
+#: parliament/search/views.py:118
+msgid "Ain’t nobody lookin’ out for you"
+msgstr "Personne ne veille sur vous"
+
+#: parliament/search/views.py:119
+#, python-format
+msgid ""
+"It looks like that postal code is in the riding of %(riding)s. There is no "
+"current Member of Parliament for that riding. By law, a byelection must be "
+"called within 180 days of a resignation causing a vacancy. (If you think "
+"we’ve got our facts wrong about your riding or MP, please send an <a "
+"class='maillink'>e-mail</a>.)"
+msgstr ""
+"Ce code postal semble se trouver dans la circonscription de %(riding)s, qui "
+"n’a pas de député en ce moment. Selon la loi, une élection partielle doit "
+"être déclenchée dans les 180 jours suivant une démission qui laisse un siège "
+"vacant. (Si vous croyez que nous nous trompons sur votre circonscription ou "
+"votre député, envoyez-nous un <a class='maillink'>courriel</a>.)"
 
 #: parliament/templates/404.html:2
 msgid "Page Not Found"
@@ -672,7 +721,7 @@ msgstr ""
 #: parliament/templates/alerts/list.html:40
 #: parliament/templates/alerts/signup.html:48
 #: parliament/templates/alerts/unsubscribe.html:25
-#: parliament/templates/base.html:122
+#: parliament/templates/base.html:123
 msgid "Alerts"
 msgstr "Alertes"
 
@@ -809,7 +858,7 @@ msgstr ""
 msgid "Sign up"
 msgstr "S’inscrire"
 
-#: parliament/templates/alerts/signup.html:48 parliament/templates/base.html:56
+#: parliament/templates/alerts/signup.html:48 parliament/templates/base.html:57
 #: parliament/templates/politicians/contact.html:5
 #: parliament/templates/politicians/former_electedmember_list.html:3
 #: parliament/templates/politicians/politician.html:13
@@ -862,12 +911,12 @@ msgstr "Oui, désabonnez-moi"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: parliament/templates/base.html:7 parliament/templates/base.html:52
+#: parliament/templates/base.html:7 parliament/templates/base.html:53
 #: parliament/templates/home.html:94
 msgid "openparliament.ca"
 msgstr "parlementouvert.ca"
 
-#: parliament/templates/base.html:57 parliament/templates/base.html:126
+#: parliament/templates/base.html:58 parliament/templates/base.html:127
 #: parliament/templates/bills/bill_detail.html:45
 #: parliament/templates/bills/bill_list.html:2
 #: parliament/templates/bills/index.html:3
@@ -876,7 +925,7 @@ msgstr "parlementouvert.ca"
 msgid "Bills"
 msgstr "Projets de loi"
 
-#: parliament/templates/base.html:58 parliament/templates/base.html:119
+#: parliament/templates/base.html:59 parliament/templates/base.html:120
 #: parliament/templates/hansards/hansard_archive.html:3
 #: parliament/templates/hansards/hansard_archive_year.html:5
 #: parliament/templates/hansards/hansard_detail.html:5
@@ -884,7 +933,7 @@ msgstr "Projets de loi"
 msgid "Debates"
 msgstr "Débats"
 
-#: parliament/templates/base.html:59 parliament/templates/base.html:120
+#: parliament/templates/base.html:60 parliament/templates/base.html:121
 #: parliament/templates/committees/committee_activity.html:2
 #: parliament/templates/committees/committee_detail.html:2
 #: parliament/templates/committees/committee_list.html:3
@@ -894,66 +943,66 @@ msgstr "Débats"
 msgid "Committees"
 msgstr "Comités"
 
-#: parliament/templates/base.html:60
+#: parliament/templates/base.html:61
 #: parliament/templates/flatpages/default.html:3
 msgid "About"
 msgstr "À propos"
 
-#: parliament/templates/base.html:61
+#: parliament/templates/base.html:62
 msgid "Labs"
 msgstr "Labo"
 
-#: parliament/templates/base.html:66
+#: parliament/templates/base.html:67
 msgid "search"
 msgstr "rechercher"
 
-#: parliament/templates/base.html:71
+#: parliament/templates/base.html:72
 msgid "menu"
 msgstr "menu"
 
-#: parliament/templates/base.html:83
+#: parliament/templates/base.html:84
 msgid "Enter a word, name, or postal code"
 msgstr "Entrez un mot, un nom ou un code postal"
 
-#: parliament/templates/base.html:85 parliament/templates/base.html:121
+#: parliament/templates/base.html:86 parliament/templates/base.html:122
 #: parliament/templates/search/search.html:3
 #: parliament/templates/search/search.html:11
 msgid "Search"
 msgstr "Recherche"
 
-#: parliament/templates/base.html:101
+#: parliament/templates/base.html:102
 msgid "You are here:"
 msgstr "Vous êtes ici :"
 
-#: parliament/templates/base.html:103
+#: parliament/templates/base.html:104
 msgid "Home"
 msgstr "Accueil"
 
-#: parliament/templates/base.html:115
+#: parliament/templates/base.html:116
 msgid "supported by"
 msgstr "soutenu par"
 
-#: parliament/templates/base.html:116
+#: parliament/templates/base.html:117
 msgid "This is not a government site."
 msgstr "Ceci n’est pas un site gouvernemental."
 
-#: parliament/templates/base.html:116
+#: parliament/templates/base.html:117
 msgid "Not even sort of."
 msgstr "Pas même un peu."
 
-#: parliament/templates/base.html:118
+#: parliament/templates/base.html:119
 msgid "Words"
 msgstr "Mots"
 
-#: parliament/templates/base.html:119
+#: parliament/templates/base.html:120
 msgid "Hansard"
 msgstr "Hansard"
 
-#: parliament/templates/base.html:125
+#: parliament/templates/base.html:126
 msgid "Laws"
 msgstr "Lois"
 
-#: parliament/templates/base.html:127
+#: parliament/templates/base.html:128
 #: parliament/templates/bills/bill_detail.html:129
 #: parliament/templates/bills/index.html:9
 #: parliament/templates/bills/votequestion_detail.html:8
@@ -961,19 +1010,19 @@ msgstr "Lois"
 msgid "Votes"
 msgstr "Votes"
 
-#: parliament/templates/base.html:130
+#: parliament/templates/base.html:131
 msgid "More"
 msgstr "Plus"
 
-#: parliament/templates/base.html:131
+#: parliament/templates/base.html:132
 msgid "Feedback / Contact"
 msgstr "Commentaires / Contact"
 
-#: parliament/templates/base.html:132
+#: parliament/templates/base.html:133
 msgid "Haiku"
 msgstr "Haïku"
 
-#: parliament/templates/base.html:133
+#: parliament/templates/base.html:134
 msgid "Developers"
 msgstr "Développeurs"
 
@@ -1250,6 +1299,7 @@ msgstr "Vote nº %(number)s du %(date)s"
 #
 #: parliament/templates/bills/votequestion_detail.html:13
 #: parliament/templates/search/search_results.inc:39
+#: parliament/templates/search/search_results.inc:58
 msgid "Bill"
 msgstr "Projet de loi"
 
@@ -2167,13 +2217,35 @@ msgstr "Comité : %(committee)s"
 
 #: parliament/templates/search/search_results.inc:26
 #: parliament/templates/search/search_results.inc:29
+#: parliament/templates/search/search_results.inc:55
 msgid "House debate"
 msgstr "Débat à la Chambre"
 
 #
 #: parliament/templates/search/search_results.inc:29
+#: parliament/templates/search/search_results.inc:56
 msgid "Committee meeting"
 msgstr "Réunion de comité"
+
+#: parliament/templates/search/search_results.inc:57
+msgid "Person"
+msgstr "Personne"
+
+#: parliament/templates/search/search_results.inc:63
+msgid "more parties"
+msgstr "plus de partis"
+
+#: parliament/templates/search/search_results.inc:69
+msgid "more provinces"
+msgstr "plus de provinces"
+
+#: parliament/templates/search/search_results.inc:75
+msgid "more people"
+msgstr "plus de personnes"
+
+#: parliament/templates/search/search_results.inc:80
+msgid "more result types"
+msgstr "plus de types de résultats"
 
 #: parliament/templates/summary_poll.inc:1
 msgid "Was this summary helpful and accurate?"

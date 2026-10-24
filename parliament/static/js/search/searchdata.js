@@ -27,15 +27,15 @@
                 break;
             case 'Party':
                 callback([
-                    {value: 'Conservative', label: 'Conservative'},
-                    {value: 'Liberal', label: 'Liberal'},
-                    {value: 'NDP', label: 'NDP'},
-                    {value: 'Bloc', label: 'Bloc Québécois'},
-                    {value: 'Green', label: 'Green'},
-                    {value: 'Progressive Conservative', label: 'Progressive Conservative'},
-                    {value: 'Reform', label: 'Reform'},
-                    {value: 'Canadian Alliance', label: 'Canadian Alliance'},
-                    {value: 'Independent', label: 'Independent'}
+                    {value: 'Conservative', label: pgettext('party', 'Conservative')},
+                    {value: 'Liberal', label: pgettext('party', 'Liberal')},
+                    {value: 'NDP', label: pgettext('party', 'NDP')},
+                    {value: 'Bloc', label: pgettext('party', 'Bloc Québécois')},
+                    {value: 'Green', label: pgettext('party', 'Green')},
+                    {value: 'Progressive Conservative', label: pgettext('party', 'Progressive Conservative')},
+                    {value: 'Reform', label: pgettext('party', 'Reform')},
+                    {value: 'Canadian Alliance', label: pgettext('party', 'Canadian Alliance')},
+                    {value: 'Independent', label: pgettext('party', 'Independent')}
                 ], {preserveOrder: true});
                 break;
             case 'Province':
@@ -63,7 +63,7 @@
                     accache.committees = _.map(data.objects, function(i) { 
                         return {
                             value: i.slug,
-                            label: i.name.en
+                            label: i.name[OP.LANG]
                         };
                     });
                     callback(accache.committees, {preserveOrder: true});
@@ -71,35 +71,12 @@
                 break;
             case 'Type':
                 callback([
-                    {label: 'Speech (House debate)', value: 'debate'},
-                    {label: 'Speech (Committee meeting)', value: 'committee'},
-                    {label: 'Bill', value: 'bill'}
+                    {label: gettext('Speech (House debate)'), value: 'debate'},
+                    {label: gettext('Speech (Committee meeting)'), value: 'committee'},
+                    {label: gettext('Bill'), value: 'bill'}
                 ]);
                 break;
         }
     };
 
-    OP.PROVINCES = {
-        BC: 'B.C.',
-        AB: 'Alberta',
-        MB: 'Manitoba',
-        SK: 'Saskatchewan',
-        ON: 'Ontario',
-        QC: 'Qu\u00e9bec',
-        NB: 'New Brunswick',
-        PE: 'P.E.I.',
-        NS: 'Nova Scotia',
-        NL: 'Newfoundland',
-        NT: 'N.W.T.',
-        YT: 'Yukon',
-        NU: 'Nunavut'
-    };
-
-    OP.search.DOCTYPES = {
-        debate: 'House debate',
-        committee: 'Committee meeting',
-        mp: 'Person',
-        bill: 'Bill'
-    };
-    
 })();

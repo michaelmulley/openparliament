@@ -38,7 +38,7 @@
                 dataType: 'json',
                 success: function(data) {
                     if (data.status == 'ok') {
-                        OP.utils.notify("Your alert has been created for " + query + ".", "success");
+                        OP.utils.notify(interpolate(gettext("Your alert has been created for %(query)s."), {query: query}, true), "success");
                     }
                 }
             });
@@ -51,6 +51,7 @@
                 container: $('#visual_search'),
                 query: initialQuery,
                 showFacets: false,
+                remainder: gettext('text'),
                 callbacks: {
                     // facetMatches: OP.search.VSfacetMatches,
                     valueMatches: OP.search.VSvalueMatches,
@@ -108,7 +109,7 @@
 
             /* Initialize date widget */
             var dateFilter = new OP.SearchDateFilter({
-                discontinuityNote: "Our committee data starts in 2006, so there's often a spike here."
+                discontinuityNote: gettext("Our committee data starts in 2006, so there’s often a spike here.")
             });
             $('#search_content').prepend(dateFilter.$el);
             dateFilter.on('sliderChange', function(values, fullRange) {

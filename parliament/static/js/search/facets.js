@@ -8,7 +8,7 @@
                     '<div class="label"><em><%- data[ftype].counts[row] %></em><a href="#" data-add-facet="<%- data[ftype].filterName %>" data-facet-value="<%- data[ftype].values[row] %>"><%- data[ftype].labels[row] %></a></div>' +
                 '</div><% } } %>' +
             '<% if (data[ftype].values.length > collapseAfter) { %>' +
-                '<div class="item show-more"><div class="label"><a href="#" class="quiet">more <%- data[ftype].pluralName.toLowerCase() %> &rarr;</a></div></div>' +
+                '<div class="item show-more"><div class="label"><a href="#" class="quiet"><%- data[ftype].moreLabel %> &rarr;</a></div></div>' +
             '<% } %>' +
             '</div>' +
          '<% } } %>'

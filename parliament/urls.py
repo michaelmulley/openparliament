@@ -1,4 +1,5 @@
 from django.urls import include, path, re_path
+from django.views.i18n import JavaScriptCatalog
 from django.conf.urls.static import static
 from django.conf import settings
 from django.contrib import admin
@@ -12,6 +13,7 @@ from parliament.hansards.views import document_redirect, speeches
 
 urlpatterns = [
     path('healthz', healthz, name='healthz'),
+    path('jsi18n/', JavaScriptCatalog.as_view(), name='javascript-catalog'),
     path('search/', include('parliament.search.urls')),
     path('debates/', include('parliament.hansards.urls')),
     re_path(r'documents/(?P<document_id>\d+)/$', document_redirect, name='document_redirect'),
@@ -53,6 +55,7 @@ if getattr(settings, 'ADMIN_URL', False):
 if getattr(settings, 'PARLIAMENT_SITE_CLOSED', False):
     urlpatterns = [
         path('healthz', healthz, name='healthz'),
+        path('jsi18n/', JavaScriptCatalog.as_view(), name='javascript-catalog'),
         re_path(r'.*', closed)
     ] + urlpatterns
     

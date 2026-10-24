@@ -1,5 +1,10 @@
 (function() {
-    var APmonths = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+    var APmonths = [pgettext('abbrev. month', 'Jan.'), pgettext('abbrev. month', 'Feb.'),
+        pgettext('abbrev. month', 'March'), pgettext('abbrev. month', 'April'),
+        pgettext('abbrev. month', 'May'), pgettext('abbrev. month', 'June'),
+        pgettext('abbrev. month', 'July'), pgettext('abbrev. month', 'Aug.'),
+        pgettext('abbrev. month', 'Sept.'), pgettext('abbrev. month', 'Oct.'),
+        pgettext('abbrev. month', 'Nov.'), pgettext('abbrev. month', 'Dec.')];
 
     var dateFilterTemplate = _.template(
         '<div class="searchdatefilter" style="display:none">' +
@@ -173,13 +178,13 @@
             var dateCount = this.values[i];
             var dateCountLabel;
             if (dateCount === 1) {
-                dateCountLabel = 'One result';
+                dateCountLabel = gettext('One result');
             }
             else if (dateCount === 0) {
-                dateCountLabel = 'No results';
+                dateCountLabel = gettext('No results');
             }
             else {
-                dateCountLabel = dateCount + ' results'
+                dateCountLabel = interpolate(gettext('%(count)s results'), {count: dateCount}, true);
             }
 
             this.$el.find('.hover-label .label .date').text(date);

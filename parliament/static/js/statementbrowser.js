@@ -68,9 +68,9 @@
     }
   }
   var LANG_STATUSES = {
-    PARTIALLY_TRANSLATED: 'Partially translated',
-    FLOOR: 'As spoken',
-    TRANSLATED: 'Translated'
+    PARTIALLY_TRANSLATED: gettext('Partially translated'),
+    FLOOR: gettext('As spoken'),
+    TRANSLATED: gettext('Translated')
   };
 
   var _determineLanguageStatus = function(statement) {
@@ -144,7 +144,7 @@
     $('.statement .lang-preference-switch').hide();
     if (show && statement) {
       $(statement).find('.lang-preference-switch span')
-        .text(mode === 'ALWAYS' ? 'Always translate' : 'Never translate')
+        .text(mode === 'ALWAYS' ? gettext('Always translate') : gettext('Never translate'))
         .parent().attr('data-mode', mode)
         .show();
     }
@@ -172,7 +172,7 @@
       saveTranslatePreference(mode);
       switchAllLanguages(mode);
       if (TRANSLATE_PREFERENCE === 'NEVER')
-        OP.utils.notify("From now on, statements will appear in their original language across this site.", 'success');
+        OP.utils.notify(gettext("From now on, statements will appear in their original language across this site."), 'success');
     });
 
 })();

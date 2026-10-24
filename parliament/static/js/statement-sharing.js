@@ -112,7 +112,7 @@
       e.preventDefault();
       var manual_copy = function() {
         window.prompt(
-          "To copy, press Ctrl-C (Command-C on Mac), then Enter",
+          gettext("To copy, press Ctrl-C (Command-C on Mac), then Enter"),
           $element.find('.statement-url').val()
         );
       };

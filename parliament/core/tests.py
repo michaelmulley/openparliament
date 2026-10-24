@@ -64,11 +64,12 @@ class NextSittingContextTest(TestCase):
 
 class FrenchTranslationTest(SimpleTestCase):
 
-    po_path = os.path.join(settings.LOCALE_PATHS[0], 'fr', 'LC_MESSAGES', 'django.po')
+    po_paths = [os.path.join(settings.LOCALE_PATHS[0], 'fr', 'LC_MESSAGES', domain + '.po')
+                for domain in ('django', 'djangojs')]
 
-    def _po_catalog(self):
+    def _po_catalog(self, po_path):
         """The .po's entries keyed like GNUTranslations._catalog, plus the fuzzy keys."""
-        with open(self.po_path, encoding='utf-8') as f:
+        with open(po_path, encoding='utf-8') as f:
             entries = f.read().split('\n\n')[1:]  # skip the header
         catalog, fuzzy = {}, set()
         for entry in entries:
@@ -92,15 +93,17 @@ class FrenchTranslationTest(SimpleTestCase):
         return catalog, fuzzy
 
     def test_po_fully_translated(self):
-        catalog, fuzzy = self._po_catalog()
-        self.assertEqual(fuzzy, set())
-        self.assertEqual([k for k, v in catalog.items() if not v], [])
+        for po_path in self.po_paths:
+            catalog, fuzzy = self._po_catalog(po_path)
+            self.assertEqual(fuzzy, set(), po_path)
+            self.assertEqual([k for k, v in catalog.items() if not v], [], po_path)
 
     def test_mo_compiled_from_current_po(self):
-        with open(self.po_path.replace('.po', '.mo'), 'rb') as f:
-            mo_catalog = gettext.GNUTranslations(f)._catalog
-        mo_catalog.pop('')  # header
-        self.assertEqual(self._po_catalog()[0], mo_catalog, "Run compilemessages")
+        for po_path in self.po_paths:
+            with open(po_path.replace('.po', '.mo'), 'rb') as f:
+                mo_catalog = gettext.GNUTranslations(f)._catalog
+            mo_catalog.pop('')  # header
+            self.assertEqual(self._po_catalog(po_path)[0], mo_catalog, "Run compilemessages: " + po_path)
 
     def test_format_modules_match(self):
         names = lambda m: {n for n in dir(m) if n.isupper()}
