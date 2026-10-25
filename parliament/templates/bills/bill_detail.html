@@ -45,7 +45,7 @@ $(function () {
 {% block breadcrumbs %}<li><a href="{% url "bills" %}">{% trans "Bills" %}</a></li>
 <li><a href="{% url "bills_for_session" session_id=bill.session.id %}">{{ bill.session }}</a></li> <li>{{ title }}</li>{% endblock %}
 {% block headextra %}
-{% if not bill.session.end %}<link rel="alternate" type="application/rss+xml" title="{% blocktrans with number=bill.number %}Speeches about Bill {{ number }}{% endblocktrans %}" href="{% url "bill_feed" session_id=bill.session.id bill_number=bill.number %}">{% endif %}
+{% if not bill.session.end and not fr %}<link rel="alternate" type="application/rss+xml" title="{% blocktrans with number=bill.number %}Speeches about Bill {{ number }}{% endblocktrans %}" href="{% url "bill_feed" session_id=bill.session.id bill_number=bill.number %}">{% endif %}
 {% endblock %}
 {% block content %}
 
@@ -70,7 +70,7 @@ $(function () {
   <div class="context-col"><h2>{% trans "Status" %}</h2></div>
   <div class="main-col">
     <p>{% if bill.law %}{% if bill.session.end %}{% blocktrans %}This bill has received Royal Assent and is now <strong>law</strong>.{% endblocktrans %}{% else %}{% blocktrans %}This bill has received Royal Assent and is, or will soon become, <strong>law</strong>.{% endblocktrans %}{% endif %}{% else %}{{ bill.status }}{% if bill.status_date %}{% blocktrans with date=bill.status_date %}, as of {{ date }}{% endblocktrans %}{% endif %} {% if bill.session.end %}<br>{% blocktrans %}(This bill <strong>did not</strong> become law.){% endblocktrans %}{% endif %}{% endif %}</p>
-    {% if not bill.session.end and not bill.law %}{% url "bill_feed" session_id=bill.session.id bill_number=bill.number as feed_url %}<p>{% blocktrans trimmed with number=bill.number %}Subscribe to a <a href="{{ feed_url }}" class="feed">feed</a> (<a href="/about/rss/">what's a feed?</a>) of speeches and votes in the House related to Bill {{ number }}.{% endblocktrans %}</p>{% endif %}
+    {% if not bill.session.end and not bill.law and not fr %}{% url "bill_feed" session_id=bill.session.id bill_number=bill.number as feed_url %}<p>{% blocktrans trimmed with number=bill.number %}Subscribe to a <a href="{{ feed_url }}" class="feed">feed</a> (<a href="/about/rss/">what's a feed?</a>) of speeches and votes in the House related to Bill {{ number }}.{% endblocktrans %}</p>{% endif %}
   </div>
 </div>
 {% endif %}

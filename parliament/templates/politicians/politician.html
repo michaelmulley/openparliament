@@ -1,7 +1,7 @@
 {% extends "politicians/base.html" %}
 {% load highlighting ours i18n %}
 {% block headextra %}
-{% if member.current %}
+{% if member.current and not fr %}
 <link rel="alternate" type="application/rss+xml" title="{% blocktrans with name=pol.name %}{{ name }}: Statements in the House of Commons{% endblocktrans %}" href="{% url "politician_statement_feed" pol_id=pol.id %}">
 <link rel="alternate" type="application/rss+xml" title="{% blocktrans with name=pol.name %}{{ name }}: Recent Activity{% endblocktrans %}" href="{% url "politician_activity_feed" pol_id=pol.id %}">
 {% endif %}
@@ -28,7 +28,7 @@
         <h3>{% blocktrans with name=pol.name_given %}Track {{ name }}{% endblocktrans %}</h3>
         <ul class="bulleted">
             {% url "alerts_pol_signup" as signup_url %}<li>{% blocktrans with pol_id=pol.id heshe=pol|heshe|lower %}<a href="{{ signup_url }}?politician={{ pol_id }}">Get e-mail</a> whenever {{ heshe }} speaks in House debates{% endblocktrans %}</li>
-            {% url "politician_activity_feed" pol_id=pol.id as activity_feed_url %}{% url "politician_statement_feed" pol_id=pol.id as statement_feed_url %}<li>{% blocktrans trimmed %}Subscribe to feeds (<a href="/about/rss/">learn more</a>) of <a href="{{ activity_feed_url }}" class="feed">recent activity</a> or <a href="{{ statement_feed_url }}" class="feed">statements in the House</a>{% endblocktrans %}</li>
+            {% if not fr %}{% url "politician_activity_feed" pol_id=pol.id as activity_feed_url %}{% url "politician_statement_feed" pol_id=pol.id as statement_feed_url %}<li>{% blocktrans trimmed %}Subscribe to feeds (<a href="/about/rss/">learn more</a>) of <a href="{{ activity_feed_url }}" class="feed">recent activity</a> or <a href="{{ statement_feed_url }}" class="feed">statements in the House</a>{% endblocktrans %}</li>{% endif %}
         </ul>
     {% endif %}   
 

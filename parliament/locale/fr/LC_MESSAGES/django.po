@@ -240,7 +240,7 @@ msgstr "Comités de la Chambre"
 #: parliament/committees/views.py:95
 #, python-format
 msgid "Search %s transcripts"
-msgstr "Chercher dans les transcriptions du comité : %s"
+msgstr "Chercher dans les transcriptions (%s)"
 
 #: parliament/committees/views.py:115
 #, python-format
@@ -455,7 +455,7 @@ msgstr "%(who)s sur « %(topic)s »"
 #: parliament/hansards/views.py:249
 #, python-format
 msgid "%(who)s at the %(committee)s"
-msgstr "%(who)s au %(committee)s"
+msgstr "%(who)s, %(committee)s"
 
 #: parliament/hansards/views.py:309
 msgid "The Debates of the House of Commons"
@@ -524,7 +524,7 @@ msgstr ""
 
 #: parliament/search/views.py:120
 msgid "Ain’t nobody lookin’ out for you"
-msgstr "Personne ne veille sur vous"
+msgstr "Y’a personne pour vous défendre"
 
 #: parliament/search/views.py:121
 #, python-format
@@ -547,11 +547,11 @@ msgstr "Page introuvable"
 
 #: parliament/templates/404.html:3
 msgid "No go"
-msgstr "Peine perdue"
+msgstr "Cul-de-sac"
 
 #: parliament/templates/404.html:4
 msgid "Lost. So very, very lost."
-msgstr "Perdu. Tellement, tellement perdu."
+msgstr "Perdu. Mais alors, complètement perdu."
 
 #: parliament/templates/404.html:5
 msgid ""
@@ -583,10 +583,10 @@ msgid ""
 "above to get back to less erroneous pages. (Sorry!)"
 msgstr ""
 "Une erreur logicielle s’est produite sur notre serveur, et cette page n’a "
-"pas pu être générée. L’erreur a été consignée, ce qui veut dire—on croise "
-"les doigts!—qu’elle devrait être corrigée bientôt. En attendant, utilisez "
+"pas pu être générée. L’erreur a été consignée, ce qui veut dire — on croise "
+"les doigts! — qu’elle devrait être corrigée bientôt. En attendant, utilisez "
 "les liens et la boîte de recherche ci-dessus pour retourner vers des pages "
-"moins fautives. (Désolé!)"
+"moins fautives. (Désolés!)"
 
 #: parliament/templates/accounts/email-signin.inc.html:1
 msgid "Your email"
@@ -627,7 +627,7 @@ msgid ""
 "Oops! Google signin isn't configured properly -- if you see this error, "
 "please let us know."
 msgstr ""
-"Oups! La connexion avec Google n’est pas configurée correctement -- si vous "
+"Oups! La connexion avec Google n’est pas configurée correctement — si vous "
 "voyez cette erreur, faites-nous signe."
 
 #: parliament/templates/ai_warning.inc:2
@@ -683,8 +683,8 @@ msgid ""
 "You’re signed in as <strong>%(email)s</strong>. If that’s not who you want "
 "to be today, <a href=\"#\" class=\"auth-logout\">sign out</a>."
 msgstr ""
-"Vous êtes connecté en tant que <strong>%(email)s</strong>. Si ce n’est pas "
-"qui vous voulez être aujourd’hui, <a href=\"#\" class=\"auth-"
+"Vous êtes connecté en tant que <strong>%(email)s</strong>. Si vous préférez "
+"être quelqu’un d’autre aujourd’hui, <a href=\"#\" class=\"auth-"
 "logout\">déconnectez-vous</a>."
 
 #: parliament/templates/alerts/list.html:8
@@ -694,7 +694,7 @@ msgid ""
 "your account as a result. Please <a class=\"maillink\">get in touch</a> and "
 "we'll try to figure out the problem."
 msgstr ""
-"Nous avons du mal à livrer les courriels à %(email)s et avons donc désactivé "
+"Nous avons du mal à acheminer les courriels à %(email)s et avons donc désactivé "
 "votre compte. Veuillez <a class=\"maillink\">communiquer avec nous</a> et "
 "nous tenterons de régler le problème."
 
@@ -1006,7 +1006,7 @@ msgstr "Ceci n’est pas un site gouvernemental."
 
 #: parliament/templates/base.html:117
 msgid "Not even sort of."
-msgstr "Pas même un peu."
+msgstr "Pas pantoute."
 
 #: parliament/templates/base.html:119
 msgid "Words"
@@ -1075,8 +1075,8 @@ msgid ""
 "way relates to railways.)"
 msgstr ""
 "(Il n’a rien à voir avec les serments d’office. Son équivalent au Sénat "
-"s’intitule <em>Loi concernant les chemins de fer</em> et&mdash;vous l’aurez "
-"deviné!&mdash;ne concerne aucunement les chemins de fer.)"
+"s’intitule <em>Loi concernant les chemins de fer</em> et &mdash; vous l’aurez "
+"deviné! &mdash; ne concerne aucunement les chemins de fer.)"
 
 #: parliament/templates/bills/bill_detail.html:62
 msgid "Sponsor"
@@ -1274,7 +1274,7 @@ msgid ""
 "law."
 msgstr ""
 "Les projets de loi émanant des députés sont déposés par des députés qui ne "
-"sont pas ministres—des députés de l’opposition ou, parfois, des simples "
+"sont pas ministres — des députés de l’opposition ou, parfois, des simples "
 "députés du parti au pouvoir. Ils deviennent rarement loi."
 
 #: parliament/templates/bills/index.html:45
@@ -1341,7 +1341,7 @@ msgid ""
 msgstr ""
 "Pairé signifie « Je voterais avec mon parti. Mais je ne vote ni pour ni "
 "contre. C’est une entente pour compenser le vote manquant d’un député absent "
-"d’un parti adverse—le député avec qui je suis « pairé ». »"
+"d’un parti adverse — le député avec qui je suis “pairé”. »"
 
 #: parliament/templates/committees/committee_activity.html:7
 #, python-format
@@ -1483,7 +1483,7 @@ msgid ""
 "em>&mdash;that is, the majority of the members chose to <strong>exclude the "
 "public</strong> from the meeting."
 msgstr ""
-"C’est parce que la réunion doit se tenir <em>à huis clos</em>&mdash;c’est-à-"
+"C’est parce que la réunion doit se tenir <em>à huis clos</em> &mdash; c’est-à-"
 "dire que la majorité des membres ont choisi d’<strong>exclure le public</"
 "strong> de la réunion."
 
@@ -1493,7 +1493,7 @@ msgid ""
 "majority of the members chose to <strong>exclude the public</strong> from "
 "the meeting."
 msgstr ""
-"C’est parce que la réunion s’est tenue <em>à huis clos</em>&mdash;c’est-à-"
+"C’est parce que la réunion s’est tenue <em>à huis clos</em> &mdash; c’est-à-"
 "dire que la majorité des membres ont choisi d’<strong>exclure le public</"
 "strong> de la réunion."
 
@@ -1503,7 +1503,7 @@ msgid ""
 "That’s because it <strong>hasn’t happened yet</strong>. The meeting’s "
 "scheduled for %(time)s on %(date)s."
 msgstr ""
-"C’est parce qu’elle <strong>n’a pas encore eu lieu</strong>. La réunion est "
+"C’est parce que la réunion <strong>n’a pas encore eu lieu</strong>. Elle est "
 "prévue le %(date)s à %(time)s."
 
 #: parliament/templates/committees/meeting.html:12
@@ -1902,7 +1902,7 @@ msgid ""
 "districts."
 msgstr ""
 "Si %(name)s est votre député, présentez-vous comme un <strong>électeur de la "
-"circonscription</strong>&mdash;les députés accordent beaucoup plus "
+"circonscription</strong> &mdash; les députés accordent beaucoup plus "
 "d’importance aux lettres provenant de leur circonscription."
 
 #: parliament/templates/politicians/contact.html:13
@@ -1915,7 +1915,7 @@ msgstr "Essayez de poser une question <strong>précise</strong>."
 
 #: parliament/templates/politicians/contact.html:19
 msgid "Paper & Voice"
-msgstr "Papier et voix"
+msgstr "Par la poste ou par téléphone"
 
 #: parliament/templates/politicians/contact.html:24
 msgid "House of Commons"
@@ -2291,8 +2291,8 @@ msgid ""
 "I’d appreciate an <a href='%(mailto)s'>email</a> to point out what you "
 "didn’t like, or write below:"
 msgstr ""
-"J’aimerais beaucoup recevoir un <a href='%(mailto)s'>courriel</a> "
-"m’indiquant ce qui ne vous a pas plu, ou écrivez ci-dessous :"
+"Écrivez-moi un <a href='%(mailto)s'>courriel</a> pour m’indiquer ce qui ne "
+"vous a pas plu, ou utilisez le champ ci-dessous :"
 
 #: parliament/templates/summary_poll.inc:27
 msgid "What was inaccurate or unhelpful?"
