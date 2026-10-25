@@ -24,6 +24,7 @@ def votes():
     
 def bills():
     legisinfo.import_bills(Session.objects.current())
+    legisinfo.import_french_bill_texts()
 
 def sitting_calendar():
     parl_calendar.import_house_schedule()

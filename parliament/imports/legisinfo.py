@@ -1,10 +1,12 @@
 import datetime
 import json
 import re
+from time import sleep
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
 
+import lxml.etree
 import requests
 
 from parliament.bills.models import Bill, BillText, LEGISINFO_BILL_ID_URL
@@ -227,3 +229,21 @@ def _import_bill(bd: BillData, session: Session) -> Bill:
 
     return bill
             
+
+
+def import_french_bill_texts(limit: int | None = 50) -> None:
+    """Fills in the French text and summary of bill texts imported in English only,
+    newest first. (The default limit keeps up with new bills; pass None to backfill.)
+
+    Only from the 42nd Parliament on: before that, the XML has only the cover page."""
+    pending = BillText.objects.filter(text_fr='', bill__session__parliamentnum__gte=42)
+    for bt in pending.select_related('bill').order_by('-created')[:limit]:
+        try:
+            bt.summary_fr, bt.text_fr = get_plain_bill_text(bt.get_url('fr'), lang='fr')
+        except (CannotScrapeException, lxml.etree.XMLSyntaxError, requests.RequestException) as e:
+            logger.warning("Could not get French bill text for %s: %r", bt, e)
+            continue
+        bt.save(update_fields=['summary_fr', 'text_fr'])
+        bt.bill.save()  # to trigger search indexing
+        sleep(.5)
+

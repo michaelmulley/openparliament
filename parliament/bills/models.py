@@ -167,7 +167,7 @@ class Bill(models.Model):
         return reverse('bill', kwargs={
             'session_id': self.session_id, 'bill_number': self.number})
         
-    def get_legisinfo_url(self, lang='en'):
+    def get_legisinfo_url(self, lang=settings.LANGUAGE_CODE[:2]):
         return LEGISINFO_BILL_URL % {
             'lang': lang,
             'bill': self.number,
@@ -177,14 +177,10 @@ class Bill(models.Model):
         
     legisinfo_url = property(get_legisinfo_url)
         
-    def get_billtext_url(self, lang='en'): 
+    def get_billtext_url(self, lang=settings.LANGUAGE_CODE[:2]):
         if not self.text_docid:
             return None
-        url = PARLIAMENT_DOCVIEWER_URL % {
-            'lang': lang,
-            'docid': self.text_docid
-        }
-        return url
+        return PARLIAMENT_DOCVIEWER_URL % {'lang': lang, 'docid': self.text_docid}
 
     def get_text_object(self):
         if not self.text_docid:
@@ -331,13 +327,13 @@ class Bill(models.Model):
                 sponsor_politician_url=self.sponsor_politician.get_absolute_url() if self.sponsor_politician else None,
                 sponsor_politician_membership_url=reverse('politician_membership',
                     kwargs={'member_id': self.sponsor_member_id}) if self.sponsor_member_id else None,
-                text_url=self.get_billtext_url(),
+                text_url=self.get_billtext_url('en'),
                 # other_session_urls=[self.bill.url_for_session(s)
                 #     for s in self.bill.sessions.all()
                 #     if s.id != self.session_id],
                 vote_urls=[vq.get_absolute_url() for vq in VoteQuestion.objects.filter(bill=self)],
                 private_member_bill=self.privatemember,
-                legisinfo_url=self.get_legisinfo_url(),
+                legisinfo_url=self.get_legisinfo_url('en'),
                 status_code=self.status_code,
                 status={'en': str(self.status)}
             )
@@ -353,15 +349,20 @@ class BillText(models.Model):
     text_en = models.TextField()
     text_fr = models.TextField(blank=True)
     summary_en = models.TextField(blank=True)
+    summary_fr = models.TextField(blank=True)
 
     text = language_property('text')
+    summary = language_property('summary')
+
+    def get_url(self, lang: str) -> str:
+        return PARLIAMENT_DOCVIEWER_URL % {'lang': lang, 'docid': self.docid}
 
     def __str__(self):
         return "Document #%d for %s" % (self.docid, self.bill)
 
     @property
     def summary_html(self):
-        summary = self.summary_en
+        summary = self.summary
         if not summary:
             return ''
         return mark_safe('<p>' + summary.replace('\n', '<br>') + '</p>')

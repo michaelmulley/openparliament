@@ -9,12 +9,13 @@ import requests
 from parliament.imports import CannotScrapeException
 
 
-def get_bill_text_xml(bill_or_url) -> lxml.etree.ElementBase:
+def get_bill_text_xml(bill_or_url, lang: str = 'en') -> lxml.etree.ElementBase:
     """Given a Bill object or URL to a full-text page on ourcommons.ca,
-    returns an lxml etree of the XML version of the bill text."""
+    returns an lxml etree of the XML version of the bill text. (Each
+    language's page links to that language's XML.)"""
 
     if hasattr(bill_or_url, 'get_billtext_url'):
-        bill_or_url = bill_or_url.get_billtext_url()
+        bill_or_url = bill_or_url.get_billtext_url(lang)
 
     resp = requests.get(bill_or_url)
     html_root = lxml.html.fromstring(resp.content)
@@ -26,8 +27,9 @@ def get_bill_text_xml(bill_or_url) -> lxml.etree.ElementBase:
     resp2 = requests.get(xml_url)
     return lxml.etree.fromstring(resp2.content)
 
-def get_plain_bill_text(bill_or_url) -> tuple[str, str]:
-    bill_el = get_bill_text_xml(bill_or_url)
+def get_plain_bill_text(bill_or_url, lang: str = 'en') -> tuple[str, str]:
+    """Returns the bill's summary and full text."""
+    bill_el = get_bill_text_xml(bill_or_url, lang)
     body = bill_el.xpath('//Body')
     if not body:
         raise CannotScrapeException("Can't scrape the XML")
