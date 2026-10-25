@@ -58,6 +58,7 @@ JUDGE_NOTES = {
     'adjournment': "",
     'qp': "The transcript contains only what members of one party said during Question Period; the summary describes the subjects that party focused on.",
     'subheds': "The output is a list of topic headings, one per statement or petition.",
+    'translate': "",
 }
 
 ACCURACY_RUBRIC = """You are checking an automatically generated summary of a transcript from the Canadian House of Commons for factual accuracy. {note}
@@ -82,6 +83,16 @@ A link is acceptable if the linked speech or paragraph supports the link text in
 
 Score is the fraction of links that are acceptable. Pass only if every link is acceptable. In your reason, list the unacceptable links by number, with a brief explanation. If there are no links, pass with a score of 1."""
 
+TRANSLATION_RUBRIC = """The output is a machine translation into Canadian French of the English strings below: summaries of debates in the Canadian House of Commons, and headings for them, for the French version of a non-partisan website.
+
+It passes only if every string is translated faithfully (nothing added, dropped, softened or changed in meaning, and attributions to parties and people kept), reads as natural, idiomatic Canadian French, and uses the terminology of the House of Commons' own French publications (député, projet de loi, étape du rapport, période des questions...) and the official French names given in the instructions. Ignore URLs.
+
+Give a score from 0 to 1, where 1 is a translation a professional parliamentary translator would accept as is. In your reason, quote each problem and give a better translation.
+
+<english>
+{{{{transcript}}}}
+</english>"""
+
 # Which tasks produce links to the transcript
 LINK_TASKS = {'bill_party', 'section', 'qp', 'subheds'}
 
@@ -101,7 +112,11 @@ def load_tests(config: dict | None = None) -> list[dict]:
             {'type': 'python', 'value': 'file://promptfoo_eval.py:check_valid', 'metric': 'valid'},
             {'type': 'python', 'value': 'file://promptfoo_eval.py:check_instructions', 'metric': 'instructions'},
         ]
-        if judges:
+        if judges and task == 'translate':
+            asserts.append({'type': 'llm-rubric', 'metric': 'translation',
+                            'value': TRANSLATION_RUBRIC,
+                            'transform': 'file://promptfoo_eval.py:readable_output'})
+        elif judges:
             note = JUDGE_NOTES[task]
             if task != 'subheds':  # for subheds, accuracy is what the link judge checks
                 asserts.append({'type': 'llm-rubric', 'metric': 'accuracy',
@@ -116,7 +131,9 @@ def load_tests(config: dict | None = None) -> list[dict]:
                                 'transform': 'file://promptfoo_eval.py:link_report'})
 
         current = case['current_output']
-        if isinstance(current, list):  # subheds
+        if task == 'translate' and current:
+            current = "\n\n".join(current)
+        elif isinstance(current, list):  # subheds
             current = "\n".join(f"- {topic}" for topic, _ in current)
         tests.append({
             'description': f"{task}: {case['label']}",
@@ -263,6 +280,8 @@ def readable_output(output: str, context: dict) -> str:
             return f"{data['topic']}\n\n{data['summary']}"
         if task == 'subheds':
             return "\n".join(f"- {item['topic']}" for item in load_json_response(output)['headings'])
+        if task == 'translate':
+            return "\n\n".join(load_json_response(output)['translations'])
     except (ValueError, KeyError, TypeError):
         pass
     return strip_markdown_links(output)

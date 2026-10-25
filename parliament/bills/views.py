@@ -117,9 +117,12 @@ class BillDetailView(ModelDetailView):
                 c['page'] = self._render_page(request, reading_speeches, per_page=per_page)
                 if stage_code in ('2', '3', 'report'):
                     try:
-                        c['reading_summary'] = Summary.objects.get(
+                        summary = Summary.objects.get(
                             summary_type='stage_' + stage_code,
                             identifier=bill.get_absolute_url())
+                        # Blank on the French site until it's been translated
+                        if summary.summary_text:
+                            c['reading_summary'] = summary
                     except Summary.DoesNotExist:
                         pass
 

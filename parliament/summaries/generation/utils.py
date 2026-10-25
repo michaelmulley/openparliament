@@ -66,9 +66,9 @@ def save_summary(summary_type: str, identifier: str,
     summary = Summary(summary_type=summary_type, identifier=identifier)
 
     if summary_text:
-        summary.summary_text = summary_text
+        summary.summary_text_en = summary_text
     elif summary_json:
-        summary.summary_json = summary_json
+        summary.summary_json_en = summary_json
     else:
         raise ValueError("No summary text or JSON provided")
     
@@ -84,6 +84,6 @@ def call_llm(prompt: Prompt, transcript: str, model: str | None = None) -> tuple
     Same return values as get_llm_response."""
     if not prompt.munge_urls:
         return get_llm_response(prompt.instructions, transcript, model=model, json=prompt.json)
-    munged, urls_lookup = munge_urls(transcript)
+    munged, urls_lookup = munge_urls(transcript, pattern=prompt.url_pattern)
     resp, meta = get_llm_response(prompt.instructions, munged, model=model, json=prompt.json)
     return unmunge_urls(resp, urls_lookup), meta

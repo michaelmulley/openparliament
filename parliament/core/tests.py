@@ -58,7 +58,7 @@ class NextSittingContextTest(TestCase):
 
     def test_when_in_french(self):
         with translation.override('fr'):
-            self.assertEqual(SittingDay(date=datetime.date(2026, 9, 28)).when(datetime.date(2026, 9, 26)), 'le lundi')
+            self.assertEqual(SittingDay(date=datetime.date(2026, 9, 28)).when(datetime.date(2026, 9, 26)), 'lundi')
             self.assertEqual(SittingDay(date=datetime.date(2026, 10, 5)).when(datetime.date(2026, 9, 26)), 'le lundi 5 octobre')
 
 

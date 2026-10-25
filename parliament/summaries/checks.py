@@ -54,8 +54,14 @@ def gen_string(length=6, rng: random.Random | None = None) -> str:
     characters = string.ascii_letters + string.digits
     return ''.join((rng or random).choices(characters, k=length))
 
-def munge_urls(text: str, rng: random.Random | None = None) -> tuple[str, dict[str, str]]:
-    """Replaces transcript URLs with short opaque ones (/st/xxxxxx).
+# URLs as they appear in transcripts (ending at whitespace or "]"), and as the
+# targets of Markdown links in summaries (ending at the link's ")")
+TRANSCRIPT_URL = r'/(?:debates|committees)/[^\s\]]+'
+MARKDOWN_LINK_URL = r'(?<=\]\()/(?:debates|committees)/[^\s)]+'
+
+def munge_urls(text: str, rng: random.Random | None = None,
+               pattern: str = TRANSCRIPT_URL) -> tuple[str, dict[str, str]]:
+    """Replaces URLs matching `pattern` with short opaque ones (/st/xxxxxx).
 
     Returns the new text and a lookup dict of {munged_url: original_url}.
     """
@@ -74,7 +80,7 @@ def munge_urls(text: str, rng: random.Random | None = None) -> tuple[str, dict[s
             urls[url] = new_url
             urls_lookup[new_url] = url
         return urls[url]
-    return re.sub(r'/(?:debates|committees)/[^\s\]]+', replace_url, text), urls_lookup
+    return re.sub(pattern, replace_url, text), urls_lookup
 
 def unmunge_urls(text: str, urls_lookup: dict[str, str]) -> str:
     def unreplace_url(match):

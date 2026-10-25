@@ -11,7 +11,8 @@ from parliament.hansards.models import Document
 from parliament.activity import utils as activityutils
 from parliament.activity.models import Activity
 from parliament.text_analysis import corpora
-from parliament.summaries.generation import update_hansard_summaries, update_reading_summaries
+from parliament.summaries.generation import (update_hansard_summaries, update_reading_summaries,
+                                             translate_pending_summaries)
 
 import logging
 logger = logging.getLogger(__name__)
@@ -96,3 +97,4 @@ def corpus_for_committees():
 def summaries():
     update_hansard_summaries()
     update_reading_summaries(Session.objects.current())
+    translate_pending_summaries()

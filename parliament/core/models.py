@@ -825,9 +825,9 @@ class SittingDay(models.Model):
         if days_away == 1:
             return _('tomorrow')
         if 1 < days_away < 7:
-            return _('on %s') % formats.date_format(self.date, 'l')
+            return _('on %(weekday)s') % {'weekday': formats.date_format(self.date, 'l')}
         fmt = 'WEEKDAY_MONTH_DAY_FORMAT' if self.date.year == today.year else 'WEEKDAY_DATE_FORMAT'
-        return _('on %s') % formats.date_format(self.date, fmt)
+        return _('on %(date)s') % {'date': formats.date_format(self.date, fmt)}
 
 class SiteNews(models.Model):
     """Entries for the semi-blog on the openparliament homepage."""

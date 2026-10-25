@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 
 def create_hansard_topics_summary(document) -> Summary | None:
-    sections_obj = get_hansard_sections(document)
+    sections_obj = get_hansard_sections(document, language='en')
     if not sections_obj:
         return
     llm_metadata = []

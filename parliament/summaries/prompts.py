@@ -9,12 +9,13 @@ the promptfoo evals in parliament/summaries/eval/, so the evals run the real pro
 and the real validation.
 """
 from dataclasses import dataclass
+import json
 from pathlib import Path
 
 import jinja2
 
-from .checks import (LinkError, check_length, check_markdown_links, load_json_response,
-                     transcript_statement_urls)
+from .checks import (TRANSCRIPT_URL, MARKDOWN_LINK_URL, LinkError, check_length, check_markdown_links,
+                     load_json_response, markdown_links, transcript_statement_urls)
 
 
 @dataclass
@@ -26,6 +27,8 @@ class Prompt:
     para_urls: bool = False
     # Should URLs in the transcript be replaced with short opaque ones? See checks.munge_urls
     munge_urls: bool = True
+    # Which URLs to replace
+    url_pattern: str = TRANSCRIPT_URL
 
 
 _templates = jinja2.Environment(
@@ -195,6 +198,53 @@ def parse_subheds(resp: str, transcript: str) -> list[dict]:
     return items
 
 
+##########################
+# Translation into French
+##########################
+
+TRANSLATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "translations": {"type": "array", "items": {"type": "string"}}
+    },
+    "required": ["translations"],
+    "additionalProperties": False
+}
+
+def translate_prompt(glossary: list[tuple[str, str]]) -> Prompt:
+    """Translates a list of summary strings into French. The input (the "transcript")
+    is translation_input(strings).
+
+    glossary is (English, official French) pairs: headings, bill titles, party names."""
+    return Prompt(render('translate.j2', glossary=glossary), json=TRANSLATE_SCHEMA,
+                  url_pattern=MARKDOWN_LINK_URL)
+
+def translation_input(strings: list[str]) -> str:
+    return json.dumps({"strings": strings}, ensure_ascii=False)
+
+def translation_problems(resp: str, transcript: str) -> tuple[list[str], dict[int, Exception]]:
+    """Returns the translations, and any problems with individual ones (a blank
+    translation, or links that differ from the original's) by index."""
+    strings = json.loads(transcript)["strings"]
+    translations = load_json_response(resp)["translations"]
+    if len(translations) != len(strings):
+        raise ValueError(f"Expected {len(strings)} translations, got {len(translations)}")
+    problems = {}
+    for i, (original, translation) in enumerate(zip(strings, translations)):
+        if not translation.strip():
+            problems[i] = ValueError(f"Empty translation of {original!r}")
+        elif sorted(url for _, url in markdown_links(original)) != sorted(url for _, url in markdown_links(translation)):
+            problems[i] = LinkError(f"Links changed in translation of {original!r}: {translation!r}")
+    return translations, problems
+
+def parse_translation(resp: str, transcript: str) -> list[str]:
+    """Returns the translations, if every one is acceptable."""
+    translations, problems = translation_problems(resp, transcript)
+    if problems:
+        raise next(iter(problems.values()))
+    return translations
+
+
 # The kinds of LLM call, for the evals: task name -> (prompt builder, response parser)
 TASKS = {
     'bill_overview': (bill_overview_prompt, parse_bill_overview),
@@ -203,4 +253,5 @@ TASKS = {
     'adjournment': (adjournment_prompt, parse_adjournment),
     'qp': (qp_prompt, parse_qp),
     'subheds': (subheds_prompt, parse_subheds),
+    'translate': (translate_prompt, parse_translation),
 }

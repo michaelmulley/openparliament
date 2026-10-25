@@ -13,7 +13,7 @@ models) to read, plus automated scores.
 ## Running
 
 ```bash
-# 1. Export the test cases (48 by default, spread across the 6 kinds of LLM call)
+# 1. Export the test cases (56 by default, spread across the 7 kinds of LLM call)
 docker compose exec -T op python manage.py export_summary_evalset
 
 # 2. One-time setup, in this directory. This installs promptfoo and the Claude Agent SDK
@@ -34,7 +34,9 @@ Useful options:
 
 - `--filter-providers 'sonnet|gemini-3.8'`: run only some of the models.
 - `--filter-metadata task=qp`: run only one kind of call. The tasks are `bill_overview`,
-  `bill_party`, `section`, `adjournment`, `qp` and `subheds`.
+  `bill_party`, `section`, `adjournment`, `qp` and `subheds`, plus `translate`, the
+  translation of a finished summary into French (judged on fidelity, fluency and
+  parliamentary terminology rather than accuracy and neutrality).
 - `--filter-metadata tier=quick` (or `tier=thinking`): run only the calls that production
   sends to that model tier.
 - `--repeat 3 --no-cache`: run each case three times, to measure how often a model passes

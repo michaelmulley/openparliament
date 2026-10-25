@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 15:21-0400\n"
+"POT-Creation-Date: 2026-10-24 20:09-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -205,16 +205,16 @@ msgstr "Projet de loi %s (historique)"
 msgid "Bill %s"
 msgstr "Projet de loi %s"
 
-#: parliament/bills/views.py:172
+#: parliament/bills/views.py:175
 msgid "Bills & Votes"
 msgstr "Projets de loi et votes"
 
-#: parliament/bills/views.py:196
+#: parliament/bills/views.py:199
 #, python-format
 msgid "Bills for the %s"
 msgstr "Projets de loi de la %s"
 
-#: parliament/bills/views.py:248
+#: parliament/bills/views.py:251
 #, python-format
 msgid "Votes for the %s"
 msgstr "Votes de la %s"
@@ -247,38 +247,43 @@ msgstr "Chercher dans les transcriptions du comité : %s"
 msgid "%(committee)s in %(year)s"
 msgstr "%(committee)s, en %(year)s"
 
-#: parliament/core/models.py:578
+#: parliament/core/models.py:579
 #, python-format
 msgid "%(parliament)s Parliament, 1st session"
 msgstr "%(parliament)s législature, 1re session"
 
-#: parliament/core/models.py:579
+#: parliament/core/models.py:580
 #, python-format
 msgid "%(parliament)s Parliament, 2nd session"
 msgstr "%(parliament)s législature, 2e session"
 
-#: parliament/core/models.py:580
+#: parliament/core/models.py:581
 #, python-format
 msgid "%(parliament)s Parliament, 3rd session"
 msgstr "%(parliament)s législature, 3e session"
 
-#: parliament/core/models.py:581
+#: parliament/core/models.py:582
 #, python-format
 msgid "%(parliament)s Parliament, 4th session"
 msgstr "%(parliament)s législature, 4e session"
 
-#: parliament/core/models.py:823
+#: parliament/core/models.py:824
 msgid "today"
 msgstr "aujourd’hui"
 
-#: parliament/core/models.py:825
+#: parliament/core/models.py:826
 msgid "tomorrow"
 msgstr "demain"
 
-#: parliament/core/models.py:827 parliament/core/models.py:829
+#: parliament/core/models.py:828
 #, python-format
-msgid "on %s"
-msgstr "le %s"
+msgid "on %(weekday)s"
+msgstr "%(weekday)s"
+
+#: parliament/core/models.py:830
+#, python-format
+msgid "on %(date)s"
+msgstr "le %(date)s"
 
 #: parliament/core/templatetags/ours.py:23
 msgctxt "subject pronoun"
@@ -429,6 +434,19 @@ msgid_plural "%(hours)s hours"
 msgstr[0] "%(hours)s heure"
 msgstr[1] "%(hours)s heures"
 
+#: parliament/hansards/utils.py:123
+msgid "Question Period"
+msgstr "Période des questions"
+
+#: parliament/hansards/utils.py:125
+msgid "Adjournment Debates"
+msgstr "Débats d’ajournement"
+
+#
+#: parliament/hansards/utils.py:127
+msgid "Statements by Members"
+msgstr "Déclarations de députés"
+
 #: parliament/hansards/views.py:247
 #, python-format
 msgid "%(who)s on %(topic)s"
@@ -477,11 +495,11 @@ msgstr "%(party)s, %(riding)s, jusqu’en %(year)s"
 msgid "%(party)s MP for %(riding)s"
 msgstr "%(party)s, %(riding)s"
 
-#: parliament/search/views.py:103
+#: parliament/search/views.py:105
 msgid "You’ve got a confusing postcode"
 msgstr "Votre code postal est ambigu"
 
-#: parliament/search/views.py:104
+#: parliament/search/views.py:106
 #, python-format
 msgid ""
 "Some postal codes might cross riding boundaries. It looks like yours is one "
@@ -492,11 +510,11 @@ msgstr ""
 "semble en faire partie. Pour savoir qui est votre député, consultez <a "
 "href=\"%(url)s\">Élections Canada</a> en indiquant votre adresse complète."
 
-#: parliament/search/views.py:111
+#: parliament/search/views.py:113
 msgid "Can’t find that postcode"
 msgstr "Code postal introuvable"
 
-#: parliament/search/views.py:112
+#: parliament/search/views.py:114
 msgid ""
 "We’re having trouble figuring out where that postcode is. Try asking <a "
 "href=\"http://elections.ca/\">Elections Canada</a> who your MP is."
@@ -504,11 +522,11 @@ msgstr ""
 "Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"http://"
 "elections.ca/\">Élections Canada</a> qui est votre député."
 
-#: parliament/search/views.py:118
+#: parliament/search/views.py:120
 msgid "Ain’t nobody lookin’ out for you"
 msgstr "Personne ne veille sur vous"
 
-#: parliament/search/views.py:119
+#: parliament/search/views.py:121
 #, python-format
 msgid ""
 "It looks like that postal code is in the riding of %(riding)s. There is no "

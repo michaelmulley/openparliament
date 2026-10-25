@@ -12,9 +12,10 @@ from parliament.hansards.models import Document
 from parliament.hansards.utils import get_hansard_sections, get_major_speeches, group_by_party
 from parliament.summaries.checks import munge_urls
 from parliament.summaries.generation.hansard_topics import section_task
+from parliament.summaries.generation.translate import translation_task, summary_json_strings
 from parliament.summaries.generation.utils import get_transcript
 from parliament.summaries.models import Summary
-from parliament.summaries.prompts import TASKS
+from parliament.summaries.prompts import TASKS, translation_input
 
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[2] / 'eval' / 'evalset.json'
 
@@ -26,6 +27,7 @@ TIERS = {
     'adjournment': 'quick',
     'qp': 'thinking',
     'subheds': 'quick',
+    'translate': 'quick',
 }
 
 
@@ -57,6 +59,7 @@ include the summary currently on the site for reference."""
         candidates = defaultdict(list)
         self.hansard_candidates(candidates, options['hansards'])
         self.bill_candidates(candidates, options['bill_summaries'])
+        self.translate_candidates(candidates, options['bill_summaries'])
 
         cases = []
         for task in TASKS:
@@ -87,10 +90,12 @@ include the summary currently on the site for reference."""
     def build_case(self, task: str, c: dict) -> dict:
         build, _ = TASKS[task]
         prompt = build(**c['prompt_args'])
-        statements = c['get_statements']()
-        transcript = get_transcript(statements, para_urls=prompt.para_urls)
+        if 'transcript' in c:
+            transcript = c['transcript']
+        else:
+            transcript = get_transcript(c['get_statements'](), para_urls=prompt.para_urls)
         if prompt.munge_urls:
-            transcript, _ = munge_urls(transcript, rng=random.Random(c['id']))
+            transcript, _ = munge_urls(transcript, rng=random.Random(c['id']), pattern=prompt.url_pattern)
         return {
             'id': c['id'],
             'task': task,
@@ -109,11 +114,11 @@ include the summary currently on the site for reference."""
         for doc in docs:
             doc_url = doc.get_absolute_url()
             try:
-                stored = Summary.objects.get(summary_type='hansard_topics', identifier=doc_url).summary_json
+                stored = Summary.objects.get(summary_type='hansard_topics', identifier=doc_url).summary_json_en
             except Summary.DoesNotExist:
                 stored = []
             stored_by_slug = {s['slug']: s for s in stored}
-            for section in get_hansard_sections(doc):
+            for section in get_hansard_sections(doc, language='en'):
                 task = section_task(section)
                 if task is None:
                     continue
@@ -193,7 +198,7 @@ include the summary currently on the site for reference."""
             major_speeches = get_major_speeches(statements)
             if not major_speeches:
                 continue
-            parts = [p.strip() for p in re.split(r'\n\s*\n', summary.summary_text)]
+            parts = [p.strip() for p in re.split(r'\n\s*\n', summary.summary_text_en)]
             label = f"{bill.number} {summary.get_summary_type_display()}"
             base = dict(label=label, source_url=summary.identifier)
 
@@ -215,3 +220,28 @@ include the summary currently on the site for reference."""
                     parse_args=dict(party_name=party_name),
                     get_statements=lambda s=party_speeches: s,
                     current_output=current))
+
+    def translate_candidates(self, candidates, n_summaries):
+        """Translating recent summaries of both kinds (debate topics and bill debates)."""
+        recent = Summary.objects.exclude(summary_type__contains='_archived_').order_by('-latest_statement_date')
+        for summary in (list(recent.filter(summary_type='hansard_topics')[:n_summaries])
+                        + list(recent.filter(summary_type__startswith='stage_')[:n_summaries])):
+            pairs, to_translate, glossary = translation_task(summary)
+            current = None
+            if summary.summary_json_fr:
+                fr = dict(summary_json_strings(summary.summary_json_fr))
+                by_string = {}
+                for path, s in pairs:
+                    by_string.setdefault(s, fr.get(path))
+                current = [by_string[s] for s in to_translate]
+            elif summary.summary_text_fr:
+                current = [summary.summary_text_fr]
+            candidates['translate'].append({
+                'id': f'translate-{summary.id}',
+                'label': str(summary),
+                'source_url': summary.identifier,
+                'bucket': 'debate topics' if summary.summary_type == 'hansard_topics' else 'bill debate',
+                'prompt_args': {'glossary': sorted(glossary.items())},
+                'transcript': translation_input(to_translate),
+                'current_output': current,
+            })

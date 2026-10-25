@@ -3,6 +3,8 @@ import itertools
 import json
 
 from django.conf import settings
+from django.utils import translation
+from django.utils.translation import gettext as _
 
 from .models import Statement, Document
 from parliament.summaries.models import Summary
@@ -33,7 +35,8 @@ def group_by_party(statements: Iterable[Statement]) -> dict[str, list[Statement]
 
 class HansardSection:
 
-    def __init__(self, s):
+    def __init__(self, s, language):
+        self.language = language  # of the displayed headings; the grouping uses English ones
         self.statements = [s]
         self.other_segments = []
         self.segment_minutes = []
@@ -107,37 +110,44 @@ class HansardSection:
     def get_statements(self, doc):
         return doc.statement_set.filter(slug__in=[s['slug'] for s in self.statements])
 
+    def _heading(self, s, heading):
+        """A statement's heading ('h1', 'h2' or 'h3') in the display language. Older
+        Hansards (and the odd recent statement) have no French headings."""
+        if self.language == 'fr' and s[heading + '_fr']:
+            return s[heading + '_fr']
+        return s[heading + '_en']
+
     @property
     def display_heading(self):
         if self.h1.lower() in ('oral questions', 'oral question period'):
-            return 'Question Period'
+            return _('Question Period')
         if self.h1.lower() == 'adjournment proceedings':
-            return 'Adjournment Debates'
+            return _('Adjournment Debates')
         if self.h1.lower() == 'statements by members':
-            return 'Statements by Members' # the capitalization is inconsistent in Hansard
+            return _('Statements by Members') # the capitalization is inconsistent in Hansard
         if self.bill_debated:
-            return self.h2
-        for heading in ('h3_en', 'h2_en', 'h1_en'):
-            last = self.statements[0][heading].lower()
+            return self._heading(self.statements[0], 'h2')
+        for heading in ('h3', 'h2', 'h1'):
+            last = self.statements[0][heading + '_en'].lower()
             for s in self.statements:
-                if not s[heading] or s[heading].lower() != last:
+                if not s[heading + '_en'] or s[heading + '_en'].lower() != last:
                     break
             else:
-                return self.statements[0][heading]
+                return self._heading(self.statements[0], heading)
 
     @property
     def subheds(self):
         if self.h1.lower() in ('oral questions', 'oral question period', 'statements by members', 'adjournment proceedings'):
-            heading = 'h2_en'
+            heading = 'h2'
         elif self.h2 == 'Petitions':
-            heading = 'h3_en'
+            heading = 'h3'
         else:
             return []
         r = {}
         for s in self.statements:
-            if s[heading] and s[heading] not in r:
-                r[s[heading]] = s['slug']
-        return list(r.items())
+            if s[heading + '_en'] and s[heading + '_en'] not in r:
+                r[s[heading + '_en']] = (self._heading(s, heading), s['slug'])
+        return list(r.values())
     
     def to_json(self):
         return dict((k, getattr(self, k)) for k in ('other_segments', 'slug', 'all_slugs', 
@@ -148,8 +158,10 @@ class HansardSection:
         return f"{self.display_heading} ** {self.h1} -- {self.h2} -- {self.h3 + " -- " if self.h3 else ''}{self.wordcount} words, n={len(self.statements)} {self.bill_debated}"
     
 
-def get_hansard_sections(doc) -> list[dict]:
+def get_hansard_sections(doc, language: str | None = None) -> list[dict]:
     """Given a Hansard Document, returns a list of dicts, each representing a section of the Hansard.
+
+    Headings are in `language`, the site's language by default.
     
     Keys are:
     - slug: slug of the first statement in the section; can be used to make a link
@@ -166,7 +178,9 @@ def get_hansard_sections(doc) -> list[dict]:
     r = {}
     current = None
 
-    statements = doc.statement_set.values('h1_en', 'h2_en', 'h3_en', 'slug', 'wordcount', 'time', 'bill_debated__number', 'bill_debate_stage', 'procedural', 'sequence')
+    language = language or settings.LANGUAGE_CODE[:2]
+    statements = doc.statement_set.values('h1_en', 'h2_en', 'h3_en', 'h1_fr', 'h2_fr', 'h3_fr', 'slug', 'wordcount',
+                                          'time', 'bill_debated__number', 'bill_debate_stage', 'procedural', 'sequence')
 
     def _save_current():
         if current and current.wordcount:
@@ -177,7 +191,7 @@ def get_hansard_sections(doc) -> list[dict]:
     
     for s in statements:
         if current is None:
-            current = HansardSection(s)
+            current = HansardSection(s, language)
             continue
 
         if s['h2_en'].lower().startswith('questions '):
@@ -192,9 +206,10 @@ def get_hansard_sections(doc) -> list[dict]:
             current.add_statement(s)
         else:
             _save_current()
-            current = HansardSection(s)
+            current = HansardSection(s, language)
     _save_current()
-    return [s.to_json() for s in r.values() if s.should_include]
+    with translation.override(language):
+        return [s.to_json() for s in r.values() if s.should_include]
 
 def get_hansard_sections_or_summary(document: Document) -> tuple[list[dict], Summary | None]:
     """Returns the summary structure and either a Summary object (if it's a saved LLM summary) or None, if it isn't."""
