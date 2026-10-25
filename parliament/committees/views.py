@@ -201,11 +201,12 @@ class EvidenceAnalysisView(TextAnalysisView):
     def get_corpus_name(self, request, committee_slug, **kwargs):
         return committee_slug
 
-    def get_analysis(self, request, **kwargs):
-        analysis = super(EvidenceAnalysisView, self).get_analysis(request, **kwargs)
+    def get_analysis(self, request, lang, **kwargs):
+        analysis = super(EvidenceAnalysisView, self).get_analysis(request, lang, **kwargs)
         word = analysis.top_word
-        if word and word != request.evidence.most_frequent_word:
-            Document.objects.filter(id=request.evidence.id).update(most_frequent_word=word)
+        field = 'most_frequent_word_' + lang
+        if word and word != getattr(request.evidence, field):
+            Document.objects.filter(id=request.evidence.id).update(**{field: word})
         return analysis
 
 evidence_analysis = EvidenceAnalysisView.as_view()

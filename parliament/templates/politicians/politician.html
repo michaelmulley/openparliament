@@ -59,10 +59,10 @@
     </ul>
     {% endif %}
 
-    {% if info.favourite_word %}
+    {% if favourite_word %}
     <h3>{% trans "Crucial Fact" %}</h3>
     <ul class="bulleted">
-        <li>{% with hisher=pol|hisher word=info.favourite_word %}{% if member.current %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> is <strong>{{ word }}</strong>.{% endblocktrans %}{% else %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> was <strong>{{ word }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</li>
+        <li>{% with hisher=pol|hisher word=favourite_word %}{% if member.current %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> is <strong>{{ word }}</strong>.{% endblocktrans %}{% else %}{% blocktrans %}{{ hisher }} <span data-tooltip class="tipunderline" title="Most frequently spoken word in Parliament, compared to other MPs.">favourite word</span> was <strong>{{ word }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</li>
     </ul>
     {% endif %}
 

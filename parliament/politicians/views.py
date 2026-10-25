@@ -166,6 +166,7 @@ class PoliticianView(ModelDetailView):
             'show_statements': show_statements,
             'activities': activity.iter_recent(Activity.public.filter(politician=pol)),
             'search_placeholder': _("Search %s in Parliament") % pol.name,
+            'favourite_word': pol.info().get(_favourite_word_key(settings.LANGUAGE_CODE)),
             'wordcloud_js': TextAnalysis.objects.get_wordcloud_js(
                 key=pol.get_absolute_url() + 'text-analysis/')
         }
@@ -318,6 +319,10 @@ class PoliticianActivityFeed(Feed):
     def item_pubdate(self, activity):
         return datetime.datetime(activity.date.year, activity.date.month, activity.date.day)
 
+def _favourite_word_key(lang):
+    # The English key predates French
+    return 'favourite_word' if lang == 'en' else 'favourite_word_' + lang
+
 class PoliticianTextAnalysisView(TextAnalysisView):
 
     expiry_days = 14
@@ -330,11 +335,12 @@ class PoliticianTextAnalysisView(TextAnalysisView):
         request.pol = pol
         return pol.get_text_analysis_qs()
 
-    def get_analysis(self, request, **kwargs):
-        analysis = super(PoliticianTextAnalysisView, self).get_analysis(request, **kwargs)
+    def get_analysis(self, request, lang, **kwargs):
+        analysis = super(PoliticianTextAnalysisView, self).get_analysis(request, lang, **kwargs)
         word = analysis.top_word
-        if word and word != request.pol.info().get('favourite_word'):
-            request.pol.set_info('favourite_word', word)
+        key = _favourite_word_key(lang)
+        if word and word != request.pol.info().get(key):
+            request.pol.set_info(key, word)
         return analysis
 
 analysis = PoliticianTextAnalysisView.as_view()   

@@ -29,18 +29,63 @@ STOPWORDS = frozenset(["i", "me", "my", "myself", "we", "our", "ours", "ourselve
     "thank", "really", "much", "there's", 'yes', 'no'
 ])
 
+FRENCH_STOPWORDS = frozenset([
+    "au", "aux", "avec", "ce", "ces", "dans", "de", "des", "du", "elle", "en", "et",
+    "eux", "il", "ils", "je", "la", "le", "les", "leur", "lui", "ma", "mais", "me", "même",
+    "mes", "moi", "mon", "ne", "nos", "notre", "nous", "on", "ou", "par", "pas", "pour",
+    "qu", "que", "qui", "sa", "se", "ses", "son", "sur", "ta", "te", "tes", "toi", "ton",
+    "tu", "un", "une", "vos", "votre", "vous", "à", "y", "été", "étant", "suis", "es",
+    "est", "sommes", "êtes", "sont", "serai", "sera", "serons", "serez", "seront",
+    "serais", "serait", "serions", "seriez", "seraient", "étais", "était", "étions",
+    "étiez", "étaient", "fut", "sois", "soit", "soyons", "soyez", "soient", "ayant", "eu",
+    "ai", "as", "avons", "avez", "ont", "aura", "aurons", "aurez", "auront", "aurais",
+    "aurait", "aurions", "auriez", "auraient", "avais", "avait", "avions", "aviez",
+    "avaient", "aie", "ait", "ayons", "ayez", "aient", # roughly the nltk stopwords list
+    "cette", "cet", "celle", "celles", "celui", "ceux", "cela", "ceci", "ça", "dont",
+    "où", "tout", "tous", "toute", "toutes", "aussi", "également", "plus", "moins",
+    "très", "bien", "comme", "alors", "donc", "ainsi", "encore", "autre", "autres",
+    "sans", "sous", "entre", "depuis", "avant", "après", "chez", "contre", "vers", "si",
+    "non", "oui", "quand", "comment", "pourquoi", "lorsque", "parce", "puis", "déjà",
+    "toujours", "jamais", "rien", "chaque", "quelque", "quelques", "beaucoup", "peu",
+    "trop", "ici", "là", "aujourd'hui", "maintenant", "vraiment", "être", "avoir",
+    "faire", "fait", "font", "dit", "dire", "va", "vont", "allons", "peut", "peuvent",
+    "pouvons", "pourrait", "pourraient", "doit", "doivent", "devons", "devrait",
+    "devraient", "faut", "veux", "veut", "voulons", "veulent", "pense", "pensons",
+    "crois", "sais", "parle", "parler", "merci", "remercie", "d'accord", "est-ce", "effet",
+    "gouvernement", "chambre", "comité", "président", "présidente", "monsieur",
+    "madame", "mme", "député", "députée", "députés", "députées", "ministre", "premier",
+    "première", "canada", "canadiens", "canadiennes", "canadien", "canadienne",
+    "parlement", "projet", "loi", "lois", "motion", "gens", "temps", "fois", "jour",
+    "jours", "pays", "deux", "honorable", "collègue", "collègues", "ordre", "parti",
+    "question", "ministère", "nouveau", "nouvelle", "législation",
+])
+
+STOPWORDS_BY_LANG = {'en': STOPWORDS, 'fr': FRENCH_STOPWORDS}
+
 
 r_punctuation = re.compile(r"[^\s\w0-9'’—-]", re.UNICODE)
 r_whitespace = re.compile(r'[\s—]+')
+# French elisions: l'économie, qu'il, jusqu'à
+r_french_elision = re.compile(r"^(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu|quoiqu)['’]")
+# French thousands separators: 30 000
+r_french_thousands = re.compile(r'(?<=\d)\s(?=\d{3}\b)')
 
-def text_token_iterator(text):
-    text = r_punctuation.sub('', text.lower())
+def strip_elision(word):
+    return r_french_elision.sub('', word)
+
+def text_token_iterator(text, lang='en', strip_elisions=False):
+    text = text.lower().replace('\u2011', '-')  # non-breaking hyphen
+    if lang == 'fr':
+        text = r_french_thousands.sub('', text)
+    text = r_punctuation.sub('', text)
     for word in r_whitespace.split(text):
+        if strip_elisions:
+            word = strip_elision(word)
         yield word
 
-def statements_token_iterator(statements, statement_separator=None):
+def statements_token_iterator(statements, lang='en', statement_separator=None, strip_elisions=False):
     for statement in statements:
-        for x in text_token_iterator(statement.text_plain()):
+        for x in text_token_iterator(statement.text_plain(lang), lang, strip_elisions):
             yield x
         if statement_separator is not None:
             yield statement_separator
@@ -78,7 +123,7 @@ class FrequencyModel(dict):
     def __missing__(self, key):
         return float()
 
-    def diff(self, other, min_ratio=None):
+    def diff(self, other, min_ratio=None, stopwords=STOPWORDS):
         """
         Given another FrequencyModel, returns a FrequencyDiffResult containing the difference
         between the probability of a given word appears in this FrequencyModel vs the other
@@ -88,7 +133,7 @@ class FrequencyModel(dict):
         """
         r = FrequencyDiffResult()
         for k, v in self.items():
-            if k not in STOPWORDS:
+            if k not in stopwords:
                 if min_ratio and other[k] and (v / other[k] < min_ratio):
                     continue
                 r[k] = self[k] - other[k]
@@ -103,8 +148,10 @@ class FrequencyModel(dict):
         return nlargest(n, iter(self.items()), key=itemgetter(1))
 
     @classmethod
-    def from_statement_qs(cls, qs, ngram=1, min_count=1):
-        it = statements_token_iterator(qs.iterator(), statement_separator='/')
+    def from_statement_qs(cls, qs, ngram=1, min_count=1, lang='en'):
+        # Count l'économie as économie, but keep phrases like « chef de l'opposition » whole
+        it = statements_token_iterator(qs.iterator(), lang, statement_separator='/',
+                                       strip_elisions=(lang == 'fr' and ngram == 1))
         if ngram > 1:
             it = ngram_iterator(it, ngram)
         return cls(it, min_count=min_count)

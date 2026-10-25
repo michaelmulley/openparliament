@@ -7,20 +7,26 @@ from django.conf import settings
 
 from parliament.text_analysis.frequencymodel import FrequencyModel
 
-def _get_background_model_path(corpus_name, n):
+LANGUAGES = ('en', 'fr')
+
+def _get_background_model_path(corpus_name, n, lang):
     # Sanitize corpus_name, since it might be user input
-    corpus_name = re.sub(r'[^a-z0-9-]', '', corpus_name) 
+    corpus_name = re.sub(r'[^a-z0-9-]', '', corpus_name)
+    if lang != 'en':
+        # English models predate other languages, so have no suffix
+        corpus_name += '.' + lang
     return os.path.join(settings.PARLIAMENT_LANGUAGE_MODEL_PATH, '%s.%dgram' % (corpus_name, n))
 
-def load_background_model(corpus_name, n):
-    with open(_get_background_model_path(corpus_name, n), 'rb') as f:
+def load_background_model(corpus_name, n, lang):
+    with open(_get_background_model_path(corpus_name, n, lang), 'rb') as f:
         return pickle.load(f)
 
 def generate_background_models(corpus_name, statements, ngram_lengths=[1,2,3]):
-    for n in ngram_lengths:
-        bg = FrequencyModel.from_statement_qs(statements, ngram=n, min_count=5 if n < 3 else 3)
-        with open(_get_background_model_path(corpus_name, n), 'wb') as f:
-            pickle.dump(bg, f, pickle.HIGHEST_PROTOCOL)
+    for lang in LANGUAGES:
+        for n in ngram_lengths:
+            bg = FrequencyModel.from_statement_qs(statements, ngram=n, min_count=5 if n < 3 else 3, lang=lang)
+            with open(_get_background_model_path(corpus_name, n, lang), 'wb') as f:
+                pickle.dump(bg, f, pickle.HIGHEST_PROTOCOL)
 
 def generate_for_debates():
     from parliament.hansards.models import Statement

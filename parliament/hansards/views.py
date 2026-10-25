@@ -342,11 +342,12 @@ class HansardAnalysisView(TextAnalysisView):
             # qs = qs.filter(member__party__slug=request.GET['party'])
         return qs
 
-    def get_analysis(self, request, **kwargs):
-        analysis = super(HansardAnalysisView, self).get_analysis(request, **kwargs)
+    def get_analysis(self, request, lang, **kwargs):
+        analysis = super(HansardAnalysisView, self).get_analysis(request, lang, **kwargs)
         word = analysis.top_word
-        if word and word != request.hansard.most_frequent_word:
-            Document.objects.filter(id=request.hansard.id).update(most_frequent_word=word)
+        field = 'most_frequent_word_' + lang
+        if word and word != getattr(request.hansard, field):
+            Document.objects.filter(id=request.hansard.id).update(**{field: word})
         return analysis
 
 hansard_analysis = HansardAnalysisView.as_view()

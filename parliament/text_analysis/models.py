@@ -10,6 +10,7 @@ from django.template.defaultfilters import escapejs
 from django.utils.safestring import mark_safe
 
 from parliament.text_analysis.analyze import analyze_statements
+from parliament.text_analysis.corpora import LANGUAGES
 
 class TextAnalysisManager(models.Manager):
 
@@ -25,10 +26,10 @@ class TextAnalysisManager(models.Manager):
         if always_update or not analysis.probability_data_json:
             # Set a cache value so we don't have multiple server process trying
             # to do the same calculations at the same time
-            cache_key = 'text_analysis:' + key
+            cache_key = 'text_analysis:%s:%s' % (lang, key)
             if (not cache.get(cache_key)) and qs.exists():
                 cache.set(cache_key, True, 60)
-                analysis.probability_data_json = json.dumps(analyze_statements(qs, corpus_name))
+                analysis.probability_data_json = json.dumps(analyze_statements(qs, corpus_name, lang))
                 if expiry_days:
                     analysis.expires = datetime.datetime.now() + datetime.timedelta(days=expiry_days)
                 analysis.save()
@@ -38,10 +39,14 @@ class TextAnalysisManager(models.Manager):
         return self.get_or_create_from_statements(key, qs, corpus_name, lang, always_update=True)
 
     def get_wordcloud_js(self, key, lang=settings.LANGUAGE_CODE):
-        data = self.filter(key=key, lang=lang).values_list('probability_data_json', 'expires')
-        if data and (data[0][1] is None or data[0][1] > datetime.datetime.now()):
-            js = 'OP.wordcloud.drawSVG(%s, wordcloud_opts);' % data[0][0]
-        elif settings.PARLIAMENT_GENERATE_TEXT_ANALYSIS:
+        current = {a.lang: a.probability_data_json for a in self.filter(key=key) if not a.expired}
+        generate = settings.PARLIAMENT_GENERATE_TEXT_ANALYSIS and set(LANGUAGES) - set(current)
+        if lang in current:
+            js = 'OP.wordcloud.drawSVG(%s, wordcloud_opts);' % current[lang]
+            if generate:
+                # The view also generates the other languages' analyses
+                js += ' $.get("%s");' % escapejs(key)
+        elif generate:
             js = '$.getJSON("%s", function(data) { if (data) OP.wordcloud.drawSVG(data, wordcloud_opts); });' % escapejs(key)
         else:
             js = ''
