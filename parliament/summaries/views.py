@@ -10,15 +10,15 @@ class SummaryPollView(View):
         summary_id = request.POST.get('summary_id')
         try:
             summary = Summary.objects.get(id=summary_id)
-        except Summary.DoesNotExist:
+        except (Summary.DoesNotExist, ValueError):
             return HttpResponseBadRequest('Invalid summary ID')
         try:
             vote = int(request.POST.get('vote'))
-        except ValueError:
+        except (TypeError, ValueError):
             return HttpResponseBadRequest('Vote is required')
         ip = get_client_ip(request)
         if not SummaryPoll.objects.filter(summary=summary, user_ip=ip).exists():
-            SummaryPoll.objects.create(summary=summary, vote=vote, user_ip=ip, user_agent=request.META['HTTP_USER_AGENT'][:250])
+            SummaryPoll.objects.create(summary=summary, vote=vote, user_ip=ip, user_agent=request.META.get('HTTP_USER_AGENT', '')[:250])
         return HttpResponse('OK')
     
 summary_poll = SummaryPollView.as_view()
@@ -28,7 +28,7 @@ class SummaryFeedbackView(View):
         summary_id = request.POST.get('summary_id')
         try:
             summary = Summary.objects.get(id=summary_id)
-        except Summary.DoesNotExist:
+        except (Summary.DoesNotExist, ValueError):
             return HttpResponseBadRequest('Invalid summary ID')
         feedback = request.POST.get('feedback')
         if not feedback:
