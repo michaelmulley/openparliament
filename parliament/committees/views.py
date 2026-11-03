@@ -136,6 +136,14 @@ def _get_meeting(committee_slug, session_id, number):
     except CommitteeMeeting.DoesNotExist:
         raise Http404
 
+def _get_meeting_with_evidence(committee_slug, session_id, number):
+    """Like _get_meeting, but 404s if the meeting has no transcript,
+    e.g. if it was in camera."""
+    meeting = _get_meeting(committee_slug, session_id, number)
+    if not meeting.evidence:
+        raise Http404
+    return meeting
+
 class CommitteeMeetingListView(ModelListView):
 
     resource_name = 'Committee meetings'
@@ -175,6 +183,9 @@ class CommitteeMeetingView(ModelDetailView):
         document = meeting.evidence
         if document:
             return document_view(request, document, meeting=meeting, slug=slug)
+        elif slug:
+            # No transcript, so no speech to show
+            raise Http404
         else:
             return render(request, "committees/meeting.html", {
                 'meeting': meeting,
@@ -183,15 +194,13 @@ class CommitteeMeetingView(ModelDetailView):
 committee_meeting = CommitteeMeetingView.as_view()
 
 def evidence_ourcommons_redirect(request, committee_slug, session_id, number, slug):
-    meeting = _get_meeting(committee_slug, session_id, number)
+    meeting = _get_meeting_with_evidence(committee_slug, session_id, number)
     return statement_ourcommons_redirect(meeting.evidence, slug)
 
 class EvidenceAnalysisView(TextAnalysisView):
 
     def get_qs(self, request, **kwargs):
-        m = _get_meeting(**kwargs)
-        if not m.evidence:
-            raise Http404
+        m = _get_meeting_with_evidence(**kwargs)
         qs = m.evidence.statement_set.all()
         request.evidence = m.evidence
         # if 'party' in request.GET:
@@ -232,7 +241,7 @@ class CommitteeMeetingStatementView(ModelDetailView):
     resource_name = 'Speech (committee meeting)'
 
     def get_object(self, request, committee_slug, session_id, number, slug):
-        meeting = _get_meeting(committee_slug, session_id, number)
+        meeting = _get_meeting_with_evidence(committee_slug, session_id, number)
         return meeting.evidence.statement_set.get(slug=slug)
 
     def get_related_resources(self, request, qs, result):
@@ -248,12 +257,7 @@ committee_meeting_statement = CommitteeMeetingStatementView.as_view()
 
 def evidence_permalink(request, committee_slug, session_id, number, slug):
 
-    try:
-        meeting = CommitteeMeeting.objects.select_related('evidence', 'committee').get(
-            committee__slug=committee_slug, session=session_id, number=number)
-    except CommitteeMeeting.DoesNotExist:
-        raise Http404
-
+    meeting = _get_meeting_with_evidence(committee_slug, session_id, number)
     doc = meeting.evidence
     statement = get_object_or_404(Statement, document=doc, slug=slug)
 

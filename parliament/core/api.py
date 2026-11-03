@@ -208,6 +208,10 @@ class APIFilters(object):
             url_bits = val.rstrip('/').split('/')
             try:
                 return qs.filter(**(query_func(url_bits)))
+            except IndexError:
+                # The value didn't have enough URL segments, e.g. bill=C-10
+                raise BadRequest("Invalid value for %s: expected a URL%s" % (
+                    filter_name, ', ' + help if help else ''))
             except ValueError as e:
                 raise BadRequest(e)
         inner.help = help
