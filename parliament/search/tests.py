@@ -2,7 +2,7 @@ import datetime
 import unittest
 from unittest import mock
 
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import translation
 
 from parliament.search import es_index
@@ -11,7 +11,9 @@ from parliament.search.es import (
     build_suggest_body, find_bill_numbers, normalize_query, split_negations)
 from parliament.search.management.commands.consume_indexing_queue import collapse_tasks
 from parliament.search.models import IndexingTask
-from parliament.search.utils import parse_date_filter, politician_result_html, title_key
+from parliament.core.models import ElectedMember, Party, Politician, Riding
+from parliament.search import views as search_views
+from parliament.search.utils import SearchPaginator, parse_date_filter, politician_result_html, title_key
 
 NOW = datetime.datetime(2026, 9, 5, 12)
 
@@ -626,3 +628,60 @@ class CollapseTasksTests(SimpleTestCase):
 
     def test_empty(self):
         self.assertEqual(collapse_tasks([]), ({}, set()))
+
+
+class SearchPaginationTests(SimpleTestCase):
+
+    @mock.patch('parliament.search.views.SearchQuery')
+    def test_pages_past_the_result_window_404(self, search_query):
+        # Elasticsearch errors if asked for anything past its 10,000th result
+        for page in (search_views.MAX_PAGE + 1, 724, 441308571, 0, -3):
+            resp = self.client.get('/search/', {'q': 'defeated', 'page': page})
+            self.assertEqual(resp.status_code, 404, page)
+        search_query.assert_not_called()
+
+    def test_paginator_stops_at_max_pages(self):
+        page = SearchPaginator([], 20000, 665, 15, max_pages=666)
+        self.assertEqual(page.num_pages, 666)
+        self.assertEqual(page.paginator.count, 20000)
+        self.assertTrue(page.has_next())
+        page = SearchPaginator([], 20000, 666, 15, max_pages=666)
+        self.assertFalse(page.has_next())
+        self.assertEqual(SearchPaginator([], 40, 1, 15, max_pages=666).num_pages, 3)
+
+
+class PostcodeSearchTests(TestCase):
+
+    def setUp(self):
+        # Riding.save() doesn't take create()'s arguments
+        self.riding = Riding(name_en='Saskatoon—University', slug='saskatoon-university',
+            province='SK', edid=47010, current=True)
+        self.riding.save()
+        pol = Politician.objects.create(name='Corey Tochor', name_given='Corey', name_family='Tochor',
+            slug='corey-tochor')
+        party = Party.objects.create(name_en='Conservative', slug='CPC')
+        ElectedMember.objects.create(politician=pol, riding=self.riding, party=party,
+            start_date=datetime.date(2025, 4, 28))
+
+    @mock.patch('parliament.search.views.requests')
+    def test_riding_renamed_on_ourcommons(self, requests):
+        # ourcommons.ca knows the riding by a name we don't have
+        requests.post.return_value.json.return_value = {
+            'currentMembers': [{'constituencyNameEn': 'Saskatoon East'}], 'pastMembers': []}
+        # but Elections Canada gives us its ID
+        requests.get.return_value.status_code = 302
+        requests.get.return_value.headers = {
+            'Location': '/Scripts/vis/Profile?L=e&ED=47010&EV=99&EV_TYPE=6&QID=-1&PAGEID=20'}
+        with self.assertLogs('parliament.search.views', 'ERROR') as logs:
+            resp = self.client.get('/search/', {'q': 'S7N 3B6'})
+        self.assertRedirects(resp, '/politicians/corey-tochor/', fetch_redirect_response=False)
+        self.assertIn("'Saskatoon East', which isn't a current riding", str(logs.records[0].exc_info[1]))
+
+    @mock.patch('parliament.search.views.requests')
+    def test_unknown_riding(self, requests):
+        requests.post.return_value.json.return_value = {
+            'currentMembers': [{'constituencyNameEn': 'Saskatoon East'}], 'pastMembers': []}
+        requests.get.return_value.status_code = 200
+        with self.assertLogs('parliament.search.views', 'ERROR'):
+            resp = self.client.get('/search/', {'q': 'S7N3B6'})
+        self.assertContains(resp, 'find that postcode')

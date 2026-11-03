@@ -27,6 +27,8 @@ from parliament.utils.views import adaptive_redirect
 logger = logging.getLogger(__name__)
 
 PER_PAGE = getattr(settings, 'SEARCH_RESULTS_PER_PAGE', 15)
+# Elasticsearch refuses to page past its 10,000-result max_result_window
+MAX_PAGE = 10000 // PER_PAGE
 
 
 @vary_on_headers('X-Requested-With')
@@ -52,6 +54,8 @@ def search(request):
                 pagenum = 1
         else:
             pagenum = 1
+        if not 1 <= pagenum <= MAX_PAGE:
+            raise Http404
         startfrom = (pagenum - 1) * PER_PAGE
 
         party_labels = {p.short_name_en: p.short_name for p in Party.objects.all()}
@@ -73,7 +77,7 @@ def search(request):
             party_labels=party_labels,
             province_labels=PROVINCE_LOOKUP,
             page=SearchPaginator(query_obj.documents, query_obj.hits,
-                pagenum, PER_PAGE)
+                pagenum, PER_PAGE, max_pages=MAX_PAGE)
         )
 
         ctx.update(query_obj.validated_user_params)
@@ -195,8 +199,12 @@ def postcode_to_riding_ourcommons(postcode):
         riding_name = content['pastMembers'][0]['constituencyNameEn']
     else:
         raise Exception(f"Cannot understand ourcommons response for postcode {postcode}")
-    
-    return Riding.objects.get_by_name(riding_name)
+
+    try:
+        return Riding.objects.get_by_name(riding_name)
+    except Riding.DoesNotExist:
+        raise Riding.DoesNotExist(f"ourcommons.ca says {postcode} is in {riding_name!r}, "
+                                  "which isn't a current riding in our database. Was it renamed?")
 
 def try_politician_first(request):
     try:

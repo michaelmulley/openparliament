@@ -10,10 +10,13 @@ _FakePaginator = namedtuple('FakePaginator', 'num_pages count')
 class SearchPaginator(object):
     """A dumb imitation of the Django Paginator."""
 
-    def __init__(self, object_list, hits, pagenum, perpage):
+    def __init__(self, object_list, hits, pagenum, perpage, max_pages=None):
         self.object_list = object_list
         self.hits = hits
         self.num_pages = int(math.ceil(float(self.hits) / float(perpage)))
+        if max_pages:
+            # Don't link to pages we can't serve
+            self.num_pages = min(self.num_pages, max_pages)
         self.number = pagenum
         self.start_index = ((pagenum - 1) * perpage) + 1
         self.end_index = self.start_index + perpage - 1
