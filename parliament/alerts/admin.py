@@ -4,7 +4,8 @@ from parliament.alerts.models import *
 
 class TopicAdmin(admin.ModelAdmin):
 
-    list_display = ['query', 'created', 'last_found']
+    list_display = ['query', 'language', 'created', 'last_found']
+    list_filter = ['language']
     search_fields = ['query']
     ordering = ['-created']
 

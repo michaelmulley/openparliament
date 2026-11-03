@@ -20,8 +20,8 @@ def home(request):
     latest_hansard = Document.debates.filter(date__isnull=False, public=True)[0]
     hansard_topics_data, hansard_topics_summary_obj = get_hansard_sections_or_summary(latest_hansard)
     recently_debated_bills = Bill.objects.filter(
-            latest_debate_date__isnull=False).order_by('-latest_debate_date').values(
-                'session', 'number', 'name_en', 'short_title_en'
+            latest_debate_date__isnull=False).order_by('-latest_debate_date').only(
+                'session_id', 'number', 'name_en', 'name_fr', 'short_title_en', 'short_title_fr'
             )[:6]
     c = {
         'latest_hansard': latest_hansard,

@@ -13,7 +13,9 @@ from django.urls import reverse
 from urllib.parse import urlencode
 from django.db import models
 from django.template import loader
+from django.utils import translation
 from django.utils.html import strip_tags
+from django.utils.translation import gettext as _
 import mrml
 
 from parliament.core.models import Politician
@@ -49,6 +51,12 @@ def _budget_full_text(documents, budget=HTML_EMAIL_TEXT_BUDGET):
     return result
 
 
+def site_url(language):
+    """The site for a language. Alert e-mails in both languages are sent from
+    one site, and link to the site of the alert's language."""
+    return settings.PARLIAMENT_SITE_URLS[language]
+
+
 def render_mjml(template_name, ctx):
     """Renders a Django template of MJML and compiles it to e-mail HTML."""
     output = mrml.to_html(loader.render_to_string(template_name, ctx))
@@ -59,14 +67,15 @@ def render_mjml(template_name, ctx):
 
 class TopicManager(models.Manager):
 
-    def get_or_create_by_query(self, query):
-        query_obj = SearchQuery(query)
+    def get_or_create_by_query(self, query, language=None):
+        language = language or settings.LANGUAGE_CODE[:2]
+        query_obj = SearchQuery(query, language=language)
         if 'Date' in query_obj.filters:
             del query_obj.filters['Date']  # Date filters make no sense in alerts
         normalized_query = query_obj.normalized_query
         if not normalized_query:
             raise ValueError("Invalid query")
-        return self.get_or_create(query=normalized_query)
+        return self.get_or_create(query=normalized_query, language=language)
 
     def active(self):
         """Topics somebody is currently subscribed to."""
@@ -79,17 +88,26 @@ class Topic(models.Model):
     Statements and bills are matched against every active topic as they are
     indexed (parliament.alerts.matching records a TopicMatch for each hit),
     and send_email_alerts mails out the matches recorded since its last run.
+
+    The same query in another language is another topic: it searches that
+    language's text, and its e-mails are in that language.
     """
-    query = models.CharField(max_length=800, unique=True)
+    query = models.CharField(max_length=800)
+    language = models.CharField(max_length=2, default='en')
     created = models.DateTimeField(default=datetime.datetime.now)
     last_checked = models.DateTimeField(blank=True, null=True)  # last time alerts were sent for it
     last_found = models.DateTimeField(blank=True, null=True)  # last time a new item matched it
 
     objects = TopicManager()
 
+    class Meta:
+        unique_together = [
+            ('query', 'language')
+        ]
+
     def __str__(self):
         if self.politician_hansard_alert:
-            return '%s in House debates' % self.person_name
+            return _('%s in House debates') % self.person_name
         return self.query
 
     def search_query(self, ids, full_text=False):
@@ -97,7 +115,7 @@ class Topic(models.Model):
         (e.g. hansards.statement.123), newest first, every term required."""
         return SearchQuery(self.query, limit=len(ids), user_params={'sort': 'date desc'},
                            full_text=full_text, minimum_should_match='100%', ids=list(ids),
-                           snippets=ALERT_SNIPPETS)
+                           snippets=ALERT_SNIPPETS, language=self.language)
 
     def get_documents(self, matches):
         """Search-result documents for TopicMatch objects, newest first, with
@@ -126,7 +144,7 @@ class Topic(models.Model):
             return Politician.objects.get_by_slug_or_id(match.group(1)).name
 
     def get_search_url(self, full=True):
-        return (settings.SITE_URL if full else '') + reverse('search') + '?' + urlencode(
+        return (site_url(self.language) if full else '') + reverse('search') + '?' + urlencode(
             {'q': self.query, 'sort': 'date desc'})
 
 
@@ -156,8 +174,8 @@ class TopicMatch(models.Model):
 
 class SubscriptionManager(models.Manager):
 
-    def get_or_create_by_query(self, query, user):
-        topic, created = Topic.objects.get_or_create_by_query(query)
+    def get_or_create_by_query(self, query, user, language=None):
+        topic, created = Topic.objects.get_or_create_by_query(query, language)
         return self.get_or_create(topic=topic, user=user)
 
 
@@ -183,21 +201,25 @@ class Subscription(models.Model):
 
     def get_unsubscribe_url(self, full=False):
         key = Signer(salt='alerts_unsubscribe').sign(str(self.id))
-        return (settings.SITE_URL if full else '') + reverse(
+        return (site_url(self.topic.language) if full else '') + reverse(
             'alerts_unsubscribe', kwargs={'key': key})
 
     def render_message(self, documents, more=0):
+        with translation.override(self.topic.language):
+            return self._render_message(documents, more)
+
+    def _render_message(self, documents, more):
         ctx = {
             'documents': documents,
             'more': more,  # matches beyond those shown
             'search_url': self.topic.get_search_url(),
             'unsubscribe_url': self.get_unsubscribe_url(full=True),
-            'site_url': settings.SITE_URL,
-            'subject': self.get_subject_line(documents),
+            'site_url': site_url(self.topic.language),
+            'subject': self._subject_line(documents),
         }
 
         if self.topic.politician_hansard_alert:
-            ctx['person_name'] = documents[0]['politician']
+            ctx['person_name'] = ctx['subscribed_to'] = documents[0]['politician']
             text = loader.render_to_string('alerts/mp_hansard_alert.txt', ctx)
             ctx.update(documents=_budget_full_text(documents),
                        preview=documents[0].get('full_text', ''))
@@ -205,31 +227,38 @@ class Subscription(models.Model):
 
         ctx.update(
             topic=self.topic,
+            subscribed_to=self.topic,
             preview=html.unescape(strip_tags(documents[0]['text'])),
         )
         text = loader.render_to_string('alerts/search_alert.txt', ctx)
         return dict(text=text, html=render_mjml('alerts/search_alert.mjml', ctx))
 
     def get_subject_line(self, documents):
+        with translation.override(self.topic.language):
+            return self._subject_line(documents)
+
+    def _subject_line(self, documents):
         if self.topic.politician_hansard_alert:
             topics = set((d['topic'] for d in documents if 'topic' in d))
             if topics:
-                subj = '%(politician)s spoke about %(topics)s in the House' % {
+                subj = _('%(politician)s spoke about %(topics)s in the House') % {
                     'politician': documents[0]['politician'],
                     'topics': english_list(list(topics))
                 }
             else:
-                subj = documents[0]['politician'] + ' spoke in the House'
+                subj = _('%s spoke in the House') % documents[0]['politician']
         else:
-            subj = 'New from openparliament.ca for %s' % self.topic.query
+            subj = _('New from openparliament.ca for %s') % self.topic.query
         return subj[:200]
 
     def send_email(self, documents, more=0):
         rendered = self.render_message(documents, more=more)
+        with translation.override(self.topic.language):
+            from_name = _('openparliament.ca alerts')
         msg = EmailMultiAlternatives(
             self.get_subject_line(documents),
             rendered['text'],
-            '"openparliament.ca alerts" <alerts@contact.openparliament.ca>',
+            '"%s" <alerts@contact.openparliament.ca>' % from_name,
             [self.user.email],
             headers={
                 'List-Unsubscribe': '<' + self.get_unsubscribe_url(full=True) + '>',

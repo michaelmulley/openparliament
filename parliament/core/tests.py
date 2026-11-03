@@ -9,6 +9,7 @@ from django.test import SimpleTestCase, TestCase
 from django.utils import translation
 
 from parliament.core.models import Session, SittingDay
+from parliament.core.templatetags.ours import strip_act
 from parliament.formats.en import formats as en_formats
 from parliament.formats.fr import formats as fr_formats
 from parliament.core.views import next_sitting_context
@@ -60,6 +61,23 @@ class NextSittingContextTest(TestCase):
         with translation.override('fr'):
             self.assertEqual(SittingDay(date=datetime.date(2026, 9, 28)).when(datetime.date(2026, 9, 26)), 'lundi')
             self.assertEqual(SittingDay(date=datetime.date(2026, 10, 5)).when(datetime.date(2026, 9, 26)), 'le lundi 5 octobre')
+
+
+class StripActTest(SimpleTestCase):
+
+    def test_titles(self):
+        for title, short in [
+            ('An Act to amend the Criminal Code', 'Amend the Criminal Code'),
+            ('Building Canada Strong Act', 'Building Canada Strong'),
+            ('Loi visant à bâtir un Canada fort', 'Bâtir un Canada fort'),
+            ('Loi modifiant le Code criminel', 'Modifiant le Code criminel'),
+            ("Loi sur l’abordabilité des carburants au Canada", 'Abordabilité des carburants au Canada'),
+            ('Loi sur VIA Rail Canada', 'VIA Rail Canada'),
+            ('Loi relative à la stratégie nationale', 'Relative à la stratégie nationale'),
+            ('Loi de crédits no 1 pour 2026-2027', 'Loi de crédits no 1 pour 2026-2027'),
+            ('Loi canadienne sur l’assurance médicaments', 'Loi canadienne sur l’assurance médicaments'),
+        ]:
+            self.assertEqual(strip_act(title), short)
 
 
 class FrenchTranslationTest(SimpleTestCase):

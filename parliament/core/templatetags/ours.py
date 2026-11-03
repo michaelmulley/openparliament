@@ -58,10 +58,18 @@ def mrms(pol):
 def month_num(month):
     return capfirst(MONTHS[month])
     
+# French equivalents: "Loi modifiant…" → "Modifiant…", "Loi visant à bâtir…" → "Bâtir…",
+# "Loi sur la protection…" → "Protection…". Others, like "Loi de crédits no 1", stay as they are.
+r_french_act = re.compile(r"^Loi\s+(?:visant à |sur (?:la |le |les |l['’])?|(?=\w+ant\b|relati(?:f|ve)\b))")
+
 @register.filter(name='strip_act')
 def strip_act(value):
     value = re.sub(r'An Act (to )?([a-z])', lambda m: m.group(2).upper(), value)
-    return re.sub(r' Act$', '', value)
+    value = re.sub(r' Act$', '', value)
+    stripped = r_french_act.sub('', value)
+    if stripped != value:
+        value = stripped[:1].upper() + stripped[1:]
+    return value
     
 @register.filter(name='time_since')
 def time_since(value):

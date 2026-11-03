@@ -24,6 +24,12 @@ USE_TZ = False
 # MUST BE either 'en' or 'fr'
 LANGUAGE_CODE = 'en'
 
+# The site for each language
+PARLIAMENT_SITE_URLS = {
+    'en': 'https://openparliament.ca',
+    'fr': 'https://parlementouvert.ca',
+}
+
 SITE_ID = 1
 
 # If you set this to False, Django will make some optimizations so as not

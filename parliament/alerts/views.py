@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.core.exceptions import PermissionDenied
 from django.core.mail import send_mail, mail_admins
 from django.core.signing import Signer, TimestampSigner, BadSignature
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.cache import never_cache
 
 from django_recaptcha.fields import ReCaptchaField
@@ -26,7 +26,7 @@ from parliament.utils.views import JSONView
 
 class PoliticianAlertForm(forms.Form):
 
-    email = forms.EmailField(label='Your email',
+    email = forms.EmailField(label=gettext_lazy('Your email'),
         widget=forms.widgets.EmailInput(attrs={'class': 'input-group-field'}))
     politician = forms.IntegerField(widget=forms.HiddenInput)
     captcha = ReCaptchaField(widget=ReCaptchaV2Invisible)
@@ -55,7 +55,7 @@ def politician_hansard_signup(request):
                     _generate_query_for_politician(pol),
                     request.authenticated_email_user
                 )
-                messages.success(request, "You're signed up for alerts for %s." % pol.name)
+                messages.success(request, _("You're signed up for alerts for %s.") % pol.name)
                 return HttpResponseRedirect(reverse('alerts_list'))
 
             key = "%s,%s" % (politician_id, form.cleaned_data['email'])
@@ -65,9 +65,10 @@ def politician_hansard_signup(request):
             activation_context = {
                 'pol': pol,
                 'activate_url': activate_url,
+                'site_url': settings.PARLIAMENT_SITE_URLS[settings.LANGUAGE_CODE[:2]],
             }
             t = loader.get_template("alerts/activate.txt")
-            send_mail(subject='Confirmation required: Email alerts about %s' % pol.name,
+            send_mail(subject=_('Confirmation required: Email alerts about %s') % pol.name,
                 message=t.render(activation_context, request),
                 from_email='alerts@contact.openparliament.ca',
                 recipient_list=[form.cleaned_data['email']])
@@ -171,7 +172,7 @@ def politician_hansard_subscribe(request, signed_key):
     }
     try:
         key = TimestampSigner(salt='alerts_pol_subscribe').unsign(signed_key, max_age=60*60*24*90)
-        politician_id, _, email = key.partition(',')
+        politician_id, email = key.split(',', 1)
         pol = get_object_or_404(Politician, id=politician_id)
         if not pol.current_member:
             raise Http404
@@ -184,7 +185,7 @@ def politician_hansard_subscribe(request, signed_key):
             sub.save()
         ctx.update(
             pol=pol,
-            title='Email alerts for %s' % pol.name
+            title=_('Email alerts for %s') % pol.name
         )
         if user.email_bouncing:
             mail_admins("bounce flag cleared after new signup", email)

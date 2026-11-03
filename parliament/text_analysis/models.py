@@ -84,5 +84,8 @@ class TextAnalysis(models.Model):
         d = self.probability_data
         if d is None:
             return
-        onegrams = (w for w in d if w['text'].count(' ') == 0)
+        onegrams = [w for w in d if w['text'].count(' ') == 0]
+        if not onegrams:
+            # e.g. a short meeting, where only a phrase stands out
+            return None
         return max(onegrams, key=itemgetter('score'))['text']

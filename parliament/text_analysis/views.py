@@ -1,6 +1,7 @@
 import logging
 
 from django.conf import settings
+from django.db import transaction
 from django.http import HttpResponse, Http404
 from django.views.generic import View
 
@@ -28,10 +29,15 @@ class TextAnalysisView(View):
             raise Http404
         for lang in LANGUAGES:
             if lang != settings.LANGUAGE_CODE:
+                # This language's analysis is done, so don't let a problem with another break it
                 try:
-                    self.get_analysis(request, lang, **kwargs)
-                except IOError:
-                    # Probably a missing background model; don't break this language's
+                    with transaction.atomic():
+                        self.get_analysis(request, lang, **kwargs)
+                except FileNotFoundError:
+                    # No background model for this corpus, as for some old committees; this
+                    # language's would be a 404 too
+                    pass
+                except Exception:
                     logger.exception("Couldn't generate %s text analysis for %s", lang, request.path)
         return HttpResponse(analysis.probability_data_json, content_type='application/json')
 

@@ -4,10 +4,13 @@ from unittest import mock
 
 from django.core import mail
 from django.core.management import call_command
+from django.core.signing import TimestampSigner
 from django.test import TestCase, override_settings
+from django.urls import reverse
 from django.utils.safestring import mark_safe
 
 from parliament.accounts.models import User
+from parliament.core.models import ElectedMember, Party, Politician, Riding
 from parliament.alerts.matching import MatchingError, record_matches
 from parliament.alerts import models as alert_models
 from parliament.alerts.models import Subscription, Topic, TopicMatch
@@ -62,7 +65,6 @@ class TemplateTagTests(TestCase):
                          '<p style="margin:0 0 12px 0;">Second.</p>')
 
 
-@override_settings(SITE_URL='https://openparliament.ca')
 class HTMLEmailTests(TestCase):
     """Rendering alert e-mails from search documents, without Elasticsearch."""
 
@@ -148,8 +150,7 @@ class HTMLEmailTests(TestCase):
 
 
 @unittest.skipUnless(_es_available(), "Elasticsearch not reachable")
-@override_settings(PARLIAMENT_ES_INDEX=TEST_ALIAS, PARLIAMENT_SEND_EMAIL=True,
-                   SITE_URL='https://openparliament.ca')
+@override_settings(PARLIAMENT_ES_INDEX=TEST_ALIAS, PARLIAMENT_SEND_EMAIL=True)
 class AlertMatchingTests(TestCase):
 
     @classmethod
@@ -352,6 +353,28 @@ class AlertMatchingTests(TestCase):
         html = mail.outbox[0].alternatives[0][0]
         self.assertIn('The carbon tax rebate is a &lt;b&gt;good&lt;/b&gt; thing', html)
 
+    def test_french_alert(self):
+        fr, _ = Subscription.objects.get_or_create_by_query('remboursement', self.user, language='fr')
+        en = self.subscribe('remboursement')
+        self.assertNotEqual(fr.topic, en.topic)
+        # Only the French topic searches the French text
+        record_matches(['hansards.statement.1'], now=NOW)
+        self.assertEqual([m.topic for m in TopicMatch.objects.all()], [fr.topic])
+
+        call_command('send_email_alerts')
+        message = mail.outbox[0]
+        self.assertEqual(message.subject, 'Du nouveau sur parlementouvert.ca pour «\xa0remboursement\xa0»')
+        self.assertTrue(message.from_email.startswith('"Alertes parlementouvert.ca"'))
+        self.assertIn('Votre alerte pour remboursement a de nouveaux résultats', message.body)
+        self.assertIn('1 août, 14 h 00', message.body)
+        self.assertIn('https://parlementouvert.ca/debates/2026/8/1/a-1/', message.body)
+        self.assertIn('Le **remboursement** de la taxe', message.body)
+        self.assertIn('https://parlementouvert.ca/alerts/unsubscribe/', message.body)
+        html = message.alternatives[0][0]
+        self.assertIn('lang="fr"', html)
+        self.assertIn('logotype-white-2x-fr.png', html)
+        self.assertIn('Se désabonner de cette alerte', html)
+
     def test_bouncing_addresses_are_skipped_but_matches_still_cleared(self):
         self.subscribe('carbon tax')
         self.user.email_bouncing = True
@@ -360,3 +383,22 @@ class AlertMatchingTests(TestCase):
         call_command('send_email_alerts')
         self.assertEqual(len(mail.outbox), 0)
         self.assertIsNotNone(TopicMatch.objects.get().sent)
+
+
+class PoliticianAlertActivationTests(TestCase):
+
+    def test_activation_link(self):
+        # (These models' save() methods don't take create()'s arguments)
+        pol = Politician(name='Amélie Bélanger', name_given='Amélie', name_family='Bélanger', slug='amelie-belanger')
+        pol.save()
+        riding = Riding(name_en='Saskatoon West', province='SK')
+        riding.save()
+        party = Party(name_en='Liberal', short_name_en='Liberal')
+        party.save()
+        ElectedMember(politician=pol, riding=riding, party=party, start_date=datetime.date(2025, 4, 28)).save()
+        key = TimestampSigner(salt='alerts_pol_subscribe').sign('%s,new@example.com' % pol.id)
+        response = self.client.get(reverse('alerts_pol_subscribe', kwargs={'signed_key': key}))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "You're signed up.")
+        sub = Subscription.objects.get(user__email='new@example.com')
+        self.assertEqual(sub.topic.query, 'MP: "amelie-belanger" Type: "debate"')

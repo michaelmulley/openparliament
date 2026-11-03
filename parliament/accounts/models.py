@@ -2,10 +2,12 @@ from base64 import urlsafe_b64encode
 import datetime
 import os
 
+from django.conf import settings
 from django.urls import reverse
 from django.core.mail import send_mail
 from django.db import models
 from django.template import loader
+from django.utils.translation import gettext as _
 
 
 class User(models.Model):
@@ -56,9 +58,10 @@ class LoginToken(models.Model):
     def generate(cls, email, requesting_ip):
         lt = cls.objects.create(email=email, requesting_ip=requesting_ip)
         login_url = reverse('token_login', kwargs={'token': lt.token})
-        ctx = {'login_url': login_url, 'email': email}
+        ctx = {'login_url': login_url, 'email': email,
+               'site_url': settings.PARLIAMENT_SITE_URLS[settings.LANGUAGE_CODE[:2]]}
         t = loader.get_template("accounts/token_login.txt")
-        send_mail(subject='Log in to openparliament.ca',
+        send_mail(subject=_('Log in to openparliament.ca'),
             message=t.render(ctx),
             from_email='alerts@contact.openparliament.ca',
             recipient_list=[email])
@@ -69,15 +72,15 @@ class LoginToken(models.Model):
         try:
             lt = cls.objects.get(token=token)
         except cls.DoesNotExist:
-            raise TokenError("That login code couldn't be found. Try cutting and pasting it directly "
-                "from your email to your browser's address bar.")
+            raise TokenError(_("That login code couldn't be found. Try cutting and pasting it directly "
+                "from your email to your browser's address bar."))
 
         if lt.used:
-            raise TokenError("That login code has already been used. You can request another login email on this page.",
+            raise TokenError(_("That login code has already been used. You can request another login email on this page."),
                 email=lt.email)
 
         if (datetime.datetime.now() - lt.created) > cls.MAX_TOKEN_AGE:
-            raise TokenError("That login code has expired. Please enter your email again, then click the link within a few hours.", email=lt.email)
+            raise TokenError(_("That login code has expired. Please enter your email again, then click the link within a few hours."), email=lt.email)
 
         lt.login_ip = login_ip
         lt.used = True

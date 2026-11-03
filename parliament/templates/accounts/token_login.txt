@@ -1,15 +1,13 @@
-Hi,
+{% load i18n %}{% autoescape off %}{% filter wordwrap:76 %}{% trans "Hi," %}
 
-Someone -- hopefully you! -- wants to log in to openparliament.ca using
-this email address ({{ email }}).
+{% blocktrans %}Someone -- hopefully you! -- wants to log in to openparliament.ca using this email address ({{ email }}).{% endblocktrans %}
 
-To finish logging in, just click on the following link, or paste it
-into your Web browser:
+{% trans "To finish logging in, just click on the following link, or paste it into your Web browser:" %}
 
-https://openparliament.ca{{ login_url }}
+{{ site_url }}{{ login_url }}
 
-If you didn't request this or don't actually want to log in, 
-you can safely ignore this message.
+{% trans "If you didn't request this or don't actually want to log in, you can safely ignore this message." %}
 
-Thanks,
-openparliament.ca
+{% trans "Thanks," %}
+{% trans "openparliament.ca" %}
+{% endfilter %}{% endautoescape %}

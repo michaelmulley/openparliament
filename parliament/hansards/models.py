@@ -57,8 +57,8 @@ class Document(models.Model):
     source_id = models.IntegerField(unique=True, db_index=True)
     xml_source_url = models.URLField(blank=True) # for English XML
     
-    most_frequent_word_en = models.CharField(max_length=20, blank=True)
-    most_frequent_word_fr = models.CharField(max_length=20, blank=True)
+    most_frequent_word_en = models.CharField(max_length=50, blank=True)
+    most_frequent_word_fr = models.CharField(max_length=50, blank=True)
     wordcloud = models.ImageField(upload_to='autoimg/wordcloud', blank=True, null=True)
 
     downloaded = models.BooleanField(default=False,

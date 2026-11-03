@@ -1,15 +1,13 @@
-Hi,
+{% load i18n %}{% autoescape off %}{% filter wordwrap:76 %}{% trans "Hi," %}
 
-Someone -- hopefully you! -- signed up to receive e-mail alerts about
-{{ pol.name }} at openparliament.ca.
+{% blocktrans with name=pol.name %}Someone -- hopefully you! -- signed up to receive e-mail alerts about {{ name }} at openparliament.ca.{% endblocktrans %}
 
-To confirm that you'd like to receive these alerts, just click on the following
-link, or paste it into your Web browser:
+{% trans "To confirm that you'd like to receive these alerts, just click on the following link, or paste it into your Web browser:" %}
 
-https://openparliament.ca{{ activate_url }}
+{{ site_url }}{{ activate_url }}
 
-If you don't actually want to receive alerts, you can safely ignore this
-message.
+{% trans "If you don't actually want to receive alerts, you can safely ignore this message." %}
 
-Thanks,
-openparliament.ca
+{% trans "Thanks," %}
+{% trans "openparliament.ca" %}
+{% endfilter %}{% endautoescape %}

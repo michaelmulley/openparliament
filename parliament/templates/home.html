@@ -35,7 +35,7 @@
 <div class="row">
   <div class="context-col"><h2>{% trans "Recently debated bills" %}</h2></div>
   <div class="columns"><div class="row tile small-up-1 medium-up-2">
-    {% for bill in recently_debated_bills %}<div class="column column-block twoline overflowtip"><a href="{% url "bill" session_id=bill.session bill_number=bill.number %}">{{ bill.number }}</a> {% if bill.short_title %}{{ bill.short_title|strip_act }}{% else %}{{ bill.name|strip_act }}{% endif %}</div>{% endfor %}
+    {% for bill in recently_debated_bills %}<div class="column column-block twoline overflowtip"><a href="{{ bill.get_absolute_url }}">{{ bill.number }}</a> {% if bill.short_title %}{{ bill.short_title|strip_act }}{% else %}{{ bill.name|strip_act }}{% endif %}</div>{% endfor %}
   </div></div>
   </div>
 {% endif %}

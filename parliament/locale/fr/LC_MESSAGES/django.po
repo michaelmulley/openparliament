@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 20:09-0400\n"
+"POT-Creation-Date: 2026-10-24 21:39-0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -10,16 +10,80 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: parliament/alerts/views.py:88
+#: parliament/accounts/models.py:64
+#
+msgid "Log in to openparliament.ca"
+msgstr "Connexion à parlementouvert.ca"
+
+#: parliament/accounts/models.py:75
+#
+msgid ""
+"That login code couldn't be found. Try cutting and pasting it directly from your email to your browser's address bar."
+msgstr ""
+"Ce code de connexion est introuvable. Essayez de le copier depuis votre courriel et de le coller directement dans la barre d’adresse de votre navigateur."
+
+#: parliament/accounts/models.py:79
+msgid ""
+"That login code has already been used. You can request another login email on this page."
+msgstr ""
+"Ce code de connexion a déjà été utilisé. Vous pouvez demander un autre courriel de connexion sur cette page."
+
+#: parliament/accounts/models.py:83
+msgid ""
+"That login code has expired. Please enter your email again, then click the link within a few hours."
+msgstr ""
+"Ce code de connexion est expiré. Entrez de nouveau votre adresse courriel, puis cliquez sur le lien dans les quelques heures qui suivent."
+
+#: parliament/alerts/models.py:110
+#, python-format
+msgid "%s in House debates"
+msgstr "%s dans les débats de la Chambre"
+
+#: parliament/alerts/models.py:244
+#, python-format
+msgid "%(politician)s spoke about %(topics)s in the House"
+msgstr "%(politician)s à la Chambre : %(topics)s"
+
+#: parliament/alerts/models.py:249
+#, python-format
+msgid "%s spoke in the House"
+msgstr "%s a pris la parole à la Chambre"
+
+#: parliament/alerts/models.py:251
+#, python-format
+msgid "New from openparliament.ca for %s"
+msgstr "Du nouveau sur parlementouvert.ca pour « %s »"
+
+#: parliament/alerts/models.py:257
+#
+msgid "openparliament.ca alerts"
+msgstr "Alertes parlementouvert.ca"
+
+#: parliament/alerts/views.py:29
+#: parliament/templates/accounts/email-signin.inc.html:1
+msgid "Your email"
+msgstr "Votre courriel"
+
+#: parliament/alerts/views.py:58
+#, python-format
+msgid "You're signed up for alerts for %s."
+msgstr "Votre inscription aux alertes pour %s est confirmée."
+
+#: parliament/alerts/views.py:71
+#, python-format
+msgid "Confirmation required: Email alerts about %s"
+msgstr "Confirmation requise : alertes courriel au sujet de %s"
+
+#: parliament/alerts/views.py:89 parliament/alerts/views.py:188
 #, python-format
 msgid "Email alerts for %s"
 msgstr "Alertes courriel pour %s"
 
-#: parliament/alerts/views.py:99 parliament/alerts/views.py:202
+#: parliament/alerts/views.py:100 parliament/alerts/views.py:203
 msgid "Email alerts"
 msgstr "Alertes courriel"
 
-#: parliament/alerts/views.py:113
+#: parliament/alerts/views.py:114
 msgid "Your email alerts"
 msgstr "Vos alertes courriel"
 
@@ -124,8 +188,7 @@ msgstr "Déposé"
 #: parliament/bills/models.py:93
 msgid "Not a real bill (bills C-1 and S-1 are weird procedural relics)"
 msgstr ""
-"Pas un vrai projet de loi (les projets de loi C-1 et S-1 sont d’étranges "
-"vestiges de la procédure)"
+"Pas un vrai projet de loi (les projets de loi C-1 et S-1 sont d’étranges vestiges de la procédure)"
 
 #: parliament/bills/models.py:94
 msgid "Senate bill, now waiting to be considered in the House"
@@ -137,12 +200,9 @@ msgstr "Adopté par la Chambre, en attente d’étude au Sénat"
 
 #: parliament/bills/models.py:96
 msgid ""
-"Outside the Order of Precedence (a private member's bill that hasn't yet won "
-"the draw that determines which private member's bills can be debated)"
+"Outside the Order of Precedence (a private member's bill that hasn't yet won the draw that determines which private member's bills can be debated)"
 msgstr ""
-"Hors de l’ordre de priorité (un projet de loi émanant d’un député qui n’a "
-"pas encore été retenu au tirage au sort qui détermine quels projets de loi "
-"des députés peuvent être débattus)"
+"Hors de l’ordre de priorité (un projet de loi émanant d’un député qui n’a pas encore été retenu au tirage au sort qui détermine quels projets de loi des députés peuvent être débattus)"
 
 #: parliament/bills/models.py:97
 msgid ""
@@ -154,44 +214,44 @@ msgid ""
 "At consideration in the House of Commons of amendments made by the Senate"
 msgstr "Étude à la Chambre des communes des amendements apportés par le Sénat"
 
-#: parliament/bills/models.py:261
+#: parliament/bills/models.py:257
 msgid "Unknown"
 msgstr "Inconnu"
 
-#: parliament/bills/models.py:371
+#: parliament/bills/models.py:372
 msgid "Passed"
 msgstr "Adoptée"
 
-#: parliament/bills/models.py:372
+#: parliament/bills/models.py:373
 msgid "Failed"
 msgstr "Rejetée"
 
-#: parliament/bills/models.py:373
+#: parliament/bills/models.py:374
 msgid "Tie"
 msgstr "Égalité"
 
-#: parliament/bills/models.py:471
+#: parliament/bills/models.py:472
 #: parliament/templates/bills/votequestion_detail.html:28
 msgctxt "vote"
 msgid "Yes"
 msgstr "Pour"
 
-#: parliament/bills/models.py:472
+#: parliament/bills/models.py:473
 #: parliament/templates/bills/votequestion_detail.html:32
 msgctxt "vote"
 msgid "No"
 msgstr "Contre"
 
-#: parliament/bills/models.py:473
+#: parliament/bills/models.py:474
 #: parliament/templates/bills/votequestion_detail.html:35
 msgid "Paired"
 msgstr "Pairé"
 
-#: parliament/bills/models.py:474
+#: parliament/bills/models.py:475
 msgid "Didn't vote"
 msgstr "N’a pas voté"
 
-#: parliament/bills/models.py:499
+#: parliament/bills/models.py:500
 msgid "Free vote"
 msgstr "Vote libre"
 
@@ -480,7 +540,7 @@ msgstr "Anciens députés (depuis 1994)"
 msgid "Search %s in Parliament"
 msgstr "Chercher %s au Parlement"
 
-#: parliament/politicians/views.py:192
+#: parliament/politicians/views.py:193
 #, python-format
 msgid "Contact %s"
 msgstr "Contacter %s"
@@ -502,13 +562,9 @@ msgstr "Votre code postal est ambigu"
 #: parliament/search/views.py:106
 #, python-format
 msgid ""
-"Some postal codes might cross riding boundaries. It looks like yours is one "
-"of them. To find out who your MP is, visit <a href=\"%(url)s\">Elections "
-"Canada</a> and tell them your full address."
+"Some postal codes might cross riding boundaries. It looks like yours is one of them. To find out who your MP is, visit <a href=\"%(url)s\">Elections Canada</a> and tell them your full address."
 msgstr ""
-"Certains codes postaux chevauchent plusieurs circonscriptions, et le vôtre "
-"semble en faire partie. Pour savoir qui est votre député, consultez <a "
-"href=\"%(url)s\">Élections Canada</a> en indiquant votre adresse complète."
+"Certains codes postaux chevauchent plusieurs circonscriptions, et le vôtre semble en faire partie. Pour savoir qui est votre député, consultez <a href=\"%(url)s\">Élections Canada</a> en indiquant votre adresse complète."
 
 #: parliament/search/views.py:113
 msgid "Can’t find that postcode"
@@ -516,11 +572,9 @@ msgstr "Code postal introuvable"
 
 #: parliament/search/views.py:114
 msgid ""
-"We’re having trouble figuring out where that postcode is. Try asking <a "
-"href=\"http://elections.ca/\">Elections Canada</a> who your MP is."
+"We’re having trouble figuring out where that postcode is. Try asking <a href=\"http://elections.ca/\">Elections Canada</a> who your MP is."
 msgstr ""
-"Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"http://"
-"elections.ca/\">Élections Canada</a> qui est votre député."
+"Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"http://elections.ca/\">Élections Canada</a> qui est votre député."
 
 #: parliament/search/views.py:120
 msgid "Ain’t nobody lookin’ out for you"
@@ -529,17 +583,9 @@ msgstr "Y’a personne pour vous défendre"
 #: parliament/search/views.py:121
 #, python-format
 msgid ""
-"It looks like that postal code is in the riding of %(riding)s. There is no "
-"current Member of Parliament for that riding. By law, a byelection must be "
-"called within 180 days of a resignation causing a vacancy. (If you think "
-"we’ve got our facts wrong about your riding or MP, please send an <a "
-"class='maillink'>e-mail</a>.)"
+"It looks like that postal code is in the riding of %(riding)s. There is no current Member of Parliament for that riding. By law, a byelection must be called within 180 days of a resignation causing a vacancy. (If you think we’ve got our facts wrong about your riding or MP, please send an <a class='maillink'>e-mail</a>.)"
 msgstr ""
-"Ce code postal semble se trouver dans la circonscription de %(riding)s, qui "
-"n’a pas de député en ce moment. Selon la loi, une élection partielle doit "
-"être déclenchée dans les 180 jours suivant une démission qui laisse un siège "
-"vacant. (Si vous croyez que nous nous trompons sur votre circonscription ou "
-"votre député, envoyez-nous un <a class='maillink'>courriel</a>.)"
+"Ce code postal semble se trouver dans la circonscription de %(riding)s, qui n’a pas de député en ce moment. Selon la loi, une élection partielle doit être déclenchée dans les 180 jours suivant une démission qui laisse un siège vacant. (Si vous croyez que nous nous trompons sur votre circonscription ou votre député, envoyez-nous un <a class='maillink'>courriel</a>.)"
 
 #: parliament/templates/404.html:2
 msgid "Page Not Found"
@@ -555,13 +601,9 @@ msgstr "Perdu. Mais alors, complètement perdu."
 
 #: parliament/templates/404.html:5
 msgid ""
-"Looks like the page you're looking for doesn't, or no longer, exists. Use "
-"the links and search box above to find your way back to the comfortable, "
-"extant part of the site."
+"Looks like the page you're looking for doesn't, or no longer, exists. Use the links and search box above to find your way back to the comfortable, extant part of the site."
 msgstr ""
-"On dirait que la page que vous cherchez n’existe pas, ou plus. Utilisez les "
-"liens et la boîte de recherche ci-dessus pour retrouver la partie "
-"confortable et bien réelle du site."
+"On dirait que la page que vous cherchez n’existe pas, ou plus. Utilisez les liens et la boîte de recherche ci-dessus pour retrouver la partie confortable et bien réelle du site."
 
 #: parliament/templates/500.html:2
 msgid "Server Error"
@@ -577,20 +619,9 @@ msgstr "Voyants qui clignotent, flammes qui jaillissent"
 
 #: parliament/templates/500.html:5
 msgid ""
-"There was a software error on our server, and this page couldn't be "
-"generated. The error has been logged, which—fingers crossed!—means it should "
-"be fixed soon enough. In the meantime, try using the links and search box "
-"above to get back to less erroneous pages. (Sorry!)"
+"There was a software error on our server, and this page couldn't be generated. The error has been logged, which—fingers crossed!—means it should be fixed soon enough. In the meantime, try using the links and search box above to get back to less erroneous pages. (Sorry!)"
 msgstr ""
-"Une erreur logicielle s’est produite sur notre serveur, et cette page n’a "
-"pas pu être générée. L’erreur a été consignée, ce qui veut dire — on croise "
-"les doigts! — qu’elle devrait être corrigée bientôt. En attendant, utilisez "
-"les liens et la boîte de recherche ci-dessus pour retourner vers des pages "
-"moins fautives. (Désolés!)"
-
-#: parliament/templates/accounts/email-signin.inc.html:1
-msgid "Your email"
-msgstr "Votre courriel"
+"Une erreur logicielle s’est produite sur notre serveur, et cette page n’a pas pu être générée. L’erreur a été consignée, ce qui veut dire — on croise les doigts! — qu’elle devrait être corrigée bientôt. En attendant, utilisez les liens et la boîte de recherche ci-dessus pour retourner vers des pages moins fautives. (Désolés!)"
 
 #: parliament/templates/accounts/email-signin.inc.html:1
 #: parliament/templates/accounts/email-signin.inc.html:19
@@ -604,11 +635,9 @@ msgstr "Un instant…"
 #: parliament/templates/accounts/email-signin.inc.html:15
 #, python-format
 msgid ""
-"<b>Okay!</b> We’ve sent an email to %(email)s. Follow the link there to log "
-"in."
+"<b>Okay!</b> We’ve sent an email to %(email)s. Follow the link there to log in."
 msgstr ""
-"<b>C’est fait!</b> Nous avons envoyé un courriel à %(email)s. Suivez le lien "
-"qu’il contient pour vous connecter."
+"<b>C’est fait!</b> Nous avons envoyé un courriel à %(email)s. Suivez le lien qu’il contient pour vous connecter."
 
 #: parliament/templates/accounts/email-signin.inc.html:18
 msgid "Oops! Please check that this is a valid email."
@@ -616,19 +645,57 @@ msgstr "Oups! Veuillez vérifier que l’adresse courriel est valide."
 
 #: parliament/templates/accounts/google-signin.inc.html:23
 msgid ""
-"Oops! There was a problem logging you in. Please let us know if this "
-"persists."
+"Oops! There was a problem logging you in. Please let us know if this persists."
 msgstr ""
-"Oups! Un problème est survenu lors de votre connexion. Faites-nous signe si "
-"le problème persiste."
+"Oups! Un problème est survenu lors de votre connexion. Faites-nous signe si le problème persiste."
 
 #: parliament/templates/accounts/google-signin.inc.html:28
 msgid ""
-"Oops! Google signin isn't configured properly -- if you see this error, "
-"please let us know."
+"Oops! Google signin isn't configured properly -- if you see this error, please let us know."
 msgstr ""
-"Oups! La connexion avec Google n’est pas configurée correctement — si vous "
-"voyez cette erreur, faites-nous signe."
+"Oups! La connexion avec Google n’est pas configurée correctement — si vous voyez cette erreur, faites-nous signe."
+
+#: parliament/templates/accounts/token_login.txt:1
+#: parliament/templates/alerts/activate.txt:1
+#
+msgid "Hi,"
+msgstr "Bonjour,"
+
+#: parliament/templates/accounts/token_login.txt:3
+#, python-format
+msgid ""
+"Someone -- hopefully you! -- wants to log in to openparliament.ca using this email address (%(email)s)."
+msgstr ""
+"Quelqu’un (vous, espérons-le!) veut se connecter à parlementouvert.ca avec cette adresse courriel (%(email)s)."
+
+#: parliament/templates/accounts/token_login.txt:5
+msgid ""
+"To finish logging in, just click on the following link, or paste it into your Web browser:"
+msgstr ""
+"Pour terminer la connexion, cliquez sur le lien suivant ou collez-le dans votre navigateur :"
+
+#: parliament/templates/accounts/token_login.txt:9
+msgid ""
+"If you didn't request this or don't actually want to log in, you can safely ignore this message."
+msgstr ""
+"Si vous n’avez rien demandé ou ne voulez pas vous connecter, vous pouvez ignorer ce message."
+
+#: parliament/templates/accounts/token_login.txt:11
+#: parliament/templates/alerts/activate.txt:11
+#
+msgid "Thanks,"
+msgstr "Merci,"
+
+#: parliament/templates/accounts/token_login.txt:12
+#: parliament/templates/alerts/activate.txt:12
+#: parliament/templates/alerts/email_base.mjml:17
+#: parliament/templates/alerts/email_base.mjml:37
+#: parliament/templates/alerts/mp_hansard_alert.txt:26
+#: parliament/templates/alerts/search_alert.txt:32
+#: parliament/templates/base.html:7 parliament/templates/base.html:53
+#: parliament/templates/home.html:94
+msgid "openparliament.ca"
+msgstr "parlementouvert.ca"
 
 #: parliament/templates/ai_warning.inc:2
 msgid "line drawing of robot"
@@ -645,19 +712,15 @@ msgstr "Ce résumé est <b>généré par ordinateur</b>."
 
 #: parliament/templates/ai_warning.inc:4
 msgid ""
-"Usually it’s accurate, but every now and then it’ll contain inaccuracies or "
-"total fabrications."
+"Usually it’s accurate, but every now and then it’ll contain inaccuracies or total fabrications."
 msgstr ""
-"Il est généralement exact, mais il peut à l’occasion contenir des "
-"inexactitudes ou des inventions pures et simples."
+"Il est généralement exact, mais il peut à l’occasion contenir des inexactitudes ou des inventions pures et simples."
 
 #: parliament/templates/alerts/activate.html:6
 msgid ""
-"There was a problem with your activation link. Try copying and pasting it "
-"from your e-mail program to the address bar above."
+"There was a problem with your activation link. Try copying and pasting it from your e-mail program to the address bar above."
 msgstr ""
-"Il y a un problème avec votre lien d’activation. Essayez de le copier depuis "
-"votre logiciel de courriel et de le coller dans la barre d’adresse ci-dessus."
+"Il y a un problème avec votre lien d’activation. Essayez de le copier depuis votre logiciel de courriel et de le coller dans la barre d’adresse ci-dessus."
 
 #: parliament/templates/alerts/activate.html:6
 msgid "You're signed up."
@@ -666,37 +729,81 @@ msgstr "Vous êtes inscrit."
 #: parliament/templates/alerts/activate.html:6
 #, python-format
 msgid ""
-"We've confirmed your e-mail, and we'll send you a message when <a "
-"href=\"%(url)s\">%(name)s</a> speaks in the House."
+"We've confirmed your e-mail, and we'll send you a message when <a href=\"%(url)s\">%(name)s</a> speaks in the House."
 msgstr ""
-"Nous avons confirmé votre courriel et nous vous enverrons un message chaque "
-"fois que <a href=\"%(url)s\">%(name)s</a> prendra la parole à la Chambre."
+"Nous avons confirmé votre courriel et nous vous enverrons un message chaque fois que <a href=\"%(url)s\">%(name)s</a> prendra la parole à la Chambre."
 
 #: parliament/templates/alerts/activate.html:6
 #: parliament/templates/alerts/signup.html:11
 msgid "Thanks!"
 msgstr "Merci!"
 
+#: parliament/templates/alerts/activate.txt:3
+#, python-format
+msgid ""
+"Someone -- hopefully you! -- signed up to receive e-mail alerts about %(name)s at openparliament.ca."
+msgstr ""
+"Quelqu’un (vous, espérons-le!) s’est inscrit sur parlementouvert.ca pour recevoir des alertes courriel au sujet de %(name)s."
+
+#: parliament/templates/alerts/activate.txt:5
+msgid ""
+"To confirm that you'd like to receive these alerts, just click on the following link, or paste it into your Web browser:"
+msgstr ""
+"Pour confirmer que vous voulez recevoir ces alertes, cliquez sur le lien suivant ou collez-le dans votre navigateur :"
+
+#: parliament/templates/alerts/activate.txt:9
+msgid ""
+"If you don't actually want to receive alerts, you can safely ignore this message."
+msgstr ""
+"Si vous ne voulez pas recevoir ces alertes, vous pouvez ignorer ce message."
+
+#: parliament/templates/alerts/email_base.mjml:27
+#, python-format
+msgid "…and %(counter)s more."
+msgid_plural "…and %(counter)s more."
+msgstr[0] "…et %(counter)s autre."
+msgstr[1] "…et %(counter)s autres."
+
+#: parliament/templates/alerts/email_base.mjml:27
+#
+msgid "See them all, newest first"
+msgstr "Tout voir, du plus récent au plus ancien"
+
+#: parliament/templates/alerts/email_base.mjml:35
+#, python-format
+msgid ""
+"You're receiving this e-mail because you signed up at openparliament.ca to receive alerts about <strong>%(subscribed_to)s</strong>."
+msgstr ""
+"Vous recevez ce courriel à la suite de votre inscription sur parlementouvert.ca aux alertes au sujet de <strong>%(subscribed_to)s</strong>."
+
+#: parliament/templates/alerts/email_base.mjml:36
+msgid "Unsubscribe from this alert"
+msgstr "Se désabonner de cette alerte"
+
+#: parliament/templates/alerts/email_base.mjml:36
+#
+msgid "Manage your alerts"
+msgstr "Gérer vos alertes"
+
+#: parliament/templates/alerts/email_base.mjml:37
+#: parliament/templates/alerts/mp_hansard_alert.txt:25
+#: parliament/templates/alerts/search_alert.txt:31
+msgid "love,"
+msgstr "Affectueusement,"
+
 #: parliament/templates/alerts/list.html:5
 #, python-format
 msgid ""
-"You’re signed in as <strong>%(email)s</strong>. If that’s not who you want "
-"to be today, <a href=\"#\" class=\"auth-logout\">sign out</a>."
+"You’re signed in as <strong>%(email)s</strong>. If that’s not who you want to be today, <a href=\"#\" class=\"auth-logout\">sign out</a>."
 msgstr ""
-"Vous êtes connecté en tant que <strong>%(email)s</strong>. Si vous préférez "
-"être quelqu’un d’autre aujourd’hui, <a href=\"#\" class=\"auth-"
-"logout\">déconnectez-vous</a>."
+"Vous êtes connecté en tant que <strong>%(email)s</strong>. Si vous préférez être quelqu’un d’autre aujourd’hui, <a href=\"#\" class=\"auth-logout\">déconnectez-vous</a>."
 
 #: parliament/templates/alerts/list.html:8
 #, python-format
 msgid ""
-"We've been having trouble delivering email to %(email)s, and have disabled "
-"your account as a result. Please <a class=\"maillink\">get in touch</a> and "
-"we'll try to figure out the problem."
+"We've been having trouble delivering email to %(email)s, and have disabled your account as a result. Please <a class=\"maillink\">get in touch</a> and we'll try to figure out the problem."
 msgstr ""
-"Nous avons du mal à acheminer les courriels à %(email)s et avons donc désactivé "
-"votre compte. Veuillez <a class=\"maillink\">communiquer avec nous</a> et "
-"nous tenterons de régler le problème."
+"Nous avons du mal à acheminer les courriels à %(email)s et avons donc désactivé votre compte. Veuillez <a class=\"maillink\">communiquer avec nous</a> et nous tenterons de régler le problème."
 
 #: parliament/templates/alerts/list.html:16
 msgid "Existing alerts"
@@ -722,19 +829,15 @@ msgstr "Créer des alertes"
 
 #: parliament/templates/alerts/list.html:33
 msgid ""
-"To create an alert, use our <a href=\"/search/\">search</a> to look for "
-"something like:"
+"To create an alert, use our <a href=\"/search/\">search</a> to look for something like:"
 msgstr ""
-"Pour créer une alerte, utilisez notre <a href=\"/search/\">recherche</a> "
-"pour chercher quelque chose comme :"
+"Pour créer une alerte, utilisez notre <a href=\"/search/\">recherche</a> pour chercher quelque chose comme :"
 
 #: parliament/templates/alerts/list.html:35
 msgid ""
-"Then click the <strong>Create an alert</strong> button on the left of the "
-"search page."
+"Then click the <strong>Create an alert</strong> button on the left of the search page."
 msgstr ""
-"Cliquez ensuite sur le bouton <strong>Créer une alerte</strong> à gauche de "
-"la page de recherche."
+"Cliquez ensuite sur le bouton <strong>Créer une alerte</strong> à gauche de la page de recherche."
 
 #: parliament/templates/alerts/list.html:40
 #: parliament/templates/alerts/signup.html:48
@@ -753,11 +856,9 @@ msgstr "Ce que vous recevez"
 
 #: parliament/templates/alerts/list_unauthenticated.html:7
 msgid ""
-"An automated email, every time something happens in Parliament that matches "
-"your interests."
+"An automated email, every time something happens in Parliament that matches your interests."
 msgstr ""
-"Un courriel automatique chaque fois qu’il se passe au Parlement quelque "
-"chose qui correspond à vos intérêts."
+"Un courriel automatique chaque fois qu’il se passe au Parlement quelque chose qui correspond à vos intérêts."
 
 #: parliament/templates/alerts/list_unauthenticated.html:8
 msgid "For example:"
@@ -774,52 +875,140 @@ msgstr "Vous devez activer JavaScript."
 #: parliament/templates/alerts/list_unauthenticated.html:17
 msgid "If you have an account with Google, that’s the easiest way to sign in:"
 msgstr ""
-"Si vous avez un compte Google, c’est la façon la plus simple de vous "
-"connecter :"
+"Si vous avez un compte Google, c’est la façon la plus simple de vous connecter :"
 
 #: parliament/templates/alerts/list_unauthenticated.html:19
 msgid ""
-"Otherwise, enter your email address below, and we'll email a link that "
-"allows you to sign in:"
+"Otherwise, enter your email address below, and we'll email a link that allows you to sign in:"
 msgstr ""
-"Sinon, entrez votre adresse courriel ci-dessous et nous vous enverrons un "
-"lien qui vous permettra de vous connecter :"
+"Sinon, entrez votre adresse courriel ci-dessous et nous vous enverrons un lien qui vous permettra de vous connecter :"
 
 #: parliament/templates/alerts/list_unauthenticated.html:30
 #, python-format
 msgid "Sign in below to create your alert for %(alert)s"
 msgstr "Connectez-vous ci-dessous pour créer votre alerte pour %(alert)s"
 
+#: parliament/templates/alerts/mp_hansard_alert.mjml:4
+#, python-format
+msgid ""
+"Here's what <strong>%(person_name)s</strong> had to say in the House of Commons."
+msgstr ""
+"Voici ce que <strong>%(person_name)s</strong> a dit à la Chambre des communes."
+
+#
+#: parliament/templates/alerts/mp_hansard_alert.mjml:9
+#
+msgid "In the House"
+msgstr "À la Chambre"
+
+#: parliament/templates/alerts/mp_hansard_alert.mjml:11
+#
+msgid "Continue reading on openparliament.ca"
+msgstr "Lire la suite sur parlementouvert.ca"
+
+#: parliament/templates/alerts/mp_hansard_alert.mjml:11
+#
+msgid "Read it on openparliament.ca"
+msgstr "Lire sur parlementouvert.ca"
+
+#: parliament/templates/alerts/mp_hansard_alert.txt:1
+#, python-format
+msgid "Here's what %(person_name)s had to say in the House of Commons."
+msgstr "Voici ce que %(person_name)s a dit à la Chambre des communes."
+
+#: parliament/templates/alerts/mp_hansard_alert.txt:12
+#: parliament/templates/alerts/search_alert.txt:18
+#, python-format
+msgid "...and %(counter)s more. See them all, newest first, at:"
+msgid_plural "...and %(counter)s more. See them all, newest first, at:"
+msgstr[0] "...et %(counter)s autre. Tout voir, du plus récent au plus ancien :"
+msgstr[1] "...et %(counter)s autres. Tout voir, du plus récent au plus ancien :"
+
+#: parliament/templates/alerts/mp_hansard_alert.txt:17
+#, python-format
+msgid ""
+"You're receiving this e-mail because you signed up at openparliament.ca to receive alerts about %(person_name)s."
+msgstr ""
+"Vous recevez ce courriel à la suite de votre inscription sur parlementouvert.ca aux alertes au sujet de %(person_name)s."
+
+#: parliament/templates/alerts/mp_hansard_alert.txt:19
+msgid ""
+"If you no longer want to receive these messages, just follow the link below:"
+msgstr ""
+"Si vous ne voulez plus recevoir ces messages, suivez simplement le lien ci-dessous :"
+
+#: parliament/templates/alerts/mp_hansard_alert.txt:22
+#: parliament/templates/alerts/search_alert.txt:28
+msgid "To manage your list of alerts, visit:"
+msgstr "Pour gérer votre liste d’alertes, rendez-vous à l’adresse suivante :"
+
+#: parliament/templates/alerts/search_alert.mjml:4
+#, python-format
+msgid ""
+"Your alert for <strong>%(topic)s</strong> has new results in Parliament:"
+msgstr ""
+"Votre alerte pour <strong>%(topic)s</strong> a de nouveaux résultats au Parlement :"
+
+#: parliament/templates/alerts/search_alert.mjml:12
+#: parliament/templates/alerts/search_alert.txt:8
+#: parliament/templates/hansards/statement_page.inc:26
+#: parliament/templates/hansards/topics_list.inc:11
+#: parliament/templates/search/search_results.inc:36
+#, python-format
+msgid "Bill %(number)s"
+msgstr "Projet de loi %(number)s"
+
+#: parliament/templates/alerts/search_alert.mjml:15
+msgid "Read more"
+msgstr "Lire la suite"
+
+#: parliament/templates/alerts/search_alert.mjml:20
+#
+msgid "More mentions in the full text"
+msgstr "Autres mentions dans le texte intégral"
+
+#: parliament/templates/alerts/search_alert.txt:1
+#, python-format
+msgid "Your alert for %(topic)s has new results in Parliament:"
+msgstr "Votre alerte pour %(topic)s a de nouveaux résultats au Parlement :"
+
+#: parliament/templates/alerts/search_alert.txt:16
+msgid "More mentions in the full text, at the link above."
+msgstr "Autres mentions dans le texte intégral, au lien ci-dessus."
+
+#: parliament/templates/alerts/search_alert.txt:23
+#, python-format
+msgid ""
+"You're receiving this e-mail because you signed up at openparliament.ca to receive alerts about %(topic)s."
+msgstr ""
+"Vous recevez ce courriel à la suite de votre inscription sur parlementouvert.ca aux alertes au sujet de %(topic)s."
+
+#: parliament/templates/alerts/search_alert.txt:25
+msgid ""
+"If you no longer want to subscribe to this alert, just follow the link below:"
+msgstr ""
+"Si vous ne voulez plus recevoir cette alerte, suivez simplement le lien ci-dessous :"
+
 #: parliament/templates/alerts/search_examples.inc.html:2
 #, python-format
 msgid ""
-"Every time <a href=\"/search/?q=MP%%3A+%%22niki-ashton%%22+Type%%3A+"
-"%%22debate%%22\">Niki Ashton speaks in House debates</a>"
+"Every time <a href=\"/search/?q=MP%%3A+%%22niki-ashton%%22+Type%%3A+%%22debate%%22\">Niki Ashton speaks in House debates</a>"
 msgstr ""
-"Chaque fois que <a href=\"/search/?q=MP%%3A+%%22niki-ashton%%22+Type%%3A+"
-"%%22debate%%22\">Niki Ashton prend la parole lors des débats de la Chambre</"
-"a>"
+"Chaque fois que <a href=\"/search/?q=MP%%3A+%%22niki-ashton%%22+Type%%3A+%%22debate%%22\">Niki Ashton prend la parole lors des débats de la Chambre</a>"
 
 #: parliament/templates/alerts/search_examples.inc.html:3
 #, python-format
 msgid ""
-"Every time someone says <a href=\"/search/?q=Committee%%3A+"
-"%%22environment%%22+%%22climate+change%%22\"><em>climate change</em> in the "
-"Environment committee</a>"
+"Every time someone says <a href=\"/search/?q=Committee%%3A+%%22environment%%22+%%22climate+change%%22\"><em>climate change</em> in the Environment committee</a>"
 msgstr ""
-"Chaque fois que quelqu’un dit <a href=\"/search/?q=Committee%%3A+"
-"%%22environment%%22+%%22changements+climatiques%%22\"><em>changements "
-"climatiques</em> au comité de l’environnement</a>"
+"Chaque fois que quelqu’un dit <a href=\"/search/?q=Committee%%3A+%%22environment%%22+%%22changements+climatiques%%22\"><em>changements climatiques</em> au comité de l’environnement</a>"
 
 #: parliament/templates/alerts/search_examples.inc.html:4
 #, python-format
 msgid ""
-"Every <a href=\"/search/?q=Type%%3A+%%22bill%%22+"
-"%%22Canadian+Broadcasting+Corporation%%22\">bill that mentions the CBC</a>"
+"Every <a href=\"/search/?q=Type%%3A+%%22bill%%22+%%22Canadian+Broadcasting+Corporation%%22\">bill that mentions the CBC</a>"
 msgstr ""
-"Chaque <a href=\"/search/?q=Type%%3A+%%22bill%%22+"
-"%%22Soci%%C3%%A9t%%C3%%A9+Radio-Canada%%22\">projet de loi qui mentionne "
-"Radio-Canada</a>"
+"Chaque <a href=\"/search/?q=Type%%3A+%%22bill%%22+%%22Soci%%C3%%A9t%%C3%%A9+Radio-Canada%%22\">projet de loi qui mentionne Radio-Canada</a>"
 
 #: parliament/templates/alerts/search_examples.inc.html:5
 msgid "or anything else you can <a href=\"/search/\">search</a> for"
@@ -828,31 +1017,19 @@ msgstr "ou tout ce que vous pouvez <a href=\"/search/\">chercher</a>"
 #: parliament/templates/alerts/signup.html:8
 msgid "We've got your e-mail. <strong>But there's one more step.</strong>"
 msgstr ""
-"Nous avons bien reçu votre courriel. <strong>Mais il reste une étape.</"
-"strong>"
+"Nous avons bien reçu votre courriel. <strong>Mais il reste une étape.</strong>"
 
 #: parliament/templates/alerts/signup.html:9
 msgid ""
-"Any second now, you should receive a confirmation e-mail from us. It'll "
-"contain a link you need to click on in order to activate your alert."
+"Any second now, you should receive a confirmation e-mail from us. It'll contain a link you need to click on in order to activate your alert."
 msgstr ""
-"D’une seconde à l’autre, vous devriez recevoir un courriel de confirmation "
-"de notre part. Il contiendra un lien sur lequel vous devrez cliquer pour "
-"activer votre alerte."
+"D’une seconde à l’autre, vous devriez recevoir un courriel de confirmation de notre part. Il contiendra un lien sur lequel vous devrez cliquer pour activer votre alerte."
 
 #: parliament/templates/alerts/signup.html:10
 msgid ""
-"If you don't receive this confirmation within a few minutes, check your Junk "
-"or Spam e-mail folder. (If it's there, you should add <span "
-"class=\"code\">alerts@contact.openparliament.ca</span> to your address book "
-"to prevent our future e-mails from being junked.) If you still can't find "
-"it, try signing up again."
+"If you don't receive this confirmation within a few minutes, check your Junk or Spam e-mail folder. (If it's there, you should add <span class=\"code\">alerts@contact.openparliament.ca</span> to your address book to prevent our future e-mails from being junked.) If you still can't find it, try signing up again."
 msgstr ""
-"Si vous ne recevez pas cette confirmation d’ici quelques minutes, vérifiez "
-"votre dossier de courriels indésirables. (S’il s’y trouve, ajoutez <span "
-"class=\"code\">alerts@contact.openparliament.ca</span> à votre carnet "
-"d’adresses pour que nos prochains courriels n’y aboutissent pas.) Si vous ne "
-"le trouvez toujours pas, essayez de vous inscrire de nouveau."
+"Si vous ne recevez pas cette confirmation d’ici quelques minutes, vérifiez votre dossier de courriels indésirables. (S’il s’y trouve, ajoutez <span class=\"code\">alerts@contact.openparliament.ca</span> à votre carnet d’adresses pour que nos prochains courriels n’y aboutissent pas.) Si vous ne le trouvez toujours pas, essayez de vous inscrire de nouveau."
 
 #: parliament/templates/alerts/signup.html:15
 msgid "What you'll get"
@@ -861,15 +1038,9 @@ msgstr "Ce que vous recevrez"
 #: parliament/templates/alerts/signup.html:17
 #, python-format
 msgid ""
-"A message whenever %(name)s speaks during the debates of the House, telling "
-"you exactly what %(heshe)s said. No more than one e-mail per day. The e-mail "
-"gets sent as soon as we process a given day's debates, which is usually the "
-"morning after."
+"A message whenever %(name)s speaks during the debates of the House, telling you exactly what %(heshe)s said. No more than one e-mail per day. The e-mail gets sent as soon as we process a given day's debates, which is usually the morning after."
 msgstr ""
-"Un message chaque fois que %(name)s prend la parole lors des débats de la "
-"Chambre, qui vous dit exactement ce qu’%(heshe)s a dit. Pas plus d’un "
-"courriel par jour. Le courriel est envoyé dès que nous traitons les débats "
-"d’une journée, habituellement le lendemain matin."
+"Un message chaque fois que %(name)s prend la parole lors des débats de la Chambre, qui vous dit exactement ce qu’%(heshe)s a dit. Pas plus d’un courriel par jour. Le courriel est envoyé dès que nous traitons les débats d’une journée, habituellement le lendemain matin."
 
 #: parliament/templates/alerts/signup.html:22
 #: parliament/templates/alerts/signup.html:32
@@ -889,13 +1060,33 @@ msgstr "Députés"
 msgid "Former"
 msgstr "Anciens"
 
+#: parliament/templates/alerts/statement_heading.inc:1
+#, python-format
+msgid "%(politician)s on %(topic)s"
+msgstr "%(politician)s sur « %(topic)s »"
+
+#: parliament/templates/alerts/statement_heading.inc:1
+#, python-format
+msgid "%(politician)s at the %(committee)s committee"
+msgstr "%(politician)s (Comité : %(committee)s)"
+
+#: parliament/templates/alerts/statement_heading.inc:1
+#: parliament/templates/search/search_results.inc:26
+#, python-format
+msgid "%(committee)s committee"
+msgstr "Comité : %(committee)s"
+
+#
+#: parliament/templates/alerts/statement_heading.inc:1
+#: parliament/templates/politicians/politician.html:45
+msgid "In Parliament"
+msgstr "Au Parlement"
+
 #: parliament/templates/alerts/unsubscribe.html:7
 msgid ""
-"There was a problem with your link. Try copying and pasting it from your e-"
-"mail program to the address bar above."
+"There was a problem with your link. Try copying and pasting it from your e-mail program to the address bar above."
 msgstr ""
-"Il y a un problème avec votre lien. Essayez de le copier depuis votre "
-"logiciel de courriel et de le coller dans la barre d’adresse ci-dessus."
+"Il y a un problème avec votre lien. Essayez de le copier depuis votre logiciel de courriel et de le coller dans la barre d’adresse ci-dessus."
 
 #: parliament/templates/alerts/unsubscribe.html:9
 msgid "You're off the list"
@@ -915,11 +1106,9 @@ msgstr "Confirmer le désabonnement"
 #: parliament/templates/alerts/unsubscribe.html:13
 #, python-format
 msgid ""
-"Are you sure you want to unsubscribe <strong>%(email)s</strong> from email "
-"alerts for the topic <em>%(query)s</em>?"
+"Are you sure you want to unsubscribe <strong>%(email)s</strong> from email alerts for the topic <em>%(query)s</em>?"
 msgstr ""
-"Voulez-vous vraiment désabonner <strong>%(email)s</strong> des alertes "
-"courriel pour le sujet <em>%(query)s</em>?"
+"Voulez-vous vraiment désabonner <strong>%(email)s</strong> des alertes courriel pour le sujet <em>%(query)s</em>?"
 
 #: parliament/templates/alerts/unsubscribe.html:17
 msgid "Yes, unsubscribe me"
@@ -928,11 +1117,6 @@ msgstr "Oui, désabonnez-moi"
 #: parliament/templates/alerts/unsubscribe.html:18
 msgid "Cancel"
 msgstr "Annuler"
-
-#: parliament/templates/base.html:7 parliament/templates/base.html:53
-#: parliament/templates/home.html:94
-msgid "openparliament.ca"
-msgstr "parlementouvert.ca"
 
 #: parliament/templates/base.html:58 parliament/templates/base.html:127
 #: parliament/templates/bills/bill_detail.html:45
@@ -1056,13 +1240,9 @@ msgstr "Ce projet de loi date de la %(session)s, qui a pris fin en %(end)s."
 
 #: parliament/templates/bills/bill_detail.html:57
 msgid ""
-"This bill, the first introduced in any session, is a <a href=\"http://"
-"en.wikipedia.org/wiki/Bills_C-1_and_S-1\">formal tradition</a> rather than "
-"proposed legislation."
+"This bill, the first introduced in any session, is a <a href=\"http://en.wikipedia.org/wiki/Bills_C-1_and_S-1\">formal tradition</a> rather than proposed legislation."
 msgstr ""
-"Ce projet de loi, le premier déposé à chaque session, est une <a "
-"href=\"http://en.wikipedia.org/wiki/Bills_C-1_and_S-1\">tradition "
-"protocolaire</a> plutôt qu’une véritable proposition législative."
+"Ce projet de loi, le premier déposé à chaque session, est une <a href=\"http://en.wikipedia.org/wiki/Bills_C-1_and_S-1\">tradition protocolaire</a> plutôt qu’une véritable proposition législative."
 
 #: parliament/templates/bills/bill_detail.html:57
 msgid "It doesn't actually have anything to do with railways."
@@ -1070,13 +1250,9 @@ msgstr "Il n’a en fait rien à voir avec les chemins de fer."
 
 #: parliament/templates/bills/bill_detail.html:57
 msgid ""
-"(It has nothing to do with oaths of office. The Senate equivalent is called "
-"<em>An Act relating to Railways</em> and&mdash;you guessed it!&mdash;in no "
-"way relates to railways.)"
+"(It has nothing to do with oaths of office. The Senate equivalent is called <em>An Act relating to Railways</em> and&mdash;you guessed it!&mdash;in no way relates to railways.)"
 msgstr ""
-"(Il n’a rien à voir avec les serments d’office. Son équivalent au Sénat "
-"s’intitule <em>Loi concernant les chemins de fer</em> et &mdash; vous l’aurez "
-"deviné! &mdash; ne concerne aucunement les chemins de fer.)"
+"(Il n’a rien à voir avec les serments d’office. Son équivalent au Sénat s’intitule <em>Loi concernant les chemins de fer</em> et &mdash; vous l’aurez deviné! &mdash; ne concerne aucunement les chemins de fer.)"
 
 #: parliament/templates/bills/bill_detail.html:62
 msgid "Sponsor"
@@ -1097,16 +1273,13 @@ msgstr "État"
 #: parliament/templates/bills/bill_detail.html:72
 msgid "This bill has received Royal Assent and is now <strong>law</strong>."
 msgstr ""
-"Ce projet de loi a reçu la sanction royale et est maintenant <strong>loi</"
-"strong>."
+"Ce projet de loi a reçu la sanction royale et est maintenant <strong>loi</strong>."
 
 #: parliament/templates/bills/bill_detail.html:72
 msgid ""
-"This bill has received Royal Assent and is, or will soon become, "
-"<strong>law</strong>."
+"This bill has received Royal Assent and is, or will soon become, <strong>law</strong>."
 msgstr ""
-"Ce projet de loi a reçu la sanction royale et est, ou deviendra bientôt, "
-"<strong>loi</strong>."
+"Ce projet de loi a reçu la sanction royale et est, ou deviendra bientôt, <strong>loi</strong>."
 
 #: parliament/templates/bills/bill_detail.html:72
 #, python-format
@@ -1120,13 +1293,9 @@ msgstr "(Ce projet de loi <strong>n’est pas</strong> devenu loi.)"
 #: parliament/templates/bills/bill_detail.html:73
 #, python-format
 msgid ""
-"Subscribe to a <a href=\"%(feed_url)s\" class=\"feed\">feed</a> (<a href=\"/"
-"about/rss/\">what's a feed?</a>) of speeches and votes in the House related "
-"to Bill %(number)s."
+"Subscribe to a <a href=\"%(feed_url)s\" class=\"feed\">feed</a> (<a href=\"/about/rss/\">what's a feed?</a>) of speeches and votes in the House related to Bill %(number)s."
 msgstr ""
-"Abonnez-vous à un <a href=\"%(feed_url)s\" class=\"feed\">fil</a> (<a "
-"href=\"/about/rss/\">qu’est-ce qu’un fil?</a>) des discours et des votes à "
-"la Chambre au sujet du projet de loi %(number)s."
+"Abonnez-vous à un <a href=\"%(feed_url)s\" class=\"feed\">fil</a> (<a href=\"/about/rss/\">qu’est-ce qu’un fil?</a>) des discours et des votes à la Chambre au sujet du projet de loi %(number)s."
 
 #: parliament/templates/bills/bill_detail.html:81
 msgid "Summary"
@@ -1139,22 +1308,16 @@ msgstr "Tiré du projet de loi publié."
 #: parliament/templates/bills/bill_detail.html:82
 #, python-format
 msgid ""
-"The Library of Parliament has also written a full <a "
-"href=\"%(library_summary_url)s\">legislative summary</a> of the bill."
+"The Library of Parliament has also written a full <a href=\"%(library_summary_url)s\">legislative summary</a> of the bill."
 msgstr ""
-"La Bibliothèque du Parlement a aussi rédigé un <a "
-"href=\"%(library_summary_url)s\">résumé législatif</a> complet du projet de "
-"loi."
+"La Bibliothèque du Parlement a aussi rédigé un <a href=\"%(library_summary_url)s\">résumé législatif</a> complet du projet de loi."
 
 #: parliament/templates/bills/bill_detail.html:86
 #, python-format
 msgid ""
-"The Library of Parliament has written a full <a "
-"href=\"%(library_summary_url)s\">legislative summary</a> of the bill."
+"The Library of Parliament has written a full <a href=\"%(library_summary_url)s\">legislative summary</a> of the bill."
 msgstr ""
-"La Bibliothèque du Parlement a rédigé un <a "
-"href=\"%(library_summary_url)s\">résumé législatif</a> complet du projet de "
-"loi."
+"La Bibliothèque du Parlement a rédigé un <a href=\"%(library_summary_url)s\">résumé législatif</a> complet du projet de loi."
 
 #: parliament/templates/bills/bill_detail.html:93
 msgid "Similar bills"
@@ -1180,27 +1343,22 @@ msgstr "Ailleurs"
 #: parliament/templates/bills/bill_detail.html:111
 #, python-format
 msgid ""
-"All sorts of information on this bill is available at <a "
-"href=\"%(url)s\">LEGISinfo</a>, an excellent resource from Parliament."
+"All sorts of information on this bill is available at <a href=\"%(url)s\">LEGISinfo</a>, an excellent resource from Parliament."
 msgstr ""
-"Toutes sortes de renseignements sur ce projet de loi sont accessibles sur <a "
-"href=\"%(url)s\">LEGISinfo</a>, une excellente ressource du Parlement."
+"Toutes sortes de renseignements sur ce projet de loi sont accessibles sur <a href=\"%(url)s\">LEGISinfo</a>, une excellente ressource du Parlement."
 
 #: parliament/templates/bills/bill_detail.html:111
 #, python-format
 msgid "You can also read the <a href=\"%(url)s\">full text of the bill</a>."
 msgstr ""
-"Vous pouvez aussi lire le <a href=\"%(url)s\">texte intégral du projet de "
-"loi</a>."
+"Vous pouvez aussi lire le <a href=\"%(url)s\">texte intégral du projet de loi</a>."
 
 #: parliament/templates/bills/bill_detail.html:112
 #, python-format
 msgid ""
-"Bill numbers are reused for different bills each new session. Perhaps you "
-"were looking for one of these other %(number)ss:"
+"Bill numbers are reused for different bills each new session. Perhaps you were looking for one of these other %(number)ss:"
 msgstr ""
-"Les numéros de projets de loi sont réutilisés à chaque nouvelle session. "
-"Vous cherchiez peut-être l’un de ces autres projets de loi %(number)s :"
+"Les numéros de projets de loi sont réutilisés à chaque nouvelle session. Vous cherchiez peut-être l’un de ces autres projets de loi %(number)s :"
 
 #: parliament/templates/bills/bill_detail.html:143
 msgid "3<sup>rd</sup> reading"
@@ -1245,7 +1403,8 @@ msgstr "Votes récents"
 
 #: parliament/templates/bills/index.html:11
 #, python-format
-msgid "See <a href=\"%(votes_url)s\">all %(count)s votes</a> for this session."
+msgid ""
+"See <a href=\"%(votes_url)s\">all %(count)s votes</a> for this session."
 msgstr ""
 "Voir <a href=\"%(votes_url)s\">les %(count)s votes</a> de cette session."
 
@@ -1255,13 +1414,9 @@ msgstr "Projets de loi débattus récemment"
 
 #: parliament/templates/bills/index.html:30
 msgid ""
-"Bills are separated according to the parliamentary session during which they "
-"were introduced. The bills above have been introduced (or reintroduced) in "
-"the current session."
+"Bills are separated according to the parliamentary session during which they were introduced. The bills above have been introduced (or reintroduced) in the current session."
 msgstr ""
-"Les projets de loi sont classés selon la session parlementaire au cours de "
-"laquelle ils ont été déposés. Les projets de loi ci-dessus ont été déposés "
-"(ou déposés de nouveau) au cours de la session actuelle."
+"Les projets de loi sont classés selon la session parlementaire au cours de laquelle ils ont été déposés. Les projets de loi ci-dessus ont été déposés (ou déposés de nouveau) au cours de la session actuelle."
 
 #: parliament/templates/bills/index.html:34
 msgid "Sessions"
@@ -1269,13 +1424,9 @@ msgstr "Sessions"
 
 #: parliament/templates/bills/index.html:42
 msgid ""
-"Private members' bills are introduced by MPs who are not cabinet ministers—"
-"opposition members, or sometimes government backbenchers. They rarely become "
-"law."
+"Private members' bills are introduced by MPs who are not cabinet ministers—opposition members, or sometimes government backbenchers. They rarely become law."
 msgstr ""
-"Les projets de loi émanant des députés sont déposés par des députés qui ne "
-"sont pas ministres — des députés de l’opposition ou, parfois, des simples "
-"députés du parti au pouvoir. Ils deviennent rarement loi."
+"Les projets de loi émanant des députés sont déposés par des députés qui ne sont pas ministres — des députés de l’opposition ou, parfois, des simples députés du parti au pouvoir. Ils deviennent rarement loi."
 
 #: parliament/templates/bills/index.html:45
 msgid "Private members' bills"
@@ -1335,40 +1486,30 @@ msgstr "Résultat"
 
 #: parliament/templates/bills/votequestion_detail.html:35
 msgid ""
-"Paired means “I would vote with my party. But instead I’ll vote neither yea "
-"nor nay. It’s part of a deal to balance out the missing vote of an absent "
-"member from an opposing party—the member I’m ‘paired’ with.”"
+"Paired means “I would vote with my party. But instead I’ll vote neither yea nor nay. It’s part of a deal to balance out the missing vote of an absent member from an opposing party—the member I’m ‘paired’ with.”"
 msgstr ""
-"Pairé signifie « Je voterais avec mon parti. Mais je ne vote ni pour ni "
-"contre. C’est une entente pour compenser le vote manquant d’un député absent "
-"d’un parti adverse — le député avec qui je suis “pairé”. »"
+"Pairé signifie « Je voterais avec mon parti. Mais je ne vote ni pour ni contre. C’est une entente pour compenser le vote manquant d’un député absent d’un parti adverse — le député avec qui je suis “pairé”. »"
 
 #: parliament/templates/committees/committee_activity.html:7
 #, python-format
 msgid ""
-"This is a <strong>study</strong> of the House <a "
-"href=\"%(committee_url)s\">%(committee)s</a> committee."
+"This is a <strong>study</strong> of the House <a href=\"%(committee_url)s\">%(committee)s</a> committee."
 msgstr ""
-"Il s’agit d’une <strong>étude</strong> du comité de la Chambre <a "
-"href=\"%(committee_url)s\">%(committee)s</a>."
+"Il s’agit d’une <strong>étude</strong> du comité de la Chambre <a href=\"%(committee_url)s\">%(committee)s</a>."
 
 #: parliament/templates/committees/committee_activity.html:7
 #, python-format
 msgid ""
-"This is an <strong>activity</strong> of the House <a "
-"href=\"%(committee_url)s\">%(committee)s</a> committee."
+"This is an <strong>activity</strong> of the House <a href=\"%(committee_url)s\">%(committee)s</a> committee."
 msgstr ""
-"Il s’agit d’une <strong>activité</strong> du comité de la Chambre <a "
-"href=\"%(committee_url)s\">%(committee)s</a>."
+"Il s’agit d’une <strong>activité</strong> du comité de la Chambre <a href=\"%(committee_url)s\">%(committee)s</a>."
 
 #: parliament/templates/committees/committee_activity.html:7
 #, python-format
 msgid ""
-"There’s probably much more information available on <a "
-"href=\"%(source_url)s\">Parliament’s site</a>."
+"There’s probably much more information available on <a href=\"%(source_url)s\">Parliament’s site</a>."
 msgstr ""
-"Il y a probablement beaucoup plus d’information sur <a "
-"href=\"%(source_url)s\">le site du Parlement</a>."
+"Il y a probablement beaucoup plus d’information sur <a href=\"%(source_url)s\">le site du Parlement</a>."
 
 #: parliament/templates/committees/committee_activity.html:12
 #: parliament/templates/committees/committee_detail.html:20
@@ -1379,20 +1520,16 @@ msgstr "Réunions"
 #: parliament/templates/committees/committee_detail.html:10
 #, python-format
 msgid ""
-"This is a subcommittee of the <a href=\"%(parent_url)s\">%(parent)s</a> "
-"committee."
+"This is a subcommittee of the <a href=\"%(parent_url)s\">%(parent)s</a> committee."
 msgstr ""
-"Il s’agit d’un sous-comité du comité <a href=\"%(parent_url)s\">%(parent)s</"
-"a>."
+"Il s’agit d’un sous-comité du comité <a href=\"%(parent_url)s\">%(parent)s</a>."
 
 #: parliament/templates/committees/committee_detail.html:12
 #, python-format
 msgid ""
-"This committee’s page on <a href=\"%(url)s\">Parliament’s site</a> is much "
-"more comprehensive than this page."
+"This committee’s page on <a href=\"%(url)s\">Parliament’s site</a> is much more comprehensive than this page."
 msgstr ""
-"La page de ce comité sur <a href=\"%(url)s\">le site du Parlement</a> est "
-"beaucoup plus complète que celle-ci."
+"La page de ce comité sur <a href=\"%(url)s\">le site du Parlement</a> est beaucoup plus complète que celle-ci."
 
 #
 #: parliament/templates/committees/committee_detail.html:28
@@ -1424,8 +1561,7 @@ msgstr "Études"
 msgid ""
 "On %(date)s. <a href=\"%(statement_url)s\">See this statement in context</a>."
 msgstr ""
-"Le %(date)s. <a href=\"%(statement_url)s\">Voir cette intervention dans son "
-"contexte</a>."
+"Le %(date)s. <a href=\"%(statement_url)s\">Voir cette intervention dans son contexte</a>."
 
 #: parliament/templates/committees/evidence_permalink.html:12
 #: parliament/templates/hansards/statement_permalink.html:12
@@ -1433,8 +1569,7 @@ msgstr ""
 msgid ""
 "<a href=\"%(statement_url)s\">See context</a> to find out what was said next."
 msgstr ""
-"<a href=\"%(statement_url)s\">Voir le contexte</a> pour savoir ce qui a été "
-"dit ensuite."
+"<a href=\"%(statement_url)s\">Voir le contexte</a> pour savoir ce qui a été dit ensuite."
 
 #: parliament/templates/committees/meeting.html:2
 #: parliament/templates/committees/meeting.html:3
@@ -1445,20 +1580,16 @@ msgstr "Comité : %(committee)s, le %(date)s"
 #: parliament/templates/committees/meeting.html:9
 #, python-format
 msgid ""
-"This is meeting #%(number)s for <a href=\"%(committee_url)s\">%(committee)s</"
-"a> in the %(session)s."
+"This is meeting #%(number)s for <a href=\"%(committee_url)s\">%(committee)s</a> in the %(session)s."
 msgstr ""
-"Il s’agit de la réunion nº %(number)s du comité <a "
-"href=\"%(committee_url)s\">%(committee)s</a> au cours de la %(session)s."
+"Il s’agit de la réunion nº %(number)s du comité <a href=\"%(committee_url)s\">%(committee)s</a> au cours de la %(session)s."
 
 #: parliament/templates/committees/meeting.html:10
 #, python-format
 msgid ""
-"The transcript is not available, though the <a "
-"href=\"%(minutes_url)s\">minutes</a> are (on Parliament’s site)."
+"The transcript is not available, though the <a href=\"%(minutes_url)s\">minutes</a> are (on Parliament’s site)."
 msgstr ""
-"La transcription n’est pas disponible, mais le <a "
-"href=\"%(minutes_url)s\">procès-verbal</a> l’est (sur le site du Parlement)."
+"La transcription n’est pas disponible, mais le <a href=\"%(minutes_url)s\">procès-verbal</a> l’est (sur le site du Parlement)."
 
 #: parliament/templates/committees/meeting.html:10
 msgid "The transcript is not available."
@@ -1467,11 +1598,9 @@ msgstr "La transcription n’est pas disponible."
 #: parliament/templates/committees/meeting.html:10
 #, python-format
 msgid ""
-"The transcript is not yet available, though the <a "
-"href=\"%(minutes_url)s\">minutes</a> are (on Parliament’s site)."
+"The transcript is not yet available, though the <a href=\"%(minutes_url)s\">minutes</a> are (on Parliament’s site)."
 msgstr ""
-"La transcription n’est pas encore disponible, mais le <a "
-"href=\"%(minutes_url)s\">procès-verbal</a> l’est (sur le site du Parlement)."
+"La transcription n’est pas encore disponible, mais le <a href=\"%(minutes_url)s\">procès-verbal</a> l’est (sur le site du Parlement)."
 
 #: parliament/templates/committees/meeting.html:10
 msgid "The transcript is not yet available."
@@ -1479,40 +1608,29 @@ msgstr "La transcription n’est pas encore disponible."
 
 #: parliament/templates/committees/meeting.html:11
 msgid ""
-"That’s because the meeting is scheduled to be held <em>in camera</"
-"em>&mdash;that is, the majority of the members chose to <strong>exclude the "
-"public</strong> from the meeting."
+"That’s because the meeting is scheduled to be held <em>in camera</em>&mdash;that is, the majority of the members chose to <strong>exclude the public</strong> from the meeting."
 msgstr ""
-"C’est parce que la réunion doit se tenir <em>à huis clos</em> &mdash; c’est-à-"
-"dire que la majorité des membres ont choisi d’<strong>exclure le public</"
-"strong> de la réunion."
+"C’est parce que la réunion doit se tenir <em>à huis clos</em> &mdash; c’est-à-dire que la majorité des membres ont choisi d’<strong>exclure le public</strong> de la réunion."
 
 #: parliament/templates/committees/meeting.html:11
 msgid ""
-"That’s because the meeting was held <em>in camera</em>&mdash;that is, the "
-"majority of the members chose to <strong>exclude the public</strong> from "
-"the meeting."
+"That’s because the meeting was held <em>in camera</em>&mdash;that is, the majority of the members chose to <strong>exclude the public</strong> from the meeting."
 msgstr ""
-"C’est parce que la réunion s’est tenue <em>à huis clos</em> &mdash; c’est-à-"
-"dire que la majorité des membres ont choisi d’<strong>exclure le public</"
-"strong> de la réunion."
+"C’est parce que la réunion s’est tenue <em>à huis clos</em> &mdash; c’est-à-dire que la majorité des membres ont choisi d’<strong>exclure le public</strong> de la réunion."
 
 #: parliament/templates/committees/meeting.html:12
 #, python-format
 msgid ""
-"That’s because it <strong>hasn’t happened yet</strong>. The meeting’s "
-"scheduled for %(time)s on %(date)s."
+"That’s because it <strong>hasn’t happened yet</strong>. The meeting’s scheduled for %(time)s on %(date)s."
 msgstr ""
-"C’est parce que la réunion <strong>n’a pas encore eu lieu</strong>. Elle est "
-"prévue le %(date)s à %(time)s."
+"C’est parce que la réunion <strong>n’a pas encore eu lieu</strong>. Elle est prévue le %(date)s à %(time)s."
 
 #: parliament/templates/committees/meeting.html:12
 #, python-format
 msgid ""
 "You can read the <a href=\"%(url)s\">meeting notice</a> on Parliament’s site."
 msgstr ""
-"Vous pouvez lire l’<a href=\"%(url)s\">avis de convocation</a> sur le site "
-"du Parlement."
+"Vous pouvez lire l’<a href=\"%(url)s\">avis de convocation</a> sur le site du Parlement."
 
 #: parliament/templates/committees/meeting.html:13
 msgid "It can take ten days for transcripts to be published."
@@ -1522,21 +1640,17 @@ msgstr "La publication des transcriptions peut prendre dix jours."
 #: parliament/templates/committees/meeting_evidence.html:14
 #, python-format
 msgid ""
-"A <a href=\"%(url)s\" target=\"_blank\">video</a> is available from "
-"Parliament."
+"A <a href=\"%(url)s\" target=\"_blank\">video</a> is available from Parliament."
 msgstr ""
-"Une <a href=\"%(url)s\" target=\"_blank\">vidéo</a> est offerte par le "
-"Parlement."
+"Une <a href=\"%(url)s\" target=\"_blank\">vidéo</a> est offerte par le Parlement."
 
 #: parliament/templates/committees/meeting.html:16
 #: parliament/templates/committees/meeting_evidence.html:14
 #, python-format
 msgid ""
-"A <a href=\"%(url)s\" target=\"_blank\">recording</a> is available from "
-"Parliament."
+"A <a href=\"%(url)s\" target=\"_blank\">recording</a> is available from Parliament."
 msgstr ""
-"Un <a href=\"%(url)s\" target=\"_blank\">enregistrement</a> est offert par "
-"le Parlement."
+"Un <a href=\"%(url)s\" target=\"_blank\">enregistrement</a> est offert par le Parlement."
 
 #: parliament/templates/committees/meeting.html:22
 #: parliament/templates/committees/meeting_evidence.html:22
@@ -1546,41 +1660,30 @@ msgstr "À l’ordre du jour"
 #: parliament/templates/committees/meeting_evidence.html:12
 #, python-format
 msgid ""
-"Evidence of meeting #%(number)s for <a "
-"href=\"%(committee_url)s\">%(committee)s</a> in the %(session)s."
+"Evidence of meeting #%(number)s for <a href=\"%(committee_url)s\">%(committee)s</a> in the %(session)s."
 msgstr ""
-"Témoignages de la réunion nº %(number)s du comité <a "
-"href=\"%(committee_url)s\">%(committee)s</a> au cours de la %(session)s."
+"Témoignages de la réunion nº %(number)s du comité <a href=\"%(committee_url)s\">%(committee)s</a> au cours de la %(session)s."
 
 #: parliament/templates/committees/meeting_evidence.html:12
 #, python-format
 msgid ""
-"(The <a href=\"%(doc_url)s\" data-hoc-doc-url>original version</a> is on "
-"Parliament’s site, as are the <a href=\"%(minutes_url)s\">minutes</a>.)"
+"(The <a href=\"%(doc_url)s\" data-hoc-doc-url>original version</a> is on Parliament’s site, as are the <a href=\"%(minutes_url)s\">minutes</a>.)"
 msgstr ""
-"(La <a href=\"%(doc_url)s\" data-hoc-doc-url>version originale</a> se trouve "
-"sur le site du Parlement, tout comme le <a href=\"%(minutes_url)s\">procès-"
-"verbal</a>.)"
+"(La <a href=\"%(doc_url)s\" data-hoc-doc-url>version originale</a> se trouve sur le site du Parlement, tout comme le <a href=\"%(minutes_url)s\">procès-verbal</a>.)"
 
 #: parliament/templates/committees/meeting_evidence.html:12
 #, python-format
 msgid ""
-"(The <a href=\"%(doc_url)s\" data-hoc-doc-url>original version</a> is on "
-"Parliament’s site.)"
+"(The <a href=\"%(doc_url)s\" data-hoc-doc-url>original version</a> is on Parliament’s site.)"
 msgstr ""
-"(La <a href=\"%(doc_url)s\" data-hoc-doc-url>version originale</a> se trouve "
-"sur le site du Parlement.)"
+"(La <a href=\"%(doc_url)s\" data-hoc-doc-url>version originale</a> se trouve sur le site du Parlement.)"
 
 #: parliament/templates/committees/meeting_evidence.html:13
 #, python-format
 msgid ""
-"The <span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken "
-"word, compared to other similar meetings.\">winning word</span> was "
-"<strong>%(word)s</strong>."
+"The <span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken word, compared to other similar meetings.\">winning word</span> was <strong>%(word)s</strong>."
 msgstr ""
-"Le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus souvent "
-"prononcé, par rapport à d’autres réunions semblables.\">mot gagnant</span> "
-"était <strong>%(word)s</strong>."
+"Le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus souvent prononcé, par rapport à d’autres réunions semblables.\">mot gagnant</span> était <strong>%(word)s</strong>."
 
 #: parliament/templates/committees/meeting_evidence.html:28
 msgid "Members speaking"
@@ -1592,11 +1695,9 @@ msgstr "Devant le comité"
 
 #: parliament/templates/committees/meeting_list.html.inc:4
 msgid ""
-"This meeting was held in camera. That means we don't get to know what "
-"happened."
+"This meeting was held in camera. That means we don't get to know what happened."
 msgstr ""
-"Cette réunion s’est tenue à huis clos. Cela signifie que nous ne pouvons pas "
-"savoir ce qui s’y est passé."
+"Cette réunion s’est tenue à huis clos. Cela signifie que nous ne pouvons pas savoir ce qui s’y est passé."
 
 #: parliament/templates/foundation_paginator.html:6
 #: parliament/templates/foundation_paginator.html:7
@@ -1614,15 +1715,9 @@ msgstr "Suivant"
 
 #: parliament/templates/hansards/hansard_archive.html:7
 msgid ""
-"When Parliament is in session, every word spoken by a member is faithfully "
-"transcribed, and published in a document called a <a href=\"http://"
-"en.wikipedia.org/wiki/Hansard\">Hansard</a>. We have the Hansards of the "
-"House of Commons dating back to 1994."
+"When Parliament is in session, every word spoken by a member is faithfully transcribed, and published in a document called a <a href=\"http://en.wikipedia.org/wiki/Hansard\">Hansard</a>. We have the Hansards of the House of Commons dating back to 1994."
 msgstr ""
-"Quand le Parlement siège, chaque mot prononcé par un député est fidèlement "
-"transcrit et publié dans un document appelé le <a href=\"https://"
-"fr.wikipedia.org/wiki/Hansard\">Hansard</a>. Nous avons les Hansard de la "
-"Chambre des communes depuis 1994."
+"Quand le Parlement siège, chaque mot prononcé par un député est fidèlement transcrit et publié dans un document appelé le <a href=\"https://fr.wikipedia.org/wiki/Hansard\">Hansard</a>. Nous avons les Hansard de la Chambre des communes depuis 1994."
 
 #: parliament/templates/hansards/hansard_archive.html:11
 msgid "Recent"
@@ -1633,8 +1728,7 @@ msgstr "Récents"
 msgid ""
 "This is the word that came up the most, compared to other similar debates"
 msgstr ""
-"C’est le mot qui est revenu le plus souvent, par rapport à d’autres débats "
-"semblables"
+"C’est le mot qui est revenu le plus souvent, par rapport à d’autres débats semblables"
 
 #: parliament/templates/hansards/hansard_archive.html:25
 msgid "Past"
@@ -1654,24 +1748,16 @@ msgstr "Débats du %(date)s"
 #: parliament/templates/hansards/hansard_detail.html:17
 #, python-format
 msgid ""
-"House of Commons Hansard #%(number)s of the %(session)s. (The <a "
-"href=\"%(url)s\" data-hoc-doc-url>original version</a> is on Parliament's "
-"site.)"
+"House of Commons Hansard #%(number)s of the %(session)s. (The <a href=\"%(url)s\" data-hoc-doc-url>original version</a> is on Parliament's site.)"
 msgstr ""
-"Hansard nº %(number)s de la Chambre des communes, %(session)s. (La <a "
-"href=\"%(url)s\" data-hoc-doc-url>version originale</a> se trouve sur le "
-"site du Parlement.)"
+"Hansard nº %(number)s de la Chambre des communes, %(session)s. (La <a href=\"%(url)s\" data-hoc-doc-url>version originale</a> se trouve sur le site du Parlement.)"
 
 #: parliament/templates/hansards/hansard_detail.html:18
 #, python-format
 msgid ""
-"The <span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken "
-"word, compared to other recent debates.\">word of the day</span> was "
-"<strong>%(wotd)s</strong>."
+"The <span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken word, compared to other recent debates.\">word of the day</span> was <strong>%(wotd)s</strong>."
 msgstr ""
-"Le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus souvent "
-"prononcé, par rapport à d’autres débats récents.\">mot du jour</span> était "
-"<strong>%(wotd)s</strong>."
+"Le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus souvent prononcé, par rapport à d’autres débats récents.\">mot du jour</span> était <strong>%(wotd)s</strong>."
 
 #: parliament/templates/hansards/hansard_detail.html:24
 msgid "Topics"
@@ -1687,32 +1773,19 @@ msgstr "Copié"
 
 #: parliament/templates/hansards/sharing_tools.inc:8
 msgid ""
-"Share on <a class=\"twitter\">Twitter</a> or <a class=\"facebook\">Facebook</"
-"a>"
+"Share on <a class=\"twitter\">Twitter</a> or <a class=\"facebook\">Facebook</a>"
 msgstr ""
-"Partager sur <a class=\"twitter\">Twitter</a> ou <a "
-"class=\"facebook\">Facebook</a>"
+"Partager sur <a class=\"twitter\">Twitter</a> ou <a class=\"facebook\">Facebook</a>"
 
 #: parliament/templates/hansards/sharing_tools.inc:9
 msgid ""
-"Go to Parliament’s site: <a class=\"transcript\" "
-"target=\"_blank\">transcript</a> or <a class=\"video\" "
-"target=\"_blank\">video</a>."
+"Go to Parliament’s site: <a class=\"transcript\" target=\"_blank\">transcript</a> or <a class=\"video\" target=\"_blank\">video</a>."
 msgstr ""
-"Voir sur le site du Parlement : <a class=\"transcript\" "
-"target=\"_blank\">transcription</a> ou <a class=\"video\" "
-"target=\"_blank\">vidéo</a>."
+"Voir sur le site du Parlement : <a class=\"transcript\" target=\"_blank\">transcription</a> ou <a class=\"video\" target=\"_blank\">vidéo</a>."
 
 #: parliament/templates/hansards/statement_page.inc:22
 msgid "Permalink"
 msgstr "Lien permanent"
-
-#: parliament/templates/hansards/statement_page.inc:26
-#: parliament/templates/hansards/topics_list.inc:11
-#: parliament/templates/search/search_results.inc:36
-#, python-format
-msgid "Bill %(number)s"
-msgstr "Projet de loi %(number)s"
 
 #: parliament/templates/hansards/statement_page.inc:31
 msgid "See context"
@@ -1731,11 +1804,9 @@ msgstr "Intervention de %(who)s"
 #: parliament/templates/hansards/statement_permalink.html:5
 #, python-format
 msgid ""
-"In the House of Commons on %(date)s. <a href=\"%(statement_url)s\">See this "
-"statement in context</a>."
+"In the House of Commons on %(date)s. <a href=\"%(statement_url)s\">See this statement in context</a>."
 msgstr ""
-"À la Chambre des communes le %(date)s. <a href=\"%(statement_url)s\">Voir "
-"cette intervention dans son contexte</a>."
+"À la Chambre des communes le %(date)s. <a href=\"%(statement_url)s\">Voir cette intervention dans son contexte</a>."
 
 #: parliament/templates/hansards/topics_list.inc:11
 #, python-format
@@ -1789,7 +1860,8 @@ msgid "What we’re doing"
 msgstr "Ce que nous faisons"
 
 #: parliament/templates/home.html:16
-msgid "Finding out what your representatives in Ottawa are up to can be tough."
+msgid ""
+"Finding out what your representatives in Ottawa are up to can be tough."
 msgstr ""
 "Savoir ce que font vos représentants à Ottawa n’est pas toujours facile."
 
@@ -1800,14 +1872,9 @@ msgstr "Nous essayons de vous simplifier la tâche."
 #: parliament/templates/home.html:17
 #, python-format
 msgid ""
-"<strong>Find your MP</strong> by entering your postal code above. See what "
-"your representatives are <a href=\"%(debates_url)s\">saying</a>, and what <a "
-"href=\"%(bills_url)s\">laws</a> they’re proposing. Poke around."
+"<strong>Find your MP</strong> by entering your postal code above. See what your representatives are <a href=\"%(debates_url)s\">saying</a>, and what <a href=\"%(bills_url)s\">laws</a> they’re proposing. Poke around."
 msgstr ""
-"<strong>Trouvez votre député</strong> en entrant votre code postal ci-"
-"dessus. Voyez ce que vos représentants <a href=\"%(debates_url)s\">disent</"
-"a> et quelles <a href=\"%(bills_url)s\">lois</a> ils proposent. Fouillez à "
-"votre guise."
+"<strong>Trouvez votre député</strong> en entrant votre code postal ci-dessus. Voyez ce que vos représentants <a href=\"%(debates_url)s\">disent</a> et quelles <a href=\"%(bills_url)s\">lois</a> ils proposent. Fouillez à votre guise."
 
 #: parliament/templates/home.html:24
 msgid "What they’re talking about"
@@ -1816,39 +1883,28 @@ msgstr "De quoi ils parlent"
 #: parliament/templates/home.html:26
 #, python-format
 msgid ""
-"The House isn’t sitting right now. MPs are scheduled to be back in the House "
-"of Commons <strong>%(when)s</strong>."
+"The House isn’t sitting right now. MPs are scheduled to be back in the House of Commons <strong>%(when)s</strong>."
 msgstr ""
-"La Chambre ne siège pas en ce moment. Les députés doivent revenir à la "
-"Chambre des communes <strong>%(when)s</strong>."
+"La Chambre ne siège pas en ce moment. Les députés doivent revenir à la Chambre des communes <strong>%(when)s</strong>."
 
 #: parliament/templates/home.html:27
 #, python-format
 msgid ""
-"The latest House transcript is from <strong>%(date)s</strong>, when the "
-"<span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken "
-"word, compared to other recent debates.\">word of the day</span> was "
-"<strong>%(word)s</strong>."
+"The latest House transcript is from <strong>%(date)s</strong>, when the <span class=\"tipunderline\" data-tooltip title=\"Most frequently spoken word, compared to other recent debates.\">word of the day</span> was <strong>%(word)s</strong>."
 msgstr ""
-"La plus récente transcription de la Chambre date du <strong>%(date)s</"
-"strong>, et le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus "
-"souvent prononcé, par rapport à d’autres débats récents.\">mot du jour</"
-"span> était <strong>%(word)s</strong>."
+"La plus récente transcription de la Chambre date du <strong>%(date)s</strong>, et le <span class=\"tipunderline\" data-tooltip title=\"Mot le plus souvent prononcé, par rapport à d’autres débats récents.\">mot du jour</span> était <strong>%(word)s</strong>."
 
 #: parliament/templates/home.html:27
 #, python-format
 msgid "The latest House transcript is from <strong>%(date)s</strong>."
 msgstr ""
-"La plus récente transcription de la Chambre date du <strong>%(date)s</"
-"strong>."
+"La plus récente transcription de la Chambre date du <strong>%(date)s</strong>."
 
 #: parliament/templates/home.html:27
 msgid ""
-"The House is sitting today; transcripts are usually available the next "
-"morning."
+"The House is sitting today; transcripts are usually available the next morning."
 msgstr ""
-"La Chambre siège aujourd’hui; les transcriptions sont habituellement "
-"disponibles le lendemain matin."
+"La Chambre siège aujourd’hui; les transcriptions sont habituellement disponibles le lendemain matin."
 
 #: parliament/templates/home.html:27
 #, python-format
@@ -1866,21 +1922,15 @@ msgstr "Quoi de neuf ici"
 #: parliament/templates/home.html:57
 #, python-format
 msgid ""
-"Subscribe to our <a href=\"%(feed_url)s\" class=\"feed\">site news feed</a> "
-"(<a href=\"/about/rss/\">what's a feed?</a>), or follow <a href=\"http://"
-"twitter.com/openparlca\">@openparlca</a> on Twitter."
+"Subscribe to our <a href=\"%(feed_url)s\" class=\"feed\">site news feed</a> (<a href=\"/about/rss/\">what's a feed?</a>), or follow <a href=\"http://twitter.com/openparlca\">@openparlca</a> on Twitter."
 msgstr ""
-"Abonnez-vous au <a href=\"%(feed_url)s\" class=\"feed\">fil des nouvelles du "
-"site</a> (<a href=\"/about/rss/\">qu’est-ce qu’un fil?</a>) ou suivez <a "
-"href=\"http://twitter.com/openparlca\">@openparlca</a> sur Twitter."
+"Abonnez-vous au <a href=\"%(feed_url)s\" class=\"feed\">fil des nouvelles du site</a> (<a href=\"/about/rss/\">qu’est-ce qu’un fil?</a>) ou suivez <a href=\"http://twitter.com/openparlca\">@openparlca</a> sur Twitter."
 
 #: parliament/templates/home.html:93
 msgid ""
-"Info on what your representatives are doing in Ottawa can be hard to find "
-"and use. We're trying to make it easy."
+"Info on what your representatives are doing in Ottawa can be hard to find and use. We're trying to make it easy."
 msgstr ""
-"L’information sur ce que font vos représentants à Ottawa peut être difficile "
-"à trouver et à utiliser. Nous essayons de vous simplifier la tâche."
+"L’information sur ce que font vos représentants à Ottawa peut être difficile à trouver et à utiliser. Nous essayons de vous simplifier la tâche."
 
 #: parliament/templates/home.html:94
 msgid "Site news"
@@ -1897,13 +1947,9 @@ msgstr "Règles d’engagement"
 #: parliament/templates/politicians/contact.html:12
 #, python-format
 msgid ""
-"If %(name)s is your MP, introduce yourself as a <strong>constituent</"
-"strong>&mdash;MPs tend to put much more stock in letters from inside their "
-"districts."
+"If %(name)s is your MP, introduce yourself as a <strong>constituent</strong>&mdash;MPs tend to put much more stock in letters from inside their districts."
 msgstr ""
-"Si %(name)s est votre député, présentez-vous comme un <strong>électeur de la "
-"circonscription</strong> &mdash; les députés accordent beaucoup plus "
-"d’importance aux lettres provenant de leur circonscription."
+"Si %(name)s est votre député, présentez-vous comme un <strong>électeur de la circonscription</strong> &mdash; les députés accordent beaucoup plus d’importance aux lettres provenant de leur circonscription."
 
 #: parliament/templates/politicians/contact.html:13
 msgid "Be brief and <strong>respectful</strong>."
@@ -1953,11 +1999,9 @@ msgstr "Courriel"
 #: parliament/templates/politicians/contact.html:42
 #, python-format
 msgid ""
-"You can reach the office of %(name)s at <a href=\"mailto:"
-"%(email)s\">%(email)s</a>"
+"You can reach the office of %(name)s at <a href=\"mailto:%(email)s\">%(email)s</a>"
 msgstr ""
-"Vous pouvez joindre le bureau de %(name)s à <a href=\"mailto:"
-"%(email)s\">%(email)s</a>"
+"Vous pouvez joindre le bureau de %(name)s à <a href=\"mailto:%(email)s\">%(email)s</a>"
 
 #: parliament/templates/politicians/electedmember_list.html:4
 msgid "Current MPs"
@@ -1966,15 +2010,9 @@ msgstr "Députés actuels"
 #: parliament/templates/politicians/electedmember_list.html:9
 #, python-format
 msgid ""
-"<strong>Looking for your MP?</strong> Enter your postal code in the search "
-"field at the upper right of the page. <strong>Looking for an ex-Member?</"
-"strong> See our list of <a href=\"%(former_url)s\">former MPs</a> (since "
-"1994)."
+"<strong>Looking for your MP?</strong> Enter your postal code in the search field at the upper right of the page. <strong>Looking for an ex-Member?</strong> See our list of <a href=\"%(former_url)s\">former MPs</a> (since 1994)."
 msgstr ""
-"<strong>Vous cherchez votre député?</strong> Entrez votre code postal dans "
-"le champ de recherche en haut à droite de la page. <strong>Vous cherchez un "
-"ancien député?</strong> Consultez notre liste des <a "
-"href=\"%(former_url)s\">anciens députés</a> (depuis 1994)."
+"<strong>Vous cherchez votre député?</strong> Entrez votre code postal dans le champ de recherche en haut à droite de la page. <strong>Vous cherchez un ancien député?</strong> Consultez notre liste des <a href=\"%(former_url)s\">anciens députés</a> (depuis 1994)."
 
 #: parliament/templates/politicians/electedmember_list.html:19
 #, python-format
@@ -1996,8 +2034,7 @@ msgstr "%(name)s : activité récente"
 msgid ""
 "Search through %(name)s's recent activity, votes, and speeches in the House."
 msgstr ""
-"Parcourez l’activité récente, les votes et les discours à la Chambre de "
-"%(name)s."
+"Parcourez l’activité récente, les votes et les discours à la Chambre de %(name)s."
 
 #: parliament/templates/politicians/politician.html:12
 #, python-format
@@ -2016,22 +2053,16 @@ msgstr "Suivre %(name)s"
 #: parliament/templates/politicians/politician.html:30
 #, python-format
 msgid ""
-"<a href=\"%(signup_url)s?politician=%(pol_id)s\">Get e-mail</a> whenever "
-"%(heshe)s speaks in House debates"
+"<a href=\"%(signup_url)s?politician=%(pol_id)s\">Get e-mail</a> whenever %(heshe)s speaks in House debates"
 msgstr ""
-"<a href=\"%(signup_url)s?politician=%(pol_id)s\">Recevez un courriel</a> "
-"chaque fois qu’%(heshe)s prend la parole lors des débats de la Chambre"
+"<a href=\"%(signup_url)s?politician=%(pol_id)s\">Recevez un courriel</a> chaque fois qu’%(heshe)s prend la parole lors des débats de la Chambre"
 
 #: parliament/templates/politicians/politician.html:31
 #, python-format
 msgid ""
-"Subscribe to feeds (<a href=\"/about/rss/\">learn more</a>) of <a "
-"href=\"%(activity_feed_url)s\" class=\"feed\">recent activity</a> or <a "
-"href=\"%(statement_feed_url)s\" class=\"feed\">statements in the House</a>"
+"Subscribe to feeds (<a href=\"/about/rss/\">learn more</a>) of <a href=\"%(activity_feed_url)s\" class=\"feed\">recent activity</a> or <a href=\"%(statement_feed_url)s\" class=\"feed\">statements in the House</a>"
 msgstr ""
-"Abonnez-vous aux fils (<a href=\"/about/rss/\">en savoir plus</a>) de l’<a "
-"href=\"%(activity_feed_url)s\" class=\"feed\">activité récente</a> ou des <a "
-"href=\"%(statement_feed_url)s\" class=\"feed\">interventions à la Chambre</a>"
+"Abonnez-vous aux fils (<a href=\"/about/rss/\">en savoir plus</a>) de l’<a href=\"%(activity_feed_url)s\" class=\"feed\">activité récente</a> ou des <a href=\"%(statement_feed_url)s\" class=\"feed\">interventions à la Chambre</a>"
 
 #: parliament/templates/politicians/politician.html:38
 msgid "Your Say"
@@ -2041,11 +2072,6 @@ msgstr "À vous la parole"
 #, python-format
 msgid "Contact %(name)s"
 msgstr "Contacter %(name)s"
-
-#
-#: parliament/templates/politicians/politician.html:45
-msgid "In Parliament"
-msgstr "Au Parlement"
 
 #: parliament/templates/politicians/politician.html:47
 msgid "Speeches"
@@ -2068,12 +2094,9 @@ msgstr "Sur le site du <a href=\"%(url)s\">Parlement</a>"
 #: parliament/templates/politicians/politician.html:57
 #, python-format
 msgid ""
-"<a href=\"http://twitter.com/%(twitter)s\">Twitter</a> (and Twitter messages "
-"<a href=\"http://twitter.com/search?q=%%40%(twitter)s\">to %(himher)s</a>)"
+"<a href=\"http://twitter.com/%(twitter)s\">Twitter</a> (and Twitter messages <a href=\"http://twitter.com/search?q=%%40%(twitter)s\">to %(himher)s</a>)"
 msgstr ""
-"<a href=\"http://twitter.com/%(twitter)s\">Twitter</a> (et les messages "
-"Twitter <a href=\"http://twitter.com/search?q=%%40%(twitter)s\">qui "
-"%(himher)s sont adressés</a>)"
+"<a href=\"http://twitter.com/%(twitter)s\">Twitter</a> (et les messages Twitter <a href=\"http://twitter.com/search?q=%%40%(twitter)s\">qui %(himher)s sont adressés</a>)"
 
 #: parliament/templates/politicians/politician.html:63
 msgid "Crucial Fact"
@@ -2082,24 +2105,16 @@ msgstr "Fait crucial"
 #: parliament/templates/politicians/politician.html:65
 #, python-format
 msgid ""
-"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Most frequently "
-"spoken word in Parliament, compared to other MPs.\">favourite word</span> is "
-"<strong>%(word)s</strong>."
+"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Most frequently spoken word in Parliament, compared to other MPs.\">favourite word</span> is <strong>%(word)s</strong>."
 msgstr ""
-"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Mot le plus "
-"souvent prononcé au Parlement, par rapport aux autres députés.\">mot "
-"préféré</span> est <strong>%(word)s</strong>."
+"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Mot le plus souvent prononcé au Parlement, par rapport aux autres députés.\">mot préféré</span> est <strong>%(word)s</strong>."
 
 #: parliament/templates/politicians/politician.html:65
 #, python-format
 msgid ""
-"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Most frequently "
-"spoken word in Parliament, compared to other MPs.\">favourite word</span> "
-"was <strong>%(word)s</strong>."
+"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Most frequently spoken word in Parliament, compared to other MPs.\">favourite word</span> was <strong>%(word)s</strong>."
 msgstr ""
-"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Mot le plus "
-"souvent prononcé au Parlement, par rapport aux autres députés.\">mot "
-"préféré</span> était <strong>%(word)s</strong>."
+"%(hisher)s <span data-tooltip class=\"tipunderline\" title=\"Mot le plus souvent prononcé au Parlement, par rapport aux autres députés.\">mot préféré</span> était <strong>%(word)s</strong>."
 
 #: parliament/templates/politicians/politician.html:73
 #, python-format
@@ -2114,38 +2129,30 @@ msgstr "— %(mp)s de %(riding)s"
 #: parliament/templates/politicians/politician.html:77
 #, python-format
 msgid ""
-"<strong>Won</strong> %(hisher)s last election, a byelection in %(year)s, "
-"with %(percent)s%% of the vote."
+"<strong>Won</strong> %(hisher)s last election, a byelection in %(year)s, with %(percent)s%% of the vote."
 msgstr ""
-"A <strong>remporté</strong> %(hisher)s dernière élection, une élection "
-"partielle en %(year)s, avec %(percent)s %% des voix."
+"A <strong>remporté</strong> %(hisher)s dernière élection, une élection partielle en %(year)s, avec %(percent)s %% des voix."
 
 #: parliament/templates/politicians/politician.html:77
 #, python-format
 msgid ""
-"<strong>Won</strong> %(hisher)s last election, in %(year)s, with "
-"%(percent)s%% of the vote."
+"<strong>Won</strong> %(hisher)s last election, in %(year)s, with %(percent)s%% of the vote."
 msgstr ""
-"A <strong>remporté</strong> %(hisher)s dernière élection, en %(year)s, avec "
-"%(percent)s %% des voix."
+"A <strong>remporté</strong> %(hisher)s dernière élection, en %(year)s, avec %(percent)s %% des voix."
 
 #: parliament/templates/politicians/politician.html:77
 #, python-format
 msgid ""
-"<strong>Lost</strong> %(hisher)s last election, a byelection in %(year)s, "
-"with %(percent)s%% of the vote."
+"<strong>Lost</strong> %(hisher)s last election, a byelection in %(year)s, with %(percent)s%% of the vote."
 msgstr ""
-"A <strong>perdu</strong> %(hisher)s dernière élection, une élection "
-"partielle en %(year)s, avec %(percent)s %% des voix."
+"A <strong>perdu</strong> %(hisher)s dernière élection, une élection partielle en %(year)s, avec %(percent)s %% des voix."
 
 #: parliament/templates/politicians/politician.html:77
 #, python-format
 msgid ""
-"<strong>Lost</strong> %(hisher)s last election, in %(year)s, with "
-"%(percent)s%% of the vote."
+"<strong>Lost</strong> %(hisher)s last election, in %(year)s, with %(percent)s%% of the vote."
 msgstr ""
-"A <strong>perdu</strong> %(hisher)s dernière élection, en %(year)s, avec "
-"%(percent)s %% des voix."
+"A <strong>perdu</strong> %(hisher)s dernière élection, en %(year)s, avec %(percent)s %% des voix."
 
 #: parliament/templates/politicians/politician.html:116
 msgid "Statements in the House"
@@ -2158,15 +2165,9 @@ msgstr "Recherche : %(query)s"
 
 #: parliament/templates/search/search.html:15
 msgid ""
-"Refine by <a data-add-facet=\"MP\">MP</a>, <a data-add-"
-"facet=\"Party\">party</a>, <a data-add-facet=\"Committee\">committee</a>, <a "
-"data-add-facet=\"Province\">province</a>, or <a data-add-"
-"facet=\"Type\">result type</a>."
+"Refine by <a data-add-facet=\"MP\">MP</a>, <a data-add-facet=\"Party\">party</a>, <a data-add-facet=\"Committee\">committee</a>, <a data-add-facet=\"Province\">province</a>, or <a data-add-facet=\"Type\">result type</a>."
 msgstr ""
-"Filtrer par <a data-add-facet=\"MP\">député</a>, <a data-add-"
-"facet=\"Party\">parti</a>, <a data-add-facet=\"Committee\">comité</a>, <a "
-"data-add-facet=\"Province\">province</a> ou <a data-add-facet=\"Type\">type "
-"de résultat</a>."
+"Filtrer par <a data-add-facet=\"MP\">député</a>, <a data-add-facet=\"Party\">parti</a>, <a data-add-facet=\"Committee\">comité</a>, <a data-add-facet=\"Province\">province</a> ou <a data-add-facet=\"Type\">type de résultat</a>."
 
 #: parliament/templates/search/search.html:20
 msgid "Tools"
@@ -2175,8 +2176,7 @@ msgstr "Outils"
 #: parliament/templates/search/search.html:23
 msgid "<strong>Get email</strong> when new items match this search:"
 msgstr ""
-"<strong>Recevez un courriel</strong> quand de nouveaux éléments "
-"correspondent à cette recherche :"
+"<strong>Recevez un courriel</strong> quand de nouveaux éléments correspondent à cette recherche :"
 
 #: parliament/templates/search/search.html:24
 msgid "Create an alert"
@@ -2189,11 +2189,9 @@ msgstr "Aucun résultat"
 #: parliament/templates/search/search_results.inc:4
 #, python-format
 msgid ""
-"Results <strong>%(start)s</strong>-<strong>%(end)s</strong> of "
-"<strong>%(count)s</strong>"
+"Results <strong>%(start)s</strong>-<strong>%(end)s</strong> of <strong>%(count)s</strong>"
 msgstr ""
-"Résultats <strong>%(start)s</strong> à <strong>%(end)s</strong> sur "
-"<strong>%(count)s</strong>"
+"Résultats <strong>%(start)s</strong> à <strong>%(end)s</strong> sur <strong>%(count)s</strong>"
 
 #: parliament/templates/search/search_results.inc:6
 msgid "Sort by relevance"
@@ -2222,16 +2220,9 @@ msgstr "plus anciens d’abord"
 #: parliament/templates/search/search_results.inc:11
 #, python-format
 msgid ""
-"Did you mean <a href=\"?q=%(suggestion_url)s\"><strong>%(suggestion)s</"
-"strong></a>?"
+"Did you mean <a href=\"?q=%(suggestion_url)s\"><strong>%(suggestion)s</strong></a>?"
 msgstr ""
-"Vouliez-vous dire <a href=\"?q=%(suggestion_url)s\"><strong>%(suggestion)s</"
-"strong></a>?"
-
-#: parliament/templates/search/search_results.inc:26
-#, python-format
-msgid "%(committee)s committee"
-msgstr "Comité : %(committee)s"
+"Vouliez-vous dire <a href=\"?q=%(suggestion_url)s\"><strong>%(suggestion)s</strong></a>?"
 
 #: parliament/templates/search/search_results.inc:26
 #: parliament/templates/search/search_results.inc:29
@@ -2288,11 +2279,9 @@ msgstr "Merci de vos commentaires!"
 #: parliament/templates/summary_poll.inc:24
 #, python-format
 msgid ""
-"I’d appreciate an <a href='%(mailto)s'>email</a> to point out what you "
-"didn’t like, or write below:"
+"I’d appreciate an <a href='%(mailto)s'>email</a> to point out what you didn’t like, or write below:"
 msgstr ""
-"Écrivez-moi un <a href='%(mailto)s'>courriel</a> pour m’indiquer ce qui ne "
-"vous a pas plu, ou utilisez le champ ci-dessous :"
+"Écrivez-moi un <a href='%(mailto)s'>courriel</a> pour m’indiquer ce qui ne vous a pas plu, ou utilisez le champ ci-dessous :"
 
 #: parliament/templates/summary_poll.inc:27
 msgid "What was inaccurate or unhelpful?"
@@ -2314,11 +2303,9 @@ msgstr "Merci de nous avoir envoyé vos commentaires!"
 msgid ""
 "Sorry, there was an error submitting your feedback. Please try again later."
 msgstr ""
-"Désolé, une erreur est survenue lors de l’envoi de vos commentaires. "
-"Veuillez réessayer plus tard."
+"Désolé, une erreur est survenue lors de l’envoi de vos commentaires. Veuillez réessayer plus tard."
 
 #: parliament/templates/summary_poll.inc:64
 msgid "Sorry, there was an error recording your vote. Please try again later."
 msgstr ""
-"Désolé, une erreur est survenue lors de l’enregistrement de votre vote. "
-"Veuillez réessayer plus tard."
+"Désolé, une erreur est survenue lors de l’enregistrement de votre vote. Veuillez réessayer plus tard."

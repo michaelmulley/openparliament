@@ -1,28 +1,27 @@
-{% autoescape off %}{% filter wordwrap:76 %}Here's what {{ person_name }} had to say in the House of Commons.
+{% load i18n %}{% autoescape off %}{% filter wordwrap:76 %}{% blocktrans %}Here's what {{ person_name }} had to say in the House of Commons.{% endblocktrans %}
 
 {% for document in documents %}
-{{ document.date|date:"F jS, P" }}
+{{ document.date|date:"MONTH_DAY_TIME_FORMAT" }}
 {{ document.topic }}
-https://openparliament.ca{{ document.url }}
+{{ site_url }}{{ document.url }}
 ----------------------------------------------------------
 
 {{ document.full_text }}
 
 {% endfor %}{% if more %}
-...and {{ more }} more. See them all, newest first, at:
+{% blocktrans count counter=more %}...and {{ counter }} more. See them all, newest first, at:{% plural %}...and {{ counter }} more. See them all, newest first, at:{% endblocktrans %}
 {{ search_url }}
 {% endif %}
 
 ************
-You're receiving this e-mail because you signed up at openparliament.ca to
-receive alerts about {{ person_name }}.
+{% blocktrans %}You're receiving this e-mail because you signed up at openparliament.ca to receive alerts about {{ person_name }}.{% endblocktrans %}
 
-If you no longer want to receive these messages, just follow the link below:
+{% trans "If you no longer want to receive these messages, just follow the link below:" %}
 {{ unsubscribe_url }}
 
-To manage your list of alerts, visit:
-https://openparliament.ca/alerts/
+{% trans "To manage your list of alerts, visit:" %}
+{{ site_url }}/alerts/
 
-love,
-openparliament.ca
+{% trans "love," %}
+{% trans "openparliament.ca" %}
 {% endfilter %}{% endautoescape %}
