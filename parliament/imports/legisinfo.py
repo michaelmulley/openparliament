@@ -193,7 +193,7 @@ def _import_bill(bd: BillData, session: Session) -> Bill:
     _update(bill, 'legisinfo_id', bd['Id'])
     _update(bill, 'library_summary_available', bd.get('IsFullLegislativeSummaryAvailable'))
 
-    billstages_json = json.dumps(bd.get('BillStages'))
+    billstages_json = json.dumps(bd['BillStages']) if bd.get('BillStages') else None
     if session.parliamentnum >= 39:
         _update(bill, 'billstages_json', billstages_json)
 

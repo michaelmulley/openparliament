@@ -232,7 +232,9 @@ class Bill(models.Model):
     def _get_house_bill_stages_json(self) -> list:
         if not self.billstages_json:
             return []
-        return json.loads(self.billstages_json).get('HouseBillStages', [])
+        # LEGISinfo sometimes has null BillStages
+        stages = json.loads(self.billstages_json) or {}
+        return stages.get('HouseBillStages') or []
 
     def get_committee_meetings(self):
         """Return a QuerySet of CommitteeMeetings where this bill was considered."""
