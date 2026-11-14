@@ -177,20 +177,9 @@ footer {
 
   @include flex-grid-row(null, $grid-row-width, 16) {
 
-    .opennorth-col {
-      @include show-for(medium)
-      @include flex-grid-column(8);
-      text-align: center;
-      @include breakpoint(large) {
-        @include flex-grid-size(3);
-      }
-    }
     .blurb-col {
       @include flex-grid-column(16);
       @include breakpoint(medium) {
-        @include flex-grid-size(8);
-      }
-      @include breakpoint(large) {
         @include flex-grid-size(4);
       }
     }
@@ -198,22 +187,8 @@ footer {
       margin-bottom: 1rem;
       @include flex-grid-column(8);
       @include breakpoint(medium) {
-        @include flex-grid-size(5);
-      }
-      @include breakpoint(large) {
-        @include flex-grid-size(3);
+        @include flex-grid-size(4);
       }
     }
-  }
-}
-
-.opennorth_logo {
-  display: inline-block;
-  width: 160px;
-  height: 54px;
-  background-image: url(../images/opennorth-160.png);
-
-  &:hover {
-    background-position: 0 -54px;
   }
 }
