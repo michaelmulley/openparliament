@@ -1,38 +1,103 @@
-.politician {
+.titleband:has(.politician-header) .breadcrumbs {
+	margin-bottom: $space-m;
+}
+
+.politician-header {
+	align-items: stretch;
+
 	div.headshot {
-		margin: 4px auto 25px auto;
-		width: 146px;
-		text-align: right;
-		img {display:block;border:2px solid #666666;}
-		span {
+		margin-bottom: $space-m;
+		img {
 			display: block;
-			font-size: .65rem;
-			color: #888;
+			width: 96px;
+			border-radius: 8px;
+			@include breakpoint(medium) {
+				width: 142px;
+				border-radius: 10px;
+			}
+		}
+		@include breakpoint(medium) {
+			position: relative;
+			width: 142px;
+			min-height: 150px;
+			margin-bottom: 0;
+			img {
+				// Let the text determine the row height.
+				position: absolute;
+				inset: 0;
+				height: 100%;
+				object-fit: cover;
+				object-position: 50% 12%;
+			}
 		}
 	}
+	@include breakpoint(medium) {
+		.context-col {
+			display: flex;
+			justify-content: center;
+		}
+	}
+	h1 {
+		margin: 0 0 $space-s;
+	}
+	p {
+		margin: 0 0 $space-xs;
+	}
+	p.politician-post {
+		font-size: 1.2rem;
+		color: #fff;
+		.tag {
+			margin-right: .25rem;
+			vertical-align: 1px;
+		}
+	}
+}
+.politician-search, .band-search {
+	margin-top: $space-l;
+	@include band-searchbox(2.8rem, 36rem);
+}
 
+.politician {
 	#activity {
-		.tag{font-weight:bold;}
-		h3{
-			border-bottom:1px dotted #AAAAAA;
-			span {
-				position: relative;
-				top: 3px;
+		position: relative;
+		padding-left: 2.4rem;
+		margin-top: $space-m;
+		&::before {
+			content: "";
+			position: absolute;
+			left: 7px;
+			top: 12px;
+			bottom: 0;
+			width: 4px;
+			border-radius: 2px;
+			background: var(--section);
+		}
+		h3 {
+			position: relative;
+			margin: $space-l 0 $space-xs;
+			&:first-child {
+				margin-top: 0;
+			}
+			&::before {
+				content: "";
+				position: absolute;
+				left: -2.4rem;
+				top: .3rem;
+				width: 18px;
+				height: 18px;
+				box-sizing: border-box;
+				border-radius: 50%;
+				background: #fff;
+				border: 4px solid var(--section);
 			}
 		}
 		.excerpt {
-			display:block;
-			border-left:1px dotted #AAAAAA;
-			margin-left:2rem;
-			padding-left:1rem;
-			font-style:italic;
-			margin-top:5px;
+			display: block;
+			margin: $space-xs 0 0 1rem;
+			font-style: italic;
+			color: #3D4045;
+			max-width: $max_text_width;
 		}
 	}
 
-	@include breakpoint(medium) {
-		h3 {
-			font-size: 1.2rem;
-		}
-	}
 }

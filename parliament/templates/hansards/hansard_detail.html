@@ -12,22 +12,24 @@
 	{% endif %}
 {% endblock %}
 
+{% block pageheading_extra %}
+<p>{% blocktrans trimmed with number=hansard.number session=hansard.session url=hansard.url %}House of Commons Hansard #{{ number }} of the {{ session }}. (The <a href="{{ url }}" data-hoc-doc-url>original version</a> is on Parliament's site.){% endblocktrans %}
+{% with hansard.most_frequent_word as wotd %}{% if wotd %}{% blocktrans trimmed %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ wotd }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</p>
+{% endblock %}
+
 {% block content %}
-<div class="row align-right">
-	<div class="main-col"><p>{% blocktrans trimmed with number=hansard.number session=hansard.session url=hansard.url %}House of Commons Hansard #{{ number }} of the {{ session }}. (The <a href="{{ url }}" data-hoc-doc-url>original version</a> is on Parliament's site.){% endblocktrans %}
-	{% with hansard.most_frequent_word as wotd %}{% if wotd %}{% blocktrans trimmed %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ wotd }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</p></div>
+<div class="row">
+	<div class="columns small-12"><div class="wordcloud"></div></div>
 </div>
 
-<div class="row columns wordcloud"></div>
-
-<div class="row">
+<section class="row">
 	<div class="context-col"><h2>{% trans "Topics" %}</h2></div>
 	<div class="main-col">
 		{% if hansard_topics_ai_summary %}{% include "ai_warning.inc" %}{% endif %}
 		{% include "hansards/topics_list.inc" with topics_data=hansard_topics_data document=hansard only %}
 		{% if hansard_topics_ai_summary %}{% include "summary_poll.inc" with summary=hansard_topics_ai_summary %}{% endif %}
 	</div>
-</div>	
+</section>
 
 <div id="paginated">
 

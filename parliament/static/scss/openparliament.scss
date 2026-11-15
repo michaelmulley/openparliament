@@ -15,6 +15,15 @@ $-normalize-include: null;
 @import 'foundation-settings';
 @import 'bower_components/foundation-sites/scss/foundation';
 
+// Override Foundation's print defaults; see _print.scss.
+@mixin foundation-print-styles {
+  .show-for-print { display: none !important; }
+  @media print {
+    .show-for-print { display: block !important; }
+    .hide-for-print { display: none !important; }
+  }
+}
+
 @include foundation-global-styles;
 // @include foundation-grid;
 @include foundation-flex-grid;
@@ -60,30 +69,125 @@ $-normalize-include: null;
 
 $max_text_width: 40rem;
 $link_color: #1A59C7;
+$muted_color: #5A5E63;
+$rule_color: #E4E4E0;
+$display-font: 'Commissioner', $body-font-family;
 
-body {
-  background-color: #DDDDDD;
+// Spacing uses quarter-line increments.
+$space-xs: .4rem;
+$space-s: .8rem;
+$space-m: 1.2rem;
+$space-l: 1.6rem;
+$space-xl: 2.4rem;
+$space-xxl: 3.2rem;
+
+@font-face {
+  font-family: 'Commissioner';
+  src: url('../fonts/commissioner-latin.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
 }
+
+$section_colors: (
+  default: #245F66,
+  debates: #3E4C78,
+  bills: #7A1E1E,
+  politicians: #4E3573,
+  committees: #465F1B,
+);
+body {
+  --section: #{map-get($section_colors, default)};
+  @each $name, $color in $section_colors {
+    @if $name != default {
+      &.#{$name} { --section: #{$color}; }
+    }
+  }
+  // Match the footer during overscroll.
+  background-color: color-mix(in srgb, var(--section) 70%, #000);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  > .content {
+    flex: 1 0 auto;
+  }
+}
+@each $name, $color in $section_colors {
+  .section-#{$name} { --section: #{$color}; }
+}
+
+// bg: tags/swatches; fg: text on bg; text: text on white.
+$party_colors: (
+  liberal: (bg: #D71920, fg: #fff, text: #B5121B),
+  cpc: (bg: #1A4782, fg: #fff, text: #1A4782),
+  conservative: (bg: #1A4782, fg: #fff, text: #1A4782),
+  bloc: (bg: #33B2CC, fg: #10262D, text: #147A94),
+  ndp: (bg: #F37021, fg: #1B1B1B, text: #B9530E),
+  green: (bg: #2D7A27, fg: #fff, text: #2D7A27),
+);
+
+@mixin band-searchbox($height: 3.2rem, $max-width: 44rem) {
+  .input-group.searchbox {
+    max-width: $max-width;
+    margin-bottom: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  input.input-group-field {
+    height: $height;
+    font-size: 1.05rem;
+    border: 0;
+    padding: 0 .8rem;
+    @include breakpoint(medium) {
+      padding: 0 1rem;
+    }
+  }
+  .input-group-button .button {
+    height: $height;
+    padding: 0 1rem;
+    @include breakpoint(medium) {
+      padding: 0 1.4rem;
+    }
+    background-color: #FFC94A;
+    svg {
+      fill: #2A1F00;
+    }
+    &:hover {
+      background-color: #F2B92E;
+    }
+  }
+}
+
 a {
   color: $link_color;
+  font-weight: 500;
   text-decoration:none;
-  font-weight:bold;
   outline:none;
   &:hover {
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
+h1, h2, h3, h4 {
+  font-family: $display-font;
+}
 h1 {
-  font-weight: bold;
-  max-width: $max_text_width * 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 h2 {
-  font-weight: normal;
-  font-weight: 300;
-  color: #522D07;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--section);
+  line-height: $space-l;
+  @include breakpoint(medium) {
+    line-height: 2rem;
+  }
 }
 h3 {
-  color: #522D07;
+  font-weight: 600;
+  color: var(--section);
+  line-height: $space-l;
 }
 p {
   max-width: $max_text_width;
@@ -94,7 +198,7 @@ p {
 .next-sitting {
   background-color: #fbf3e4;
   border-radius: 8px;
-  padding: .75rem 1rem;
+  padding: $space-s $space-m;
 }
 .quiet {
   font-size: .75rem;
@@ -103,52 +207,70 @@ p {
 a.quiet {font-weight: normal;}
 @include breakpoint(medium) {
   ul.bulleted{
-    list-style:none outside url('../images/bullet.png');
-    margin:0 0 20px 0;
+    list-style: none;
+    margin:0 0 $space-l 0;
     padding:0;
     &.inside {
       padding-left: 18px;
     }
     li {
-      padding: 0 0 4px 0;
+      position: relative;
+      padding: 0 0 $space-xs 1rem;
       max-width: $max_text_width;
-    }
-  }
-}
-
-.oneline {
-  max-height: ($paragraph_lineheight * 1rem);
-  overflow: hidden;
-}
-.twoline {
-  max-height: ($paragraph_lineheight * 2rem);
-  overflow: hidden;
-}
-.threeline {
-  max-height: ($paragraph_lineheight * 3rem);
-  overflow: hidden;
-}
-
-
-.content {
-  width: 100%;
-  padding-top: .5rem;
-  padding-bottom: 1rem;
-  background-color: #ffffff;
-  border-top: 2px solid #999999;
-
-  .row {
-    margin-bottom: 1.5rem;
-    &.tile {
-      margin-bottom: 0;
-
-      &.dense .column-block {
-        margin-bottom: .6rem;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: .55em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--section);
       }
     }
   }
-  .main-col .row, nav.row {
+}
+
+@each $class, $lines in (oneline: 1, twoline: 2, threeline: 3) {
+  .#{$class} {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    max-height: ($paragraph_lineheight * $lines * 1rem);
+    overflow: hidden;
+  }
+}
+
+.content {
+  width: 100%;
+  padding-top: $space-xl;
+  padding-bottom: $space-xl;
+  background-color: #ffffff;
+
+  .row {
+    margin-bottom: $space-xl;
+    &.tile {
+      margin-bottom: 0;
+
+      .column-block {
+        margin-bottom: $space-m;
+      }
+      &.dense .column-block {
+        margin-bottom: $space-s;
+      }
+    }
+  }
+  .main-col .row {
     margin-bottom: 0;
+  }
+  .row > .main-col, .row > .context-col, .row > .columns {
+    > :last-child {
+      margin-bottom: 0;
+    }
+    > .row.tile:last-child {
+      margin-bottom: -$space-m;
+    }
   }
 }
 
@@ -158,6 +280,23 @@ a.quiet {font-weight: normal;}
     @include flex-grid-size(3);
   }
 
+}
+.context-col > h2 {
+  overflow-wrap: break-word;
+  @include breakpoint(medium) {
+    font-size: rem-calc(24);
+  }
+}
+.context-col > h2:first-child {
+  @include breakpoint(medium) {
+    // Align the heading baseline with the adjacent text.
+    margin-top: -.461rem;
+  }
+}
+.content .row > .context-col > h2:last-child {
+  @include breakpoint(small only) {
+    margin-bottom: $space-xs;
+  }
 }
 .content:not(.wide-context-col) .context-col {
   @include breakpoint(large) {
@@ -191,4 +330,9 @@ a.has-tip {
 @import 'hansard';
 @import 'notifications';
 @import 'search';
+@import 'home';
+@import 'components';
+@import 'api';
+@import 'alerts';
+@import 'print';
 

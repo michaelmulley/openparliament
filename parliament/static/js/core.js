@@ -174,6 +174,33 @@ $(function() {
         }
     });    
 
+    // Capture is required because beforetoggle does not bubble.
+    document.addEventListener('beforetoggle', function(e) {
+        var popover = e.target;
+        if (e.newState !== 'open' || !popover.classList.contains('party-vote-breakdown')) {
+            return;
+        }
+        var button = document.querySelector('[popovertarget="' + popover.id + '"]');
+        var buttonBox = button.getBoundingClientRect();
+        var width = parseFloat(getComputedStyle(popover).width);
+        var margin = 8;
+        var left = Math.max(margin, Math.min(buttonBox.right - width,
+            document.documentElement.clientWidth - width - margin));
+        popover.style.left = (left + window.scrollX) + 'px';
+        // Hidden popovers need layout to measure their height.
+        popover.style.display = 'block';
+        popover.style.visibility = 'hidden';
+        var height = popover.offsetHeight;
+        popover.style.display = popover.style.visibility = '';
+        var gap = 6;
+        var spaceBelow = document.documentElement.clientHeight - buttonBox.bottom - gap - margin;
+        var spaceAbove = buttonBox.top - gap - margin;
+        var top = (height > spaceBelow && spaceAbove > spaceBelow)
+            ? buttonBox.top - gap - height
+            : buttonBox.bottom + gap;
+        popover.style.top = (top + window.scrollY) + 'px';
+    }, true);
+
     // This event is triggered by us in two situations:
     // - on AJAX content load in pagination.js
     // - in a script tag at the bottom of every page

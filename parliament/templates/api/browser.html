@@ -2,34 +2,6 @@
 
 {% block bodyclass %}api{% endblock %}
 
-{% block headextra %}
-<style type="text/css">
-#apibrowser_json {
-	margin: 0;
-}
-#apibrowser_json code {
-  overflow: auto;
-  display: block;
-  padding: 1em;
-  background: #002b36;
-  color: #93a1a1;
-  /*border: 1px solid #777777;*/
-}
-pre code a {
-	color: #268BD2;
-}
-pre .key {
-  color: #b58900;
-}
-pre .structure {
-  color: #6c71c4;
-}
-pre .value {
-  color: #2aa198;
-}
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="row align-right">
 	<div class="main-col"><p>This is a <strong>{{ resource_type }}
@@ -48,11 +20,12 @@ pre .value {
 <div class="row">
 	<div class="context-col"><h2>Filters</h2></div>
 	<div class="main-col api_filters">
-		<div class="row tile small-up-1 medium-up-2">{% for fname, help in filters %}<div class="column column-block"><a href="#" class="add_filter">{{ fname }}</a>{% if help %} <em>{{ help }}</em>{% endif %}</div>{% endfor %}</div>
+		<div class="row tile small-up-1 medium-up-2">{% for fname, help in filters %}<div class="column column-block"><a href="#" class="add_filter">{{ fname }}</a>{% if help %} <span class="filter-help">{{ help }}</span>{% endif %}</div>{% endfor %}</div>
 
 		<form action="" method="GET">
-			{% for key, val in request.GET.items %}<div class="row"><div class="columns small-5"><input type="text" class="key" placeholder="Filter name" value="{{ key }}"></div><div class="columns small-6"><input type="text" name="{{ key }}" class="val" placeholder="Value" value="{{ val }}"></div><div class="columns small-1"><a href="#" class="close">&times;</a></div></div>{% endfor %}
-			<div class="row buttonrow align-left" style="display: none"><div class="columns small-5"><a class="add" href="#">&plus;</a></div><div class="columns small-6"><button class="button" type="submit">Update</button></div></div>
+			{% if request.GET.format %}<input type="hidden" name="format" value="{{ request.GET.format }}">{% endif %}
+			{% for key, val in request.GET.items %}{% if key != 'format' %}<div class="filter-row"><input type="text" class="key" placeholder="Filter name" aria-label="Filter name" value="{{ key }}"><input type="text" name="{{ key }}" class="val" placeholder="Value" aria-label="Value" value="{{ val }}"><button type="button" class="remove-filter" aria-label="Remove filter">&times;</button></div>{% endif %}{% endfor %}
+			<div class="filter-row buttonrow" style="display: none"><button type="button" class="add-filter-row">+ Add filter</button><button class="button" type="submit">Update</button></div>
 		</form>
 	</div>
 </div>
@@ -64,46 +37,45 @@ pre .value {
 		{% if main_site_url %}<p>See the corresponding <a href="{{ main_site_url }}">webpage</a>.</p>{% endif %}
 	</div>
 	<div class="main-col">
-	<pre id="apibrowser_json"><code>{{ json }}</code></pre>
+	{% include "api/browser_pagination.inc" %}
+	<pre class="api-json"><code>{{ json }}</code></pre>
+	{% include "api/browser_pagination.inc" %}
 	</div>
 </div>
 {% endblock %}
 
 {% block js %}
 {{ block.super }}
-<script type="text/javascript" src="{{ STATIC_URL }}js/jsonformatter.js"></script>
 <script type="text/javascript">
 $(function() {
-	$('#apibrowser_json code').html(OP.utils.formatJSON($('#apibrowser_json').text()));
-
-	var showControls = function() {$('.api_filters .buttonrow').show(); };
-		var addRow = function(e) {
+	var $filters = $('.api_filters');
+	var showControls = function() { $filters.find('.buttonrow').show(); };
+	var addRow = function(e) {
 		if (e) e.preventDefault();
-		var $row = $('<div class="row align-left"><div class="columns small-5"><input type="text" class="key" placeholder="Filter name"></div><div class="columns small-6"><input type="text" class="val" placeholder="Value"></div></div>');
-		$('.api_filters .buttonrow').before($row);
+		var $row = $('<div class="filter-row"><input type="text" class="key" placeholder="Filter name" aria-label="Filter name"><input type="text" class="val" placeholder="Value" aria-label="Value"><button type="button" class="remove-filter" aria-label="Remove filter">&times;</button></div>');
+		$filters.find('.buttonrow').before($row);
 		return $row;
 	};
-	$('.api_filters').delegate('input', 'change keypress', showControls);
-	$('.api_filters').delegate('input.key', 'change', function(e) {
+	$filters.on('change keypress', 'input', showControls);
+	$filters.on('change', 'input.key', function(e) {
 		var $this = $(e.target);
-		$this.closest('div.row').find('input.val').attr('name', $this.val());
+		$this.closest('.filter-row').find('input.val').attr('name', $this.val());
 	});
-	$('.api_filters .close').bind('click', function(e) {
-		e.preventDefault();
-		$(e.target).closest('div.row').remove();
+	$filters.on('click', '.remove-filter', function(e) {
+		$(e.target).closest('.filter-row').remove();
 		showControls();
 	});
-	$('.api_filters .add').bind('click', addRow);
-	$('.api_filters .add_filter').bind('click', function(e) {
+	$filters.on('click', '.add-filter-row', addRow);
+	$filters.on('click', '.add_filter', function(e) {
 		e.preventDefault();
-		var $row = $('.api_filters div.row').has('.key[value]').has('.val[value]').first();
-		if ($row.length === 0) {
-			$row = addRow();
+		var $key = $filters.find('input.key').filter(function() { return !this.value; }).first();
+		if ($key.length === 0) {
+			$key = addRow().find('input.key');
 		}
-		$row.find('.key').val($(e.target).text()).change();
-		$row.find('.val').focus();
+		$key.val($(e.target).text()).change();
+		$key.closest('.filter-row').find('input.val').focus();
 		showControls();
-	})
+	});
 	addRow();
 });
 </script>

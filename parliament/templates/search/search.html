@@ -1,29 +1,30 @@
 {% extends "base.html" %}
 {% load static compress i18n %}
 {% block breadcrumbs %}{{ block.super }}{% trans "Search" %}{% endblock %}
-{% block pagetitle %}{% blocktrans %}Search: {{ query }}{% endblocktrans %}{% endblock %}
-{% block pageheading_override %}{% endblock %}
-{% block content %}
-<div class="row align-right">
-	<div class="main-col" id="main_search_controls">
-		<noscript>
-			<form method="get" action="."><div>
-				<input type="text" id="page_searchbox" name="q" value="{{ query }}"><input type="submit" class="btn" id="searchbutton" value="{% trans "Search" %}">
-			</div></form>
-		</noscript>
-		<div id="visual_search"></div>
+{% block pagetitle %}{% if query %}{% blocktrans %}Search: {{ query }}{% endblocktrans %}{% else %}{% trans "Search" %}{% endif %}{% endblock %}
+{% block pageheading_override %}
+<h1 class="search-title">{% trans "Search" %}</h1>
+<div class="search-band" id="main_search_controls">
+	<noscript>
+		<form method="get" action="."><div class="input-group searchbox">
+			<input type="text" class="input-group-field" id="page_searchbox" name="q" value="{{ query }}"><div class="input-group-button"><input type="submit" class="button" id="searchbutton" value="{% trans "Search" %}"></div>
+		</div></form>
+	</noscript>
+	<div id="visual_search"></div>
+	<div class="search-band-tools">
 		<p class="search_options jsonly">{% blocktrans trimmed %}Refine by <a data-add-facet="MP">MP</a>, <a data-add-facet="Party">party</a>, <a data-add-facet="Committee">committee</a>, <a data-add-facet="Province">province</a>, or <a data-add-facet="Type">result type</a>.{% endblocktrans %}</p>
+		<div id="add_alert" style="display:none">
+			<p>{% blocktrans %}<strong>Get email</strong> when new items match this search:{% endblocktrans %}</p>
+			<button class="button" type="button">{% trans "Create an alert" %}</button>
+		</div>
 	</div>
 </div>
+{% endblock %}
+{% block content %}
 <div class="row">
 	<div class="context-col">
-		<ul class="accordion" id="search_leftbar_toggler"><li class="accordion-item"><a class="accordion-title">{% trans "Tools" %}</a></li></ul>
-		<div id="search_leftbar">
-			<div id="add_alert" style="display:none;padding-bottom: 20px;">
-				<p>{% blocktrans %}<strong>Get email</strong> when new items match this search:{% endblocktrans %}</p> 
-				<div style="text-align: center"><button class="button" type="button">{% trans "Create an alert" %}</button></div>
-			</div>
-		</div>
+		<button type="button" class="search-filters-toggle" id="search_leftbar_toggler" aria-controls="search_leftbar" aria-expanded="false">{% trans "Filters" %}</button>
+		<div id="search_leftbar"></div>
 	</div>
 	<div class="main-col" id="search_content">
 	        <div id="paginated">
@@ -70,8 +71,8 @@
 	});
 	</script>
 {% endblock %}
-{% block bodyclass %}search{% endblock %}
+{% block bodyclass %}search{% if not query %} search-empty{% endif %}{% endblock %}
 {# {% block contentclass %}wide-context-col{% endblock %} #}
 {% block navbar_search %}{# Suppress top-of-the-page search box #}{% endblock %}
 {% block notifications %}{# {% include "beggary.inc" %} #}{% endblock %}
-{% block breadcrumbs_all %}{% endblock %}
+{% block breadcrumbs_nav %}{% endblock %}

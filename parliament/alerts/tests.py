@@ -97,7 +97,7 @@ class HTMLEmailTests(TestCase):
                            snippets=[mark_safe('First <em>carbon</em> tax.'), mark_safe('Second <em>carbon</em> tax.')]),
         ]
         html = sub.render_message(documents, more=3)['html']
-        self.assertIn('<!doctype html>', html)
+        self.assertIn('<!doctype html>', html.lower())
         self.assertIn('https://openparliament.ca/debates/2026/9/5/s-1/', html)
         self.assertIn('Amélie Bélanger on Topic 1', html)
         self.assertIn('<strong style="background-color:#fff3b0;color:#222222;font-weight:bold;">carbon</strong>', html)

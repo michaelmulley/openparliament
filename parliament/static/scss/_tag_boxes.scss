@@ -1,20 +1,64 @@
-.tag{padding:2px 5px;margin: 0 1px;background-color:#CCCCCC;border-radius: 4px;}
-.winner .tag {
-	font-weight: bold;
+.tag {
+	padding: .05em .6em .1em;
+	margin: 0 1px;
+	border-radius: 999px;
+	background-color: #E8E8E4;
+	color: #1F2124;
+	font-family: $display-font;
+	font-weight: 600;
+	font-size: .85em;
+	line-height: 1.4;
+	white-space: nowrap;
 }
 .multitags .tag {display: inline-block; margin-bottom: 5px;}
-.voteresult_Y{background-color:#C4F492;}
-.voteresult_N{background-color:#FF9F9F;}
-.partytag_liberal{background-color:#FF9999;}
-.partytag_bloc{background-color:#8AC0DD;}
-.partytag_cpc,.partytag_alliance, .partytag_canadian-alliance, .partytag_conservative, .partytag_progressive-conservative, .partytag_pc {background-color:#AECBF4;}
-/* .partytag_progressive-conservative{background-color: #75acff;} */
-.partytag_reform, .partytag_green {background-color: #A9FA98;}
-.partytag_ndp{background-color:#F7B86D;}
-.activity_news{background-color:#EFEDA3;}
-.activity_statement{background-color:#D9B88E;}
-.activity_twitter{background-color:#92D9EA;}
-.activity_bill{background-color:#E2B8E8;}
-.activity_committee{background-color:#A4DED2;}
-.bill_law{background-color:#74E2BA;}
-.bill_dormant{background-color:#FFEFAE;}
+
+.vote-outcome {
+	margin-bottom: $space-xs;
+	font-family: $display-font;
+	font-weight: 600;
+	&.vote-result-Y { color: #2F6E12; }
+	&.vote-result-N { color: #B01E14; }
+}
+.winner .vote-total {
+	font-weight: 700;
+}
+
+@mixin tag-tint($bg, $fg) {
+	background-color: $bg;
+	color: $fg;
+}
+
+.voteresult_Y { @include tag-tint(#DCEFD0, #255A0E); }
+.voteresult_N { @include tag-tint(#F9DEDB, #8E1B12); }
+
+@each $party, $c in $party_colors {
+	.partytag_#{$party} {
+		@include tag-tint(map-get($c, bg), map-get($c, fg));
+	}
+}
+.partytag_alliance, .partytag_canadian-alliance, .partytag_progressive-conservative, .partytag_pc {
+	@include tag-tint(map-get(map-get($party_colors, cpc), bg), #fff);
+}
+.partytag_reform {
+	@include tag-tint(#A9FA98, #1E3A05);
+}
+
+@each $party, $c in $party_colors {
+	.partytext_#{$party} {
+		color: map-get($c, text);
+	}
+}
+.partytext_alliance, .partytext_canadian-alliance, .partytext_progressive-conservative, .partytext_pc {
+	color: map-get(map-get($party_colors, cpc), text);
+}
+.partytext_reform {
+	color: #3B6E12;
+}
+
+.activity_statement { @include tag-tint(#E4E8F3, #2E3A61); }
+.activity_committee { @include tag-tint(#E7EDDA, #3A4F16); }
+.activity_bill { @include tag-tint(#F4E3E3, #6B1A1A); }
+.activity_news { @include tag-tint(#F5EDCF, #5A4708); }
+.activity_twitter { @include tag-tint(#DDEEF6, #0B4A60); }
+.bill_law { @include tag-tint(#D6F0E3, #0B5134); }
+.bill_dormant { @include tag-tint(#F5EDCF, #5A4708); }

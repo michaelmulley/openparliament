@@ -1,0 +1,178 @@
+.home-search {
+  margin-top: $space-l;
+  @include band-searchbox(3.2rem, 44rem);
+}
+.titleband .home-intro {
+  font-size: 1.1rem;
+}
+
+.page-section {
+  padding: $space-xl 0;
+  &:first-child {
+    padding-top: 0;
+  }
+  & + & {
+    border-top: 1px solid $rule_color;
+  }
+  .content &.row {
+    margin-bottom: 0;
+  }
+  h2 {
+    margin-bottom: $space-s;
+  }
+  .ai_warning_icon {
+    margin-top: 0;
+  }
+}
+.page-section .wordcloud {
+  margin-bottom: $space-l;
+}
+
+.home-bills {
+  display: grid;
+  gap: $space-s $space-xl;
+  max-width: 64rem;
+  @include breakpoint(medium) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bill-number {
+    font-size: 1.15rem;
+  }
+}
+
+a.bill-number {
+  font-family: $display-font;
+  font-weight: 700;
+  color: var(--section);
+  margin-right: .2rem;
+}
+
+.vote-rows {
+  width: 100%;
+  max-width: 64rem;
+  border-collapse: collapse;
+  tbody, tr {
+    background: transparent;
+    border: 0;
+  }
+  td {
+    padding: $space-s 1rem $space-s 0;
+    border-top: 1px solid $rule_color;
+    vertical-align: top;
+  }
+  tr:first-child td {
+    border-top: 0;
+  }
+  .vote-number {
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .vote-result {
+    white-space: nowrap;
+  }
+  .vote-result-Y, .vote-result-N {
+    font-weight: bold;
+  }
+  .vote-result-Y { color: #2F6E12; }
+  .vote-result-N { color: #B01E14; }
+  .vote-parties {
+    white-space: nowrap;
+    padding-top: $space-s + .4rem;
+    padding-right: 0;
+  }
+  @include breakpoint(small only) {
+    tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      border-top: 1px solid $rule_color;
+      padding: $space-s 0;
+    }
+    tr:first-child {
+      border-top: 0;
+    }
+    td {
+      border: 0;
+      padding: 0 .75rem 0 0;
+    }
+    .vote-description {
+      grid-column: 1 / -1;
+    }
+    .vote-parties {
+      grid-column: 1 / -1;
+      padding-top: $space-xs;
+    }
+  }
+}
+
+button.party-votes {
+  padding: 4px 0;
+  border-radius: 4px;
+  line-height: 0;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid var(--section);
+    outline-offset: 2px;
+  }
+  .party-vote {
+    cursor: inherit;
+  }
+}
+.party-vote-breakdown {
+  position: absolute;
+  inset: auto;
+  width: 13rem;
+  margin: 0;
+  padding: $space-s $space-m;
+  border: 1px solid $rule_color;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(31, 33, 36, .14), 0 2px 6px rgba(31, 33, 36, .06);
+  font-size: .9rem;
+  line-height: $space-l;
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .party-vote {
+    flex: none;
+    margin: 0;
+  }
+  .party-name {
+    font-weight: 600;
+  }
+  .party-vote-label {
+    margin-left: auto;
+  }
+  .party-vote-label-none {
+    color: $muted_color;
+  }
+}
+
+// --yes is the fraction of yes votes among the party's yes/no votes.
+.party-vote {
+  --party: #999;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 2px solid var(--party);
+  background: conic-gradient(var(--party) calc(var(--yes) * 1turn), #fff 0);
+  vertical-align: middle;
+  cursor: default;
+  @each $party, $c in $party_colors {
+    &.party-#{$party} {
+      --party: #{map-get($c, bg)};
+    }
+  }
+  &.party-vote-none {
+    background: #fff;
+    border-style: dotted;
+  }
+}

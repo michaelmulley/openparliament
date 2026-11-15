@@ -1,0 +1,89 @@
+.api_filters {
+  .add_filter {
+    font-family: $font-family-monospace;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  .filter-help {
+    color: $muted_color;
+  }
+  form {
+    margin-top: $space-s;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2rem;
+    column-gap: $space-s;
+    align-items: center;
+    margin-bottom: $space-s;
+  }
+  .filter-row input {
+    margin: 0;
+    font-family: $font-family-monospace;
+    font-size: .9rem;
+    border-radius: 6px;
+  }
+  .remove-filter {
+    height: 2.4375rem;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: $muted_color;
+    cursor: pointer;
+    &:hover, &:focus-visible {
+      color: var(--section);
+    }
+  }
+  .add-filter-row {
+    justify-self: start;
+    color: var(--section);
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  .buttonrow .button {
+    justify-self: start;
+    margin: 0;
+  }
+}
+
+.api-json {
+  margin: 0;
+  padding: $space-m;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--section) 42%, #000);
+  color: rgba(255,255,255,.55);
+  font-size: .85rem;
+  line-height: 1.55;
+  overflow: auto;
+  code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+  .key {
+    color: #FFE08A;
+  }
+  .string {
+    color: #A9E2D7;
+  }
+  .literal {
+    color: #FFB59E;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(169,226,215,.45);
+    text-underline-offset: 2px;
+    &:hover {
+      color: #fff;
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.api-pagination .pagination {
+  margin: $space-s 0;
+}

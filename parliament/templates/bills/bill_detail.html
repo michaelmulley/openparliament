@@ -128,9 +128,7 @@ $(function () {
 <div class="row">
   <div class="context-col"><h2>{% trans "Votes" %}</h2></div>
   <div class="main-col">
-    <div class="row tile small-up-1 medium-up-2">
-      {% for vote in votequestions %}<div class="column column-block threeline overflowtip"><a href="{{ vote.get_absolute_url }}">{{ vote.date|date:"DATE_FORMAT" }}</a> <span class="tag voteresult_{{ vote.result }}">{{ vote.get_result_display }}</span> {{ vote.description }}</div>{% endfor %}
-    </div>
+    {% include "bills/vote_rows.inc" with votes=votequestions bill_page=True %}
   </div>
 </div>
 {% endif %}

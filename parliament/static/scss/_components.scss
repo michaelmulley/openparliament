@@ -1,0 +1,91 @@
+.button {
+  background-color: var(--section);
+  border-radius: 4px;
+  &:hover, &:focus {
+    background-color: var(--section);
+    filter: brightness(.88);
+  }
+  &.hollow {
+    background-color: transparent;
+    border-color: var(--section);
+    color: var(--section);
+    &:hover, &:focus {
+      background-color: transparent;
+      border-color: var(--section);
+      color: var(--section);
+      filter: none;
+      box-shadow: inset 0 0 0 1px var(--section);
+    }
+  }
+}
+.input-group .button {
+  border-radius: 0;
+}
+
+.content .input-group:not(.searchbox) {
+  border: 1px solid #D6D6D1;
+  border-radius: 8px;
+  overflow: hidden;
+  &:focus-within {
+    border-color: var(--section);
+  }
+  .input-group-field {
+    height: 2.8rem;
+    padding: 0 1rem;
+    border: 0;
+    box-shadow: none;
+  }
+  .input-group-label {
+    border: 0;
+  }
+  .input-group-button .button {
+    height: 2.8rem;
+    padding: 0 1.4rem;
+    font-family: $display-font;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  &.success {
+    border: 0;
+  }
+}
+
+.tabs {
+  border: 0;
+  border-bottom: 1px solid $rule_color;
+  background: transparent;
+}
+.tabs-title > a {
+  font-size: .95rem;
+  color: #1F2124;
+  padding: $space-s 1.2rem;
+  &:hover {
+    background: transparent;
+    color: var(--section);
+    text-decoration: none;
+  }
+  &:focus, &[aria-selected='true'] {
+    background: transparent;
+    color: var(--section);
+    font-weight: bold;
+    box-shadow: inset 0 -3px 0 var(--section);
+  }
+}
+.tabs-content {
+  border: 0;
+}
+
+.pagination {
+  .current {
+    background-color: var(--section);
+    border-radius: 3px;
+  }
+  a {
+    border-radius: 3px;
+  }
+}
+
+code {
+  font-size: .9em;
+  border-radius: 4px;
+}

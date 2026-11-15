@@ -1,0 +1,80 @@
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3 {
+    break-after: avoid;
+  }
+  img {
+    break-inside: avoid;
+  }
+
+  .navbar .menu-col,
+  .navbar .button-col,
+  .navbar-search,
+  .breadcrumbs,
+  .searchbox,
+  #notifications,
+  .pagination-container,
+  footer,
+  .statement .sharing-tools,
+  .statement .lang-control,
+  .statement .lang-preference-switch,
+  .statement .morelink,
+  .text-col.truncated:before {
+    display: none !important;
+  }
+  .statement .text-col.truncated {
+    max-height: none !important;
+  }
+
+  body,
+  .content,
+  .site-header {
+    background: none;
+  }
+  #navbar_logotype {
+    filter: brightness(0);
+  }
+  // Preserve contrast for tags with white text.
+  .tag {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .titleband {
+    h1 {
+      color: var(--section);
+    }
+    p, .politician-header p.politician-post {
+      color: $body-font-color;
+      strong {
+        color: inherit;
+      }
+      a {
+        color: $link_color;
+      }
+      .tipunderline {
+        border-bottom-color: currentColor;
+      }
+    }
+  }
+
+  // Sticky elements can overlap text across printed pages.
+  .content .transcript-topic.row,
+  .statement.transcript .headshot {
+    position: static;
+  }
+  .transcript-topic,
+  .statement.transcript p.speaking {
+    break-after: avoid;
+  }
+}

@@ -8,6 +8,7 @@ from django.middleware.cache import FetchFromCacheMiddleware as DjangoFetchFromC
 from django.shortcuts import render
 from django.utils import translation
 from django.utils.html import escape
+from django.utils.safestring import mark_safe
 from django.views.decorators.cache import never_cache
 from django.views.generic import View
 
@@ -139,8 +140,8 @@ class APIView(View):
         if isinstance(result, HttpResponse):
             return result
 
-        kwargs['pretty_print'] = True
-        content = self.process_json(result, request, **kwargs).content.decode('utf8')
+        if not isinstance(result, dict):
+            result = {'content': result}
         resource_name = getattr(self, 'resource_name', None)
         title = resource_name if resource_name else 'API'
         params = request.GET.copy()
@@ -150,7 +151,8 @@ class APIView(View):
             for f in sorted(getattr(self, 'filters', {}).keys())
         ]
         ctx = dict(
-            json=content,
+            json=mark_safe(json_to_html(result)),
+            pagination=result.get('pagination'),
             title=title,
             filters=filters,
             resource_name=resource_name,
@@ -161,6 +163,31 @@ class APIView(View):
         if hasattr(self, 'get_html'):
             ctx['main_site_url'] = settings.SITE_URL + request.path
         return render(request, 'api/browser.html', ctx)
+
+
+def json_to_html(value, indent=''):
+    """Render JSON as escaped, highlighted HTML with clickable URLs."""
+    inner = indent + '    '
+    if isinstance(value, dict):
+        if not value:
+            return '{}'
+        items = ['%s<span class="key">%s</span>: %s' % (inner, escape(_dumps(k)), json_to_html(v, inner))
+            for k, v in value.items()]
+        return '{\n' + ',\n'.join(items) + '\n' + indent + '}'
+    if isinstance(value, (list, tuple)):
+        if not value:
+            return '[]'
+        return '[\n' + ',\n'.join(inner + json_to_html(v, inner) for v in value) + '\n' + indent + ']'
+    if isinstance(value, str):
+        text = escape(_dumps(value)[1:-1])
+        if re.fullmatch(r'(https?://|/)\S+', value):
+            text = '<a href="%s">%s</a>' % (escape(value), text)
+        return '<span class="string">"%s"</span>' % text
+    return '<span class="literal">%s</span>' % escape(_dumps(value))
+
+
+def _dumps(value):
+    return json.dumps(value, ensure_ascii=False)
 
 
 class APIFilters(object):

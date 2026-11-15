@@ -8,7 +8,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.db import models
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext_lazy as _, pgettext_lazy
+from django.utils.translation import gettext, gettext_lazy as _, pgettext, pgettext_lazy
 
 from parliament.committees.models import Committee, CommitteeMeeting
 from parliament.core.models import Session, ElectedMember, Politician, Party
@@ -375,8 +375,49 @@ VOTE_RESULT_CHOICES = (
     ('N', _('Failed')), # Negatived
     ('T', _('Tie')),
 )
+
+class VoteQuestionQuerySet(models.QuerySet):
+
+    _count_party_votes = False
+
+    def with_party_votes(self):
+        """Populate party_votes with yes/no counts, ordered by turnout."""
+        qs = self.prefetch_related(models.Prefetch('partyvote_set',
+            queryset=PartyVote.objects.select_related('party'), to_attr='party_votes'))
+        qs._count_party_votes = True
+        return qs
+
+    def _clone(self):
+        clone = super()._clone()
+        clone._count_party_votes = self._count_party_votes
+        return clone
+
+    def _fetch_all(self):
+        fetching = self._result_cache is None
+        super()._fetch_all()
+        if fetching and self._count_party_votes:
+            _count_party_votes(self._result_cache)
+
+
+def _count_party_votes(votequestions):
+    counts = {
+        (row['votequestion_id'], row['member__party_id']): row
+        for row in MemberVote.objects.filter(votequestion__in=votequestions)
+            .values('votequestion_id', 'member__party_id')
+            .annotate(yes=models.Count('id', filter=models.Q(vote='Y')),
+                      no=models.Count('id', filter=models.Q(vote='N')))
+    }
+    for vq in votequestions:
+        for pv in vq.party_votes:
+            row = counts.get((vq.id, pv.party_id), {})
+            pv.yes_count = row.get('yes', 0)
+            pv.no_count = row.get('no', 0)
+        vq.party_votes.sort(key=lambda pv: (-(pv.yes_count + pv.no_count), pv.party_id))
+
 class VoteQuestion(models.Model):
-    
+
+    objects = VoteQuestionQuerySet.as_manager()
+
     bill = models.ForeignKey(Bill, blank=True, null=True, on_delete=models.CASCADE)
     session = models.ForeignKey(Session, on_delete=models.CASCADE)
     number = models.PositiveIntegerField()
@@ -506,9 +547,25 @@ class PartyVote(models.Model):
     party = models.ForeignKey(Party, on_delete=models.CASCADE)
     vote = models.CharField(max_length=1, choices=VOTE_CHOICES_PARTY)
     disagreement = models.FloatField(null=True)
+    # yes_count and no_count are populated by with_party_votes().
     
     class Meta:
         unique_together = ('votequestion', 'party')
+
+    @property
+    def yes_share(self):
+        """Fraction voting yes, excluding abstentions; None if no yes/no votes."""
+        total = self.yes_count + self.no_count
+        return self.yes_count / total if total else None
+
+    def get_tally_display(self):
+        if self.yes_count and self.no_count:
+            return gettext('%(yes)s yes, %(no)s no') % {'yes': self.yes_count, 'no': self.no_count}
+        if self.yes_count:
+            return pgettext('vote', 'Yes')
+        if self.no_count:
+            return pgettext('vote', 'No')
+        return self.get_vote_display()
     
     def __str__(self):
         return '%s voted %s on %s' % (self.party, self.get_vote_display(), self.votequestion)

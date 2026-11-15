@@ -1,14 +1,13 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 15:21-0400\n"
+"POT-Creation-Date: 2026-12-05 22:42-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
-"1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: parliament/static/js/core.js:123
 msgid "Oops! There was a problem logging you out."
@@ -78,15 +77,15 @@ msgctxt "abbrev. month"
 msgid "Dec."
 msgstr "déc."
 
-#: parliament/static/js/search/datefilter.js:181
+#: parliament/static/js/search/datefilter.js:200
 msgid "One result"
 msgstr "Un résultat"
 
-#: parliament/static/js/search/datefilter.js:184
+#: parliament/static/js/search/datefilter.js:203
 msgid "No results"
 msgstr "Aucun résultat"
 
-#: parliament/static/js/search/datefilter.js:187
+#: parliament/static/js/search/datefilter.js:206
 msgid "%(count)s results"
 msgstr "%(count)s résultats"
 
@@ -98,11 +97,14 @@ msgstr "Votre alerte a été créée pour %(query)s."
 msgid "text"
 msgstr "texte"
 
-#: parliament/static/js/search/search.js:112
+#: parliament/static/js/search/search.js:55
+msgid "Enter a postal code, name, or phrase"
+msgstr "Entrez un code postal, un nom ou une expression"
+
+#: parliament/static/js/search/search.js:113
 msgid "Our committee data starts in 2006, so there’s often a spike here."
 msgstr ""
-"Nos données sur les comités commencent en 2006, d’où le bond qu’on observe "
-"souvent ici."
+"Nos données sur les comités commencent en 2006, d’où le bond qu’on observe souvent ici."
 
 #: parliament/static/js/search/searchdata.js:30
 msgctxt "party"
@@ -161,34 +163,48 @@ msgstr "Intervention (réunion de comité)"
 msgid "Bill"
 msgstr "Projet de loi"
 
-#: parliament/static/js/statement-sharing.js:115
+#: parliament/static/js/statement-sharing.js:104
+msgid "%(name)s on %(topic)s"
+msgstr "%(name)s sur %(topic)s"
+
+#: parliament/static/js/statement-sharing.js:134
 msgid "To copy, press Ctrl-C (Command-C on Mac), then Enter"
 msgstr "Pour copier, appuyez sur Ctrl-C (Commande-C sur Mac), puis sur Entrée"
 
-#: parliament/static/js/statementbrowser.js:71
+#: parliament/static/js/statementbrowser.js:24
+msgid "The rest"
+msgstr "La suite"
+
+#: parliament/static/js/statementbrowser.js:26
+#, javascript-format
+msgid "%s more paragraph"
+msgid_plural "%s more paragraphs"
+msgstr[0] "%s paragraphe de plus"
+msgstr[1] "%s de paragraphes de plus"
+msgstr[2] "%s paragraphes de plus"
+
+#: parliament/static/js/statementbrowser.js:88
 msgid "Partially translated"
 msgstr "Partiellement traduit"
 
-#: parliament/static/js/statementbrowser.js:72
+#: parliament/static/js/statementbrowser.js:89
 msgid "As spoken"
 msgstr "Langue d’origine"
 
-#: parliament/static/js/statementbrowser.js:73
+#: parliament/static/js/statementbrowser.js:90
 msgid "Translated"
 msgstr "Traduit"
 
-#: parliament/static/js/statementbrowser.js:147
+#: parliament/static/js/statementbrowser.js:164
 msgid "Always translate"
 msgstr "Toujours traduire"
 
-#: parliament/static/js/statementbrowser.js:147
+#: parliament/static/js/statementbrowser.js:164
 msgid "Never translate"
 msgstr "Ne jamais traduire"
 
-#: parliament/static/js/statementbrowser.js:175
+#: parliament/static/js/statementbrowser.js:192
 msgid ""
-"From now on, statements will appear in their original language across this "
-"site."
+"From now on, statements will appear in their original language across this site."
 msgstr ""
-"Dorénavant, les interventions s’afficheront dans leur langue d’origine "
-"partout sur le site."
+"Dorénavant, les interventions s’afficheront dans leur langue d’origine partout sur le site."

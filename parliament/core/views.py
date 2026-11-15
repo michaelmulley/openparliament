@@ -31,7 +31,7 @@ def home(request):
         'sitenews': SiteNews.objects.filter(active=True,
             date__gte=datetime.datetime.now() - datetime.timedelta(days=90))[:6],
         'votes': VoteQuestion.objects.filter(session=Session.objects.current())
-            .select_related('bill')[:6],
+            .select_related('bill').with_party_votes()[:6],
         'recently_debated_bills': recently_debated_bills,
         'wordcloud_js': TextAnalysis.objects.get_wordcloud_js(
             key=latest_hansard.get_text_analysis_url())

@@ -24,9 +24,9 @@
         opts = opts || {};
         _.defaults(opts, {
             chartHeight: 75,
-            strokeStyle: '#ff9900',
-            fillStyle: '#e6f2fa',
-            lineWidth: 3.5,
+            strokeStyle: null,
+            fillOpacity: 0.12,
+            lineWidth: 2.5,
             valueToDate: function(v) {
                 return Math.floor(v/12) + '-' + (v % 12 < 9 ? '0' : '') + ((v % 12) + 1);
             },
@@ -109,33 +109,48 @@
 
 
             if (!this.canvasContext) {
-                // Initialize the canvas. We do it in this slightly laborious way
-                // because, well, it works in IE.
+                // Scale the backing canvas for high-DPI displays.
                 var canvas = document.createElement('canvas');
-                canvas.width = chart_width;
-                canvas.height = this.chartHeight;
+                var dpr = window.devicePixelRatio || 1;
+                canvas.width = chart_width * dpr;
+                canvas.height = this.chartHeight * dpr;
+                canvas.style.width = chart_width + 'px';
+                canvas.style.height = this.chartHeight + 'px';
+                canvas.style.display = 'block';
                 this.$el.find('.chart').prepend(canvas);
                 this.canvasContext = canvas.getContext('2d');
+                this.canvasContext.scale(dpr, dpr);
             }
 
             var ctx = this.canvasContext;
 
             ctx.clearRect(0, 0, chart_width, this.chartHeight);
 
-            ctx.beginPath();
-            ctx.strokeStyle = this.strokeStyle;
-            ctx.fillStyle = this.fillStyle;
-            ctx.lineWidth = this.lineWidth;
-            ctx.moveTo(xvals[0], yvals[0]);
-            for (i = 1; i < xvals.length; i++) {
-                ctx.lineTo(xvals[i], yvals[i]);
-            }
-            ctx.stroke();
+            var color = this.strokeStyle ||
+                getComputedStyle(this.$el[0]).getPropertyValue('--section').trim();
+
+            var tracePath = function() {
+                ctx.beginPath();
+                ctx.moveTo(xvals[0], yvals[0]);
+                for (i = 1; i < xvals.length; i++) {
+                    ctx.lineTo(xvals[i], yvals[i]);
+                }
+            };
+
+            tracePath();
             ctx.lineTo(chart_width, this.chartHeight);
             ctx.lineTo(0, this.chartHeight);
-            ctx.lineTo(xvals[0], yvals[0]);
-            ctx.fill();
             ctx.closePath();
+            ctx.globalAlpha = this.fillOpacity;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+
+            tracePath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = this.lineWidth;
+            ctx.lineJoin = 'round';
+            ctx.stroke();
 
             if (this.discontinuity) {
                 var idx = _.indexOf(this.dates, this.discontinuity);
@@ -270,7 +285,7 @@
             }
             else {
                 $right.position({
-                    my: "left top",
+                    my: ((values[1] - values[0]) < 24) ? "left top" : "right top",
                     at: "center bottom",
                     of: this.$el.find('.ui-slider-handle')[1],
                     collision: "fit"

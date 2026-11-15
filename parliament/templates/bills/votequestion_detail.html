@@ -23,16 +23,16 @@
 
 <div class="row">
 	<div class="context-col"><h2>{% trans "Result" %}</h2></div>
-	<div class="columns"><div class="row tile small-up-2 medium-up-3">
-		<div class="column column-block {% if vote.result == 'Y' %} winner{% endif %}" style="line-height: 2">
-			<span class="tag voteresult_Y">{% trans "Yes" context "vote" %}</span> {{ vote.yea_total }}<br>
+	<div class="columns"><p class="vote-outcome vote-result-{{ vote.result }}">{{ vote.get_result_display }}</p><div class="row tile small-up-3">
+		<div class="column column-block{% if vote.result == 'Y' %} winner{% endif %}" style="line-height: 2">
+			<span class="tag voteresult_Y">{% trans "Yes" context "vote" %}</span> <span class="vote-total">{{ vote.yea_total }}</span><br>
 			{% for party in parties_y %}<span class="tag partytag_{{ party.slug|lower }}">{{ party.short_name }}</span> {% endfor %}
 		</div>
 		<div class="column column-block{% if vote.result == 'N' %} winner{% endif %}" style="line-height: 2">
-			<span class="tag voteresult_N">{% trans "No" context "vote" %}</span> {{ vote.nay_total }}<br>
+			<span class="tag voteresult_N">{% trans "No" context "vote" %}</span> <span class="vote-total">{{ vote.nay_total }}</span><br>
 			{% for party in parties_n %}<span class="tag partytag_{{ party.slug|lower }}">{{ party.short_name }}</span> {% endfor %}
 		</div>
-		<div class="column column-block oneline">{% if vote.paired_total %}<span class="tag voteresult_P" data-tooltip title="{% trans "Paired means “I would vote with my party. But instead I’ll vote neither yea nor nay. It’s part of a deal to balance out the missing vote of an absent member from an opposing party—the member I’m ‘paired’ with.”" %}"><span class="tipunderline">{% trans "Paired" %}</span></span> {{ vote.paired_total }}{% endif %} </div>
+		<div class="column column-block" style="line-height: 2">{% if vote.paired_total %}<span class="tag voteresult_P" data-tooltip title="{% trans "Paired means “I would vote with my party. But instead I’ll vote neither yea nor nay. It’s part of a deal to balance out the missing vote of an absent member from an opposing party—the member I’m ‘paired’ with.”" %}"><span class="tipunderline">{% trans "Paired" %}</span></span> {{ vote.paired_total }}{% endif %} </div>
 	</div></div>
 </div>
 

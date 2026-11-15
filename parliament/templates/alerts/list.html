@@ -15,15 +15,14 @@
 <div class="row">
 	<div class="context-col"><h2>{% trans "Existing alerts" %}</h2></div>
 	<div class="main-col">
-	<table id="subscriptions" class="table-striped" style="width: 80%">
+	<ul class="alert-list" id="subscriptions">
 		{% for sub in subscriptions %}
-		<tr data-subscription-id="{{ sub.id }}">
-			<td style="padding-right: 30px; width: 75%;font-style: italic;">{{ sub.topic }}{% if sub.topic.language != LANGUAGE_CODE %}{% get_language_info for sub.topic.language as topic_language %} ({{ topic_language.name_local|capfirst }}){% endif %}</td>
-			<td>{% if sub.active %}<button class="button" type="button" data-action="disable">{% trans "Pause" %}</button>{% else %}<button class="button success" data-action="enable">{% trans "Enable" %}</button>{% endif %}</td>
-			<td><button class="button alert delete" data-action="delete">{% trans "Delete" %}</button></td>
-		</tr>
+		<li class="{% if not sub.active %}paused{% endif %}" data-subscription-id="{{ sub.id }}">
+			<p class="alert-topic"><a href="{% url 'search' %}?q={{ sub.topic.query|urlencode }}">{{ sub.topic }}</a>{% if sub.topic.language != LANGUAGE_CODE %}{% get_language_info for sub.topic.language as topic_language %} ({{ topic_language.name_local|capfirst }}){% endif %} <span class="tag alert-paused">{% trans "Paused" %}</span></p>
+			<p class="alert-actions">{% if sub.active %}<button class="button hollow" type="button" data-action="disable">{% trans "Pause" %}</button>{% else %}<button class="button hollow" type="button" data-action="enable">{% trans "Enable" %}</button>{% endif %}<button class="button hollow delete" type="button" data-action="delete">{% trans "Delete" %}</button></p>
+		</li>
 		{% endfor %}
-	</table>
+	</ul>
 	</div>
 </div>
 {% endif %}
@@ -32,7 +31,7 @@
 	<div class="context-col"><h2>{% trans "Creating alerts" %}</h2></div>
 	<div class="main-col"><p>{% blocktrans %}To create an alert, use our <a href="/search/">search</a> to look for something like:{% endblocktrans %}</p>
 	{% include "alerts/search_examples.inc.html" %}
-	<p>{% blocktrans %}Then click the <strong>Create an alert</strong> button on the left of the search page.{% endblocktrans %}</p>
+	<p>{% blocktrans %}Then click the <strong>Create an alert</strong> button under the search box.{% endblocktrans %}</p>
 	</div>
 </div>
 {% endblock %}
@@ -43,9 +42,9 @@
 {{ block.super }}
 <script type="text/javascript">
 $(function() {
-	$('table#subscriptions').on('click', 'button', function(e) {
+	$('#subscriptions').on('click', 'button', function(e) {
 		var $button = $(e.target);
-		var $row = $button.closest('tr');
+		var $row = $button.closest('li');
 		var subscription = $row.data('subscription-id');
 		if (!subscription) {
 			return OP.utils.notify("{{ _("Oh dear. Something went wrong.")|escapejs }}", 'error');
@@ -58,10 +57,12 @@ $(function() {
 			url: url,
 			success: function(data) {
 				if (action === 'enable') {
-					$button.attr('data-action', 'disable').removeClass('success').text("{{ _("Pause")|escapejs }}");
+					$button.attr('data-action', 'disable').text("{{ _("Pause")|escapejs }}");
+					$row.removeClass('paused');
 				}
 				else if (action === 'disable') {
-					$button.attr('data-action', 'enable').addClass('success').text("{{ _("Enable")|escapejs }}");
+					$button.attr('data-action', 'enable').text("{{ _("Enable")|escapejs }}");
+					$row.addClass('paused');
 				}
 				else if (action === 'delete') {
 					$row.fadeOut();

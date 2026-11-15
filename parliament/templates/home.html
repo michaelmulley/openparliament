@@ -1,67 +1,60 @@
 {% extends "base.html" %}{% load i18n ours %}
 
 {% block pagetitle %}{% trans "Keeping tabs on Canada’s Parliament" %}{% endblock %}
-{% block breadcrumbs_all %}{% endblock %}
+{% block breadcrumbs_nav %}{% endblock %}
 {% block pageheading %}{% trans "Keep tabs on Parliament."%}{% endblock %}
+{% block pageheading_extra %}
+<div class="home-search">
+  {% include "search/searchbox.inc" with placeholder=_("Enter a postal code, name, or phrase") %}
+</div>
+{% url "debates" as debates_url %}{% url "bills" as bills_url %}
+<p class="home-intro"><!--{% trans "Finding out what your representatives in Ottawa are up to can be tough." %} <strong>{% trans "We’re trying to make it easy." %}</strong> -->{% blocktrans trimmed %}<strong>Find your MP</strong> by entering your postal code above. See what your representatives are <a href="{{ debates_url }}">saying</a>, and what <a href="{{ bills_url }}">laws</a> they’re proposing. Poke around.{% endblocktrans %}</p>
+{% endblock %}
 {% block bodyclass %}home{% endblock %}
 {% block content %}
-<div class="row align-right">
-<div class="main-col">
-		{% include "search/searchbox.inc" with placeholder=_("Enter a postal code, name, or phrase") %}
-</div>
-</div>
-<div class="row">
-    <div class="context-col"><h2>{% trans "What we’re doing" %}</h2></div>
-    <div class="main-col">
-      <p class="lead">{% trans "Finding out what your representatives in Ottawa are up to can be tough." %}<br><strong>{% trans "We’re trying to make it easy." %}</strong></p>
-      {% url "debates" as debates_url %}{% url "bills" as bills_url %}<p>{% blocktrans trimmed %}<strong>Find your MP</strong> by entering your postal code above. See what your representatives are <a href="{{ debates_url }}">saying</a>, and what <a href="{{ bills_url }}">laws</a> they’re proposing. Poke around.{% endblocktrans %}</p>
-    </div>
-  </div>
-<div class="row">
-        <div class="columns wordcloud"></div>
-</div>
-<div class="row">
-  <div class="context-col"><h2>{% trans "What they’re talking about" %}</h2></div>
-  <div class="main-col">
+<section class="row page-section section-debates">
+  <div class="columns small-12">
+    <h2>{% trans "What they’re talking about" %}</h2>
+    <div class="wordcloud"></div>
     {% if next_sitting_far %}<p class="next-sitting">{% blocktrans trimmed with when=next_sitting.when %}The House isn’t sitting right now. MPs are scheduled to be back in the House of Commons <strong>{{ when }}</strong>.{% endblocktrans %}</p>{% endif %}
     <p>{% with date=latest_hansard.date|date:"WEEKDAY_MONTH_DAY_FORMAT" word=latest_hansard.most_frequent_word %}{% if word %}{% blocktrans trimmed %}The latest House transcript is from <strong>{{ date }}</strong>, when the <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ word }}</strong>.{% endblocktrans %}{% else %}{% blocktrans trimmed %}The latest House transcript is from <strong>{{ date }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}{% if sitting_today %} {% trans "The House is sitting today; transcripts are usually available the next morning." %}{% elif next_sitting and not next_sitting_far %} {% blocktrans with when=next_sitting.when %}The House sits again {{ when }}.{% endblocktrans %}{% endif %} {% trans "These are the topics that were discussed." %}</p>
     {% if hansard_topics_ai_summary %}{% include "ai_warning.inc" %}{% endif %}
     {% include "hansards/topics_list.inc" with topics_data=hansard_topics_data document=latest_hansard only %}
     {% if hansard_topics_ai_summary %}{% include "summary_poll.inc" with summary=hansard_topics_ai_summary %}{% endif %}
+  </div>
+</section>
 
-  </div>
-</div>
 {% if recently_debated_bills %}
-<div class="row">
-  <div class="context-col"><h2>{% trans "Recently debated bills" %}</h2></div>
-  <div class="columns"><div class="row tile small-up-1 medium-up-2">
-    {% for bill in recently_debated_bills %}<div class="column column-block twoline overflowtip"><a href="{{ bill.get_absolute_url }}">{{ bill.number }}</a> {% if bill.short_title %}{{ bill.short_title|strip_act }}{% else %}{{ bill.name|strip_act }}{% endif %}</div>{% endfor %}
-  </div></div>
-  </div>
-{% endif %}
-{% if votes %}
-<div class="row">
-  <div class="context-col"><h2>{% trans "Recent votes" %}</h2></div>
-  <div class="main-col">
-    <div class="row tile small-up-1 medium-up-2">
-      {% for vote in votes %}<div class="column column-block twoline overflowtip"><a href="{{ vote.get_absolute_url }}">#{{ vote.number }}</a> <span class="tag voteresult_{{ vote.result }}">{{ vote.get_result_display }}</span> {% if vote.bill %}<a href="{{ vote.bill.get_absolute_url }}">{{ vote.bill.number }}</a> {% endif %}{{ vote.description }}</div>{% endfor %}
+<section class="row page-section section-bills">
+  <div class="columns small-12">
+    <h2>{% trans "Recently debated bills" %}</h2>
+    <div class="home-bills">
+      {% for bill in recently_debated_bills %}<div class="twoline overflowtip"><a class="bill-number" href="{{ bill.get_absolute_url }}">{{ bill.number }}</a> {% if bill.short_title %}{{ bill.short_title|strip_act }}{% else %}{{ bill.name|strip_act }}{% endif %}</div>{% endfor %}
     </div>
   </div>
-</div>
+</section>
+{% endif %}
+
+{% if votes %}
+<section class="row page-section section-bills">
+  <div class="columns small-12">
+    <h2>{% trans "Recent votes" %}</h2>
+    {% include "bills/vote_rows.inc" %}
+  </div>
+</section>
 {% endif %}
 
 {% if sitenews %}
-<div class="row">
-	<div class="context-col"><h2>{% trans "What’s new around here" %}</h2></div>
-	<div class="main-col" style="position: relative">
+<section class="row page-section">
+  <div class="columns small-12">
+    <h2>{% trans "What’s new around here" %}</h2>
     {% if not fr %}{% url "sitenews_feed" as feed_url %}<p>{% blocktrans trimmed %}Subscribe to our <a href="{{ feed_url }}" class="feed">site news feed</a> (<a href="/about/rss/">what's a feed?</a>), or follow <a href="http://twitter.com/openparlca">@openparlca</a> on Twitter.{% endblocktrans %}</p>{% endif %}
-        <!-- <iframe src="http://www.facebook.com/plugins/like.php?href=http%3A%2F%2Fopenparliament.ca%2F&amp;layout=button_count&amp;show_faces=false&amp;width=120&amp;action=like&amp;font&amp;colorscheme=light&amp;height=21" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:120px; height:21px; position: absolute; right: 30px;top: 0;" allowTransparency="true"></iframe> -->
     {% for item in sitenews %}
     <h3 id="n{{ item.id }}">{{ item.title }} <span class="heading_context">{{ item.date|date:"LONG_MONTH_DAY_FORMAT"}}</span></h3>
     {{ item.html }}
     {% endfor %}
   </div>
-</div>
+</section>
 {% endif %}
 {% endblock %}
 

@@ -10,11 +10,15 @@ since some clients drop <style> blocks.
       <mj-all font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" />
       <mj-text font-size="15px" line-height="1.5" color="#222222" padding="0 24px" />
     </mj-attributes>
+    <mj-style inline="inline">
+      /* Keep alt text readable when images are blocked. */
+      .logotype img { color: #ffffff; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: bold; }
+    </mj-style>
   </mj-head>
   <mj-body background-color="#eeeeee" width="600px">
-    <mj-section background-color="#2f6970" padding="14px 24px">
+    <mj-section background-color="#245F66" padding="14px 24px">
       <mj-column>
-        <mj-image src="{{ site_url }}/static/images/logotype-white-2x{% if LANGUAGE_CODE == 'fr' %}-fr{% endif %}.png" alt="{% trans 'openparliament.ca' %}" href="{{ site_url }}/"
+        <mj-image css-class="logotype" font-size="22px" src="{{ site_url }}/static/images/logotype-white-2x{% if LANGUAGE_CODE == 'fr' %}-fr{% endif %}.png" alt="{% trans 'openparliament.ca' %}" href="{{ site_url }}/"
           width="220px" height="34px" align="left" padding="0" />
       </mj-column>
     </mj-section>

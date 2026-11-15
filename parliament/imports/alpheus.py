@@ -78,7 +78,6 @@ _r_housemet = re.compile(r'^\s*(?P<text>The\s+House\s+met\s+at|La\s+séance\s+es
 _r_person_label = re.compile(r'^(Mr\.?\s|Mrs\.?\s|Ms\.?\s|Miss\.?s\|Hon\.?\s|Right\sHon\.\s|The\sSpeaker|Le\sprésident|The\sChair|The\sDeputy|The\sActing|An\s[hH]on\.?\s|Une\svoix|Des\svoix|Some\s[hH]on\.\s|M\.\s|Acting\s|L.hon\.?\s|Le\strès\s|Assistant\s|Mme\.?\s|Mlle\.?\s|Dr\.?\s)', re.UNICODE)
 _r_parens = re.compile(r'\s*\(.+\)\s*')
 _r_indeterminate = re.compile(r'^(An?|Une)\s')
-# A label for a role or unnamed speakers, e.g. "Some hon. members", "Le président", "Des voix"
 _r_generic_speaker = re.compile(r'^(The|Some|An?|Un|Une|Des|Hon\.?\s+members|Voices|(Le|La)(?!\s+très\s))(\s|$)')
 _r_bill_stage = re.compile(r'\s*(?:Projet de loi|Bill)\s+(?P<cs>[CS]).(?P<number_only>\d+)[,:\-\.\s]+(?P<stage>.+)', re.I)
 BILL_STAGES = [
@@ -414,10 +413,7 @@ class ParseHandler(object):
                   and (not _letters_only(self.main_statement_speaker[1]).startswith(
                   _letters_only(person_attribution)))
                   and _r_generic_speaker.search(person_attribution)):
-                  # If we're not switching back to the main speaker,
-                  # and this is an interjection from a generic role -- e.g. Des voix --
-                  # save a flag to switch back on the next line.
-                  # (Names need not have a title: the House stopped using them in 2025.)
+                  # Resume the main speaker after an unnamed interjection.
                     self.one_liner = (True, el.getparent())
                 else:
                     self.one_liner = None

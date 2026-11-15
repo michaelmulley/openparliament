@@ -1,5 +1,5 @@
 .statement {
-  border-top: 1px solid #CCCCCC;
+  border-top: 1px solid $rule_color;
   &.first {
     border-top: none;
   }
@@ -47,14 +47,24 @@
   &.row {
     margin-bottom: 0;
     margin-top: 0;
-    padding-top: 1rem;
-    padding-bottom: .5rem;
+    padding-top: $space-l;
+    padding-bottom: $space-xs;
   }
 
-  .pol_name { font-weight: bold; }
+  .pol_name {
+    font-family: $display-font;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  a .pol_name {
+    color: #1F2124;
+  }
   .pol_affil {
     padding-left: .2rem;
-    color: #666666;
+    color: $muted_color;
+  }
+  .text p {
+    text-wrap: pretty;
   }
   p.procedural {
     color: #666;
@@ -64,72 +74,75 @@
   &.highlighted {
     background-color: #fff2b5;
   }
-  .headshot_thumb{
-    display:block;
-    float:left;
-    margin:4px 12px 4px 2px;
-    border:2px solid #BBBBBB;
-    // width: 71px;
-  }
 
   li {
     max-width: $max_text_width;
     margin-bottom: .4rem;
   }
 
-  .l-ctx-col {
-    font-size: .7rem;
-    color: #555555;
-    text-align: right;
-    .partytag {
-      font-weight: bold;
-    }
-    .statement_time_permalink {
-      color: #555555;
-      font-weight: normal;
-    }
-  }
-
   // Long statement truncation
   .text-col {
     max-height: $paragraph_lineheight * 25rem;
     position: relative;
-    overflow: hidden;
+    // Preserve descenders at the clipping boundary.
+    overflow: clip;
+    overflow-clip-margin: 4px;
   }
   .no-js & .text-col, .disable_more_links & .text-col, .text-col.displayall, &.highlighted .text-col {
     max-height: none;
   }
+  .text-col.truncated {
+    margin-bottom: $space-m;
+  }
   .text-col.displayall .morelink {
     display: none;
   }
-  .text-col.truncated:before {
-    // fade out truncated statements
-    content: '';
+  .text-col.truncated:before, .text-col.truncated .morelink {
     position: absolute;
-    width: 100%;
-    height: $paragraph_lineheight * 3rem;
-    bottom: 0;
-    left: 0;
+    left: rem-calc(map-get($grid-column-gutter, small) / 2);
+    right: rem-calc(map-get($grid-column-gutter, small) / 2);
+    @include breakpoint(medium) {
+      left: rem-calc(map-get($grid-column-gutter, medium) / 2);
+      right: rem-calc(map-get($grid-column-gutter, medium) / 2);
+    }
+  }
+  .text-col.truncated:before {
+    content: '';
+    bottom: -4px;
+    height: 7.2rem;
     pointer-events: none;
-    background: linear-gradient(rgba(255,255,255,0), white);
+    // Hide text behind the expansion button.
+    background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.96) calc(100% - #{$space-xl + .8rem}), #fff calc(100% - #{$space-xl}));
   }
   .text-col.truncated .morelink {
-    position: absolute;
     bottom: 0;
-    left: 0;
-    width: 100%;
-    max-width: $max_text_width;
-    height: $paragraph_lineheight * 1rem;
-    text-align: center;
-    color: $link_color;
+    height: $space-l;
+    padding: 0;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: $space-l;
+    text-align: left;
+    color: $muted_color;
     cursor: pointer;
-
-    &:before {
-      content: 'read more ';
+    .arrow {
+      display: inline-block;
+      width: .36em;
+      height: .36em;
+      margin-left: .5em;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+      vertical-align: .16em;
+      transition: transform .15s;
     }
-
     &:hover {
-      font-weight: bold;
+      color: $link_color;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      .arrow {
+        transform: translateY(2px) rotate(45deg);
+      }
     }
   }
 
@@ -139,7 +152,7 @@
       font-size: 0.7rem;
       color: #888;
       text-transform: uppercase;
-      margin-bottom: .3rem;
+      margin-bottom: $space-xs;
       display: block;
     }
   }
@@ -152,28 +165,10 @@
     }
   }
 
-
-  // Responsive content changes
   span.br {
     display: block;
   }
   @include breakpoint(small only) {
-    .l-ctx-col {
-      text-align: left;
-      p {
-        margin-bottom: 0;
-      }
-      span.br {
-        display: inline;
-        &:after {
-          content: ' / ';
-        }
-      }
-      .partytag {
-        display: none;
-      }
-      margin-bottom: 1rem;
-    }
     .r-ctx-col {
       text-align: left;
       div {
@@ -182,15 +177,312 @@
       }
     }
   }
+}
+
+$transcript-topic-height: 3.2rem;  // Includes heading padding.
+
+.content .transcript-topic.row {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-top: 0;
+  margin-bottom: 0;
+  background: #fff;
+  border-bottom: 1px solid $rule_color;
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    margin: 0;
+    padding: .6rem 0;
+    font-size: 1rem;
+    line-height: 2rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .topic-title, .topic-context {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topic-title {
+    flex: 0 1 auto;
+    font-family: $display-font;
+    font-weight: 600;
+    font-size: 1.45rem;
+    color: var(--section);
+  }
+  .topic-context {
+    flex: 0 100 auto;
+    font-family: $body-font-family;
+    font-weight: 400;
+    font-size: .9rem;
+    // Keep the context from increasing the sticky heading's height.
+    line-height: 1.2rem;
+    color: $muted_color;
+  }
+  .sep {
+    color: #A0A5AA;
+  }
+  @include breakpoint(small only) {
+    h2 {
+      display: block;
+      padding: .5rem 0;
+      white-space: normal;
+    }
+    .topic-title {
+      display: block;
+      font-size: 1.2rem;
+      line-height: $space-l;
+      text-wrap: balance;
+    }
+    .topic-context {
+      display: block;
+      line-height: 1.2rem;
+    }
+  }
+}
+.topic-group + .topic-group {
+  margin-top: $space-l;
+}
+.transcript-topic + .statement {
+  border-top: none;
+}
+
+.statement.transcript {
+  $para-gap: 1rem;
+  $photo-h: 7.74rem;  // Align with the name and first three text lines.
+  $photo-w: $photo-h * .8;
+  $photo-top: .48rem;
+  $gutter: rem-calc(map-get($grid-column-gutter, medium) / 2);
+  $indent: calc(#{$gutter} + #{$photo-w} + #{$space-m});
+
+  // Allow the headshot to stick to the viewport.
+  overflow: visible;
+  &, .text [id] {
+    scroll-margin-top: $transcript-topic-height + $space-s;
+  }
+
+  .statement-time {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.2rem;
+    a {
+      color: $muted_color;
+      font-weight: 400;
+    }
+  }
+  .text p, .text-col.truncated {
+    margin-bottom: $para-gap;
+  }
+  .pol_affil {
+    display: block;
+    padding-left: 0;
+    line-height: 1.2rem;
+    text-wrap: balance;
+  }
+  .pol_party {
+    font-family: $display-font;
+    font-weight: 600;
+  }
+  .sep {
+    color: #A0A5AA;
+  }
+  .headshot_thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   @include breakpoint(medium) {
-    .text-col .partytag {
-      display: none;
+    &.row {
+      padding-top: 2rem;
+      padding-bottom: $space-s;
+    }
+
+    .r-ctx-col {
+      padding-top: .34rem;  // Align with the speaker's name.
+      div {
+        line-height: 1.4rem;
+        margin-bottom: 0;
+      }
+    }
+    .statement-time {
+      margin-bottom: $space-s;
+    }
+
+    .text-col {
+      @include flex-grid-size(10);
+      display: grid;
+      grid-template-columns: $photo-w minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: $space-m;
+      align-content: start;
+      > * {
+        grid-column: 2;
+      }
+      // Position against .text-col rather than its grid cell.
+      > .morelink {
+        grid-column: auto;
+      }
+      &.nospeaker {
+        padding-top: .16rem;
+      }
+    }
+    .headshot {
+      grid-column: 1;
+      grid-row: 1 / 4;
+      align-self: start;
+      position: sticky;
+      top: calc(#{$transcript-topic-height + $space-s} + 1px);
+      width: $photo-w;
+      height: $photo-h;
+      // Match the bottom spacing of statements taller than their photo.
+      margin: $photo-top 0 calc(.48rem + #{$para-gap});
+    }
+    .headshot_thumb {
+      border-radius: 6px;
+    }
+    p.speaking {
+      margin: 0 0 $para-gap;
+      line-height: $space-l;
+    }
+    .pol_name {
+      line-height: $space-l;
+    }
+    .pol_affil {
+      font-size: .9rem;
+    }
+    .text-col.truncated:before, .text-col.truncated .morelink {
+      left: $indent;
+      right: 0;
+    }
+  }
+  // Align with .main-col; these percentages are relative to .text-col.
+  .content:not(.wide-context-col) & {
+    @include breakpoint(medium) {
+      .text-col {
+        grid-template-columns: calc(30% - #{$gutter * 1.4}) minmax(0, 1fr);
+        column-gap: $gutter * 2;
+      }
+      .headshot {
+        justify-self: end;
+      }
+      .text-col.truncated:before, .text-col.truncated .morelink {
+        left: calc(30% + #{$gutter});
+      }
+    }
+    @include breakpoint(large) {
+      .text-col {
+        @include flex-grid-size(10);
+        grid-template-columns: calc(20% - #{$gutter * 1.6}) minmax(0, 1fr);
+      }
+      .text-col.truncated:before, .text-col.truncated .morelink {
+        left: calc(20% + #{$gutter});
+      }
     }
   }
 
+  @include breakpoint(small only) {
+    $gutter: rem-calc(map-get($grid-column-gutter, small) / 2);
+    $photo-w: 2.56rem;
+    $photo-h: 3.2rem;
+
+    &.row {
+      padding-top: $space-l;
+      padding-bottom: $space-xs;
+    }
+    .r-ctx-col {
+      display: flex;
+      align-items: baseline;
+      text-align: left;
+      .statement-time {
+        flex: 1 1 auto;
+      }
+      div {
+        display: inline-block;
+        margin: 0 0 0 $space-s;
+        line-height: 1.2rem;
+      }
+    }
+    .text-col {
+      margin-top: $space-s;
+    }
+    .headshot {
+      position: absolute;
+      left: $gutter;
+      top: 0;
+      width: $photo-w;
+      height: $photo-h;
+    }
+    .headshot_thumb {
+      border-radius: 4px;
+    }
+    p.speaking {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0 0 $para-gap;
+      line-height: $space-l;
+    }
+    .text-col:not(.nophoto) p.speaking {
+      padding-left: calc(#{$photo-w} + #{$space-s});
+      min-height: $photo-h;
+    }
+    .pol_affil {
+      font-size: .85rem;
+    }
+  }
 }
 
 #sharing-tools-dropdown {
+  width: 23rem;
+  padding: $space-m;
+  border: 1px solid $rule_color;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(31, 33, 36, .14), 0 2px 6px rgba(31, 33, 36, .06);
+  font-size: .9rem;
+  line-height: $space-l;
+
+  .statement-url-group {
+    display: flex;
+    align-items: stretch;
+    height: 2.4rem;
+    border: 1px solid #D6D6D1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  input.statement-url {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 0 $space-s;
+    border: none;
+    box-shadow: none;
+    background: #F6F6F3;
+    color: $muted_color;
+    font-size: .85rem;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    &:focus {
+      border: none;
+      box-shadow: none;
+    }
+  }
+  button.copy-statement-url {
+    flex: 0 0 auto;
+    padding: 0 $space-m;
+    background: var(--section);
+    color: #fff;
+    font-family: $display-font;
+    font-weight: 600;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background-color .15s;
+  }
   span.copy-success {
     display: none;
   }
@@ -200,11 +492,68 @@
     }
     span.copy-success {
       display: inline;
+      &::before {
+        content: "✓ ";
+      }
     }
-    button {
-      background-color: #3adb76;
-      color: #000;
+    button.copy-statement-url {
+      background-color: #2F7D32;
     }
+  }
+
+  .share-section {
+    margin-top: $space-m;
+  }
+  h3 {
+    margin: 0 0 $space-xs;
+    font-family: $display-font;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: $space-l;
+    color: $body-font-color;
+  }
+  .share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-xs;
+    > * {
+      flex: 1 1 0;
+      min-width: max-content;
+    }
+  }
+  .share-button {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .7rem;
+    border-radius: 8px;
+    background: #F2F2EE;
+    color: $body-font-color;
+    font-weight: 500;
+    line-height: $space-l;
+    transition: background-color .15s;
+    &:hover, &:focus-visible {
+      background: #E6E6E1;
+      text-decoration: none;
+    }
+    svg {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: currentColor;
+    }
+  }
+  .twitter svg {
+    color: #1DA1F2;
+  }
+  .facebook svg {
+    color: #0866FF;
+  }
+  .bluesky svg {
+    color: #1185FE;
+  }
+  .parl-links svg {
+    color: var(--section);
   }
 }
 
@@ -249,28 +598,79 @@ span.wordoftheday {
   }
 }
 
-#hansard-topics .hansard-topics-subsection {
-  row-gap: 2rem;
-  &.dense {
-    row-gap: .6rem;
-  }
-  border-left: 2px #cacaca solid;
-  margin-left: .1rem; 
-  margin-bottom: 1.6rem;
-  .column {
-    margin-bottom: 0;
-  }
-}
+.topics-timeline {
+  --line: #{map-get($section_colors, debates)};
+  list-style: none;
+  margin: 0 0 $space-l;
+  position: relative;
 
-@media print {
-  .statement .morelink {
-    display: none !important;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--line);
   }
-  .statement .text-col.truncated {
-    max-height: none !important;
+  > li {
+    position: relative;
+    padding: 0 0 $space-xl 2.4rem;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .3rem;
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--line);
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
   }
-  .text-col.truncated:before {
-    display: none !important;
+  .topic-heading {
+    margin: 0 0 $space-xs;
+    a {
+      color: #1F2124;
+    }
+  }
+  p {
+    max-width: 44rem;
+    margin-bottom: $space-s;
+  }
+  .main-col > & {
+    @include breakpoint(medium) {
+      margin-left: -2.4rem;
+    }
+  }
+  .topic-chunks {
+    display: grid;
+    gap: $space-m $space-xl;
+    max-width: 60rem;
+    @include breakpoint(large) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .topic-subheds {
+    list-style: none;
+    margin: 0;
+    max-width: 60rem;
+    @include breakpoint(medium) {
+      columns: 2;
+      column-gap: $space-xl;
+    }
+    li {
+      break-inside: avoid;
+      margin-bottom: $space-xs;
+    }
   }
 }
 

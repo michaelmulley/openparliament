@@ -6,10 +6,7 @@ r_honorific = re.compile(r'^(Mr\.?|Mrs\.?|Ms\.?|Miss\.?|Hon\.?|Right Hon\.|The|A
 r_notamember = re.compile(r'^(The|A|Some|Acting|Santa|One|Assistant|An\.?|Le|La|Une|Des|Voices)\s')
 r_mister = re.compile(r'^(Mr|Mrs|Ms|Miss|Hon|Right Hon|M|Mme)\.?\s+')
 r_parens = re.compile(r'\s*\(.+\)\s*$')
-# Titles before a person's name, as in "Dr. Jane Smith" or "LGen Jane Smith", in
-# English and French: courtesy, academic and religious titles; military and RCMP
-# ranks; and other roles that witnesses appear under. ("Cam", the French rear
-# admiral, is left out: in English it's usually a first name.)
+# Exclude French rank "Cam": it is also an English given name.
 r_name_title = re.compile(r"""^(?:
     Mr|Mrs|Ms|Miss|M|Mme|Mlle|Me|Dr|Dre|Prof|Professor|Hon|L.hon|Right\sHon|Le\strès\shon|
     H\.E|S\.E|S\.Em|Rev|Rév|Father|Sister|

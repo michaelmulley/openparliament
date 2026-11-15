@@ -96,7 +96,7 @@ class BillDetailView(ModelDetailView):
             'has_mentions': has_mentions,
             'has_meetings': has_meetings,
             'committee_meetings': meetings,
-            'votequestions': bill.votequestion_set.all().order_by('-date', '-number'),
+            'votequestions': bill.votequestion_set.all().with_party_votes().order_by('-date', '-number'),
             'allow_single_page': True,
             'tab': tab,
             'title': (_('Bill %s (Historical)') if bill.session.end else _('Bill %s')) % bill.number,
@@ -163,7 +163,7 @@ class BillListView(ModelListView):
         sessions = Session.objects.with_bills()
         len(sessions) # evaluate it
         bills = Bill.objects.filter(session=sessions[0]).select_related('sponsor_member', 'sponsor_member__party')
-        votes = VoteQuestion.objects.select_related('bill').filter(session=sessions[0])[:6]
+        votes = VoteQuestion.objects.select_related('bill').with_party_votes().filter(session=sessions[0])[:6]
         recently_debated = bills.filter(latest_debate_date__isnull=False).order_by('-latest_debate_date')[:12]
 
         t = loader.get_template('bills/index.html')
@@ -189,7 +189,7 @@ class BillSessionListView(ModelListView):
     def get_html(self, request, session_id):
         session = get_object_or_404(Session, pk=session_id)
         bills = Bill.objects.filter(session=session)
-        votes = VoteQuestion.objects.select_related('bill').filter(session=session)[:6]
+        votes = VoteQuestion.objects.select_related('bill').with_party_votes().filter(session=session)[:6]
 
         t = loader.get_template('bills/bill_list.html')
         c = {
@@ -246,7 +246,7 @@ class VoteListView(ModelListView):
 
         t = loader.get_template('bills/votequestion_list.html')
         c = {
-            'object_list': self.get_qs(request).filter(session=session),
+            'object_list': self.get_qs(request).filter(session=session).with_party_votes(),
             'session': session,
             'title': _('Votes for the %s') % session
         }

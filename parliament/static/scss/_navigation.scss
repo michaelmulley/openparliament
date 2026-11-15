@@ -1,39 +1,88 @@
-$navbar_background_default: #2f6970;
-$navbar_background_debates: #46567d;
-$navbar_background_bills: #530909;
-$navbar_background_politicians: #563d7c;
-$navbar_background_committees: #465f1b;
+.site-header {
+  background-color: var(--section);
+  color: #fff;
+}
+
+.titleband {
+  padding: $space-xs 0 $space-l;
+
+  // Hide breadcrumbs when Home is the only parent.
+  &:not(:has(.breadcrumbs li:nth-child(3), .breadcrumbs.show-current)) {
+    padding-top: $space-l;
+    .breadcrumbs {
+      display: none;
+    }
+  }
+
+  // Omit the current page, which is already the title.
+  .breadcrumbs {
+    margin: 0 0 $space-s;
+    li {
+      font-family: $display-font;
+      font-weight: 500;
+      font-size: .95rem;
+      color: rgba(255,255,255,.78);
+      text-transform: none;
+      &:not(:last-child)::after {
+        content: "›";
+        margin: 0 .6rem;
+        color: rgba(255,255,255,.55);
+      }
+      &:last-child {
+        display: none;
+      }
+      &:nth-last-child(2)::after {
+        display: none;
+      }
+    }
+    a {
+      color: #FFE08A;
+    }
+    // Error-page crumbs differ from the title.
+    &.show-current li {
+      &:last-child {
+        display: list-item;
+      }
+      &:nth-last-child(2)::after {
+        display: inline;
+      }
+    }
+  }
+  h1 {
+    color: #fff;
+    font-size: 2.3rem;
+    line-height: 2.8rem;
+    margin: 0;
+    max-width: 22em;
+    @include breakpoint(medium) {
+      font-size: 3.2rem;
+      line-height: 3.6rem;
+    }
+  }
+  p {
+    color: rgba(255,255,255,.9);
+    max-width: 44rem;
+    margin: $space-s 0 0;
+    strong {
+      color: #fff;
+    }
+    .tipunderline {
+      border-bottom-color: rgba(255,255,255,.7);
+    }
+    a {
+      color: #FFE08A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  h1 + p {
+    margin-top: $space-s + .25rem;
+  }
+}
 
 .navbar {
-  background-color: $navbar_background_default;
   width: 100%;
-  padding: 0.5rem 0;
-
-  .bills & {
-    background-color: $navbar_background_bills;
-  }
-  .debates & {
-    background-color: $navbar_background_debates;
-  }
-  .politicians & {
-    background-color: $navbar_background_politicians;
-  }
-  .committees & {
-    background-color: $navbar_background_committees;
-  }
-
-  .bills & {
-    background-color: $navbar_background_bills;
-  }
-  .debates & {
-    background-color: $navbar_background_debates;
-  }
-  .politicians & {
-    background-color: $navbar_background_politicians;
-  }
-  .committees & {
-    background-color: $navbar_background_committees;
-  }
+  padding: 0.6rem 0;
 
   .logo-col {
     @include flex-grid-column(8);
@@ -152,43 +201,78 @@ $navbar_background_committees: #465f1b;
 }
 
 .navbar-search {
-  background-color: #153033;
-  .input-group {
+  background-color: rgba(0,0,0,.22);
+  padding: $space-l 0;
+  @include band-searchbox(3.2rem, 36rem);
+  .input-group.searchbox {
     margin: 0 auto;
-    max-width: 500px;
-    padding: 1.5rem 0;
   }
 }
 
-footer {
-  color: #777777;
-  width: 100%;
-  padding: 1rem 0.5rem;
-  font-size: .85rem;
+%footer-heading {
+  font-family: $display-font;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(255,255,255,.9);
+}
 
-  a {
-    font-weight: normal;
-    text-decoration: underline;
-    color: #777777;
-    &:hover {
-      color: #1A59C7;
+footer {
+  width: 100%;
+  padding: $space-l 0 $space-xl;
+  font-size: .9rem;
+  color: rgba(255,255,255,.75);
+
+  // This row uses a 16-column grid.
+  .footer-row {
+    @include flex-grid-row(null, $grid-row-width, 16) {
+      .blurb-col {
+        @include flex-grid-column(16);
+        margin-bottom: $space-m;
+        @include breakpoint(medium) {
+          @include flex-grid-size(4);
+        }
+        p {
+          margin: 0;
+          font-size: inherit;
+          line-height: 1.4rem;
+        }
+        strong {
+          @extend %footer-heading;
+        }
+      }
+      .links-col {
+        @include flex-grid-column(8);
+        margin-bottom: $space-m;
+        @include breakpoint(medium) {
+          @include flex-grid-size(4);
+        }
+        &.laws {
+          @include breakpoint(small only) {
+            order: 1;
+          }
+        }
+      }
     }
   }
-
-  @include flex-grid-row(null, $grid-row-width, 16) {
-
-    .blurb-col {
-      @include flex-grid-column(16);
-      @include breakpoint(medium) {
-        @include flex-grid-size(4);
-      }
-    }
-    .links-col {
-      margin-bottom: 1rem;
-      @include flex-grid-column(8);
-      @include breakpoint(medium) {
-        @include flex-grid-size(4);
-      }
+  h2 {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.4rem;
+    @extend %footer-heading;
+  }
+  ul {
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    line-height: 1.4rem;
+  }
+  a {
+    font-weight: 400;
+    color: inherit;
+    &:hover, &:focus-visible {
+      color: #FFE08A;
+      text-decoration: none;
     }
   }
 }

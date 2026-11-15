@@ -2,7 +2,7 @@ $(function() {
 
     var last_navigated_url = null;
 
-    $('body').on('click', '.pagination a', function(e) {
+    $('body').on('click', '#paginated .pagination a', function(e) {
         e.preventDefault();
         if (this.href) {
             window.history.pushState(null, null, this.href);
@@ -53,7 +53,8 @@ $(function() {
                 if ($anchor.length) {
                     scrollDown = false;
                     $anchor.closest('.text-col').addClass('displayall').removeClass('truncated');
-                    $('html,body').animate({scrollTop: $anchor.offset().top - 15});
+                    var headingHeight = $anchor.closest('.topic-group').children('.transcript-topic').outerHeight() || 0;
+                    $('html,body').animate({scrollTop: $anchor.offset().top - headingHeight - 15});
                 }
             }
             

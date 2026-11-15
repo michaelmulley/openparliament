@@ -24,17 +24,24 @@
     _addDropdownBodyHandler();
   });
 
+  $(document).on('keydown', function(e) {
+    if (e.key === 'Escape' && $element && $element.hasClass('is-open')) {
+      _closeDropdown();
+      $anchor.focus();
+    }
+  });
+
   var _setDropdownPosition = function() {
-    // First, try positioning the dropdown to the bottom left of the anchor.
     $element
-      .css({'width': '400px', 'height': 'auto'})
-      .offset(Foundation.Box.GetOffsets($element, $anchor, 'right bottom', 1, 1));
+      .css({'width': '', 'height': 'auto'})
+      .offset(Foundation.Box.GetOffsets($element, $anchor, 'right bottom', 6, 0));
 
     if (!Foundation.Box.ImNotTouchingYou($element, null, true)) {
-      // If that doesn't work, set it to screen width
-      $element
-        .css({'width': Foundation.Box.GetDimensions($element).windowDims.width - 2})
-        .offset(Foundation.Box.GetOffsets($element, $anchor, 'center bottom', 1, 1, true));
+      var margin = 8;
+      $element.css({'width': Foundation.Box.GetDimensions($element).windowDims.width - 2 * margin});
+      var offset = Foundation.Box.GetOffsets($element, $anchor, 'center bottom', 6, 0, true);
+      offset.left = $(window).scrollLeft() + margin;
+      $element.offset(offset);
     }
   };
 
@@ -85,12 +92,13 @@
 
   var _addDropdownEvents = function() {
     var _statementDescription = function() {
-      var descr = $statement.find('.pol_name').text();
-      var topic = $statement.find('.statement_topic').text();
-      if (topic) {
-        descr += ' on ' + topic;
+      var name = $.trim($statement.find('.pol_name').text());
+      var topic = $.trim($statement.closest('.topic-group').find('.topic-title').first().text()
+        || $statement.find('.statement_topic').text());
+      if (name && topic) {
+        return interpolate(gettext('%(name)s on %(topic)s'), {name: name, topic: topic}, true);
       }
-      return descr;
+      return name || topic;
     };
 
     $element.on('click', '.twitter', function(e) {
@@ -108,25 +116,25 @@
         + $.param({'u': $element.find('.statement-url').val(),
         't': _statementDescription()}));
     })
+    .on('click', '.bluesky', function(e) {
+      e.preventDefault();
+      var description = _statementDescription();
+      OP.utils.openShareWindow('https://bsky.app/intent/compose?'
+        + $.param({'text': (description ? description + ' ' : '') + $element.find('.statement-url').val()}));
+    })
     .on('click', '.statement-url-group', function(e) {
       e.preventDefault();
+      var url = $element.find('.statement-url').select().val();
       var manual_copy = function() {
-        window.prompt(
-          gettext("To copy, press Ctrl-C (Command-C on Mac), then Enter"),
-          $element.find('.statement-url').val()
-        );
+        window.prompt(gettext("To copy, press Ctrl-C (Command-C on Mac), then Enter"), url);
       };
-      try {
-        $element.find('.statement-url').select();
-        if (document.execCommand('copy')) {
-          $element.addClass('copy-success');
-        }
-        else {
-          manual_copy();
-        }
-      } catch (err) {
-        manual_copy()
+      if (!navigator.clipboard) {
+        manual_copy();
+        return;
       }
+      navigator.clipboard.writeText(url).then(function() {
+        $element.addClass('copy-success');
+      }, manual_copy);
     });
   };
 

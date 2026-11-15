@@ -4,12 +4,12 @@
 OP.wordcloud = {
 	defaultOpts: {
 		size: [null, 175],
-		font: '"Helvetica Neue", Helvetica, sans serif',
-		weight: 'bold',
+		font: 'Commissioner, "Helvetica Neue", Helvetica, sans-serif',
+		weight: '700',
 		padding: '0.5',
 		appendTo: '.wordcloud'
 	},
-	colors: "#1f77b4 #ff7f0e #2ca02c #d62728 #9467bd #8c564b #e377c2 #7f7f7f #bcbd22 #17becf".split(' '),
+	colors: "#2F6970 #C0392B #46567D #C2621A #6B44A0 #3F7F2A #1F7FAE #A3336E".split(' '),
 	sizeOptions: {
 		outputRange: [16,80],
 		1: {
@@ -291,6 +291,13 @@ OP.wordcloud.calculate = function(words, opts) {
 };
 
 OP.wordcloud.drawSVG = function(words, opts) {
+	// Canvas measurements require the web font to be loaded.
+	document.fonts.load('700 32px Commissioner').finally(function() {
+		OP.wordcloud._drawSVG(words, opts);
+	});
+};
+
+OP.wordcloud._drawSVG = function(words, opts) {
 	opts = opts || {};
 
 	_.defaults(opts, OP.wordcloud.defaultOpts);

@@ -12,6 +12,19 @@
       });
   };
 
+  var moreLinkLabel = function (textCol) {
+    var lineHeight = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.6;
+    // Count paragraphs starting in the lower half of the fade or below it.
+    var cutoff = textCol.getBoundingClientRect().top + textCol.clientHeight - 3 * lineHeight;
+    var hidden = $(textCol).find('.text p').filter(function () {
+      return this.offsetParent && this.getBoundingClientRect().top >= cutoff;
+    }).length;
+    if (!hidden) {
+      return gettext('The rest');
+    }
+    return interpolate(ngettext('%s more paragraph', '%s more paragraphs', hidden), [hidden]);
+  };
+
   // Reveal all truncated statements when Ctrl+F is pressed, so that they can be searched
   // ideally this'd cover other ways of opening the search box, or mobile,
   // but I don't know how to do that
@@ -37,7 +50,10 @@
           }
           else {
             $(this).addClass('truncated');
-            var $morelink = $(document.createElement('div')).html('&darr;').addClass('morelink').click(revealStatement);
+            var $morelink = $('<button type="button" class="morelink"></button>')
+              .text(moreLinkLabel(this))
+              .append($('<span class="arrow" aria-hidden="true"></span>'))
+              .click(revealStatement);
             $(this).prepend($morelink);
           }
         }

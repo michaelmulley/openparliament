@@ -1,0 +1,1 @@
+<span class="party-vote party-{{ pv.party.slug|lower }}{% if pv.yes_share is None %} party-vote-none{% endif %}" style="--yes: {{ pv.yes_share|default_if_none:0|stringformat:'.3f' }}"{% if title %} title="{{ title }}"><span class="show-for-sr">{{ title }}</span></span>{% else %}></span>{% endif %}

@@ -1,0 +1,65 @@
+.alert-list {
+  margin: 0;
+  list-style: none;
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: $space-xs;
+    padding: $space-s 0;
+    border-bottom: 1px solid $rule_color;
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+  @include breakpoint(medium) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: $space-xs;
+    li {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: center;
+    }
+    .alert-topic {
+      padding-right: $space-s;
+    }
+    .alert-actions {
+      display: contents;
+    }
+  }
+  p {
+    margin: 0;
+  }
+  .alert-paused {
+    display: none;
+    margin-left: $space-xs;
+  }
+  .paused {
+    .alert-topic a {
+      color: $muted_color;
+    }
+    .alert-paused {
+      display: inline-block;
+    }
+  }
+  .alert-actions {
+    @include breakpoint(small only) {
+      display: flex;
+      gap: $space-xs;
+    }
+    .button {
+      margin: 0;
+      padding: .35rem .8rem;
+      font-size: .85rem;
+    }
+    .button.delete {
+      border-color: #B01E14;
+      color: #B01E14;
+      &:hover, &:focus {
+        border-color: #B01E14;
+        color: #B01E14;
+        box-shadow: inset 0 0 0 1px #B01E14;
+      }
+    }
+  }
+}

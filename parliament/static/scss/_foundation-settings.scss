@@ -48,7 +48,7 @@
 
 $global-font-size: 95%;
 $global-width: rem-calc(1100);
-$global-lineheight: 1.5;
+$global-lineheight: 1.6;
 $foundation-palette: (
   primary: #1779ba,
   secondary: #767676,
@@ -86,7 +86,7 @@ $breakpoints: (
   xlarge: 1200px,
   xxlarge: 1440px,
 );
-$print-breakpoint: large;
+$print-breakpoint: medium;
 $breakpoint-classes: (small medium large);
 
 // 3. The Grid
@@ -107,10 +107,10 @@ $block-grid-max: 8;
 $header-font-family: $body-font-family;
 $header-font-weight: $global-weight-normal;
 $header-font-style: normal;
-$font-family-monospace: Consolas, 'Liberation Mono', Courier, monospace;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 $header-color: inherit;
 $header-lineheight: 1.4;
-$header-margin-bottom: 0.5rem;
+$header-margin-bottom: 0.4rem;
 $header-styles: (
   small: (
     'h1': ('font-size': 24),
@@ -123,7 +123,7 @@ $header-styles: (
   medium: (
     'h1': ('font-size': 40),
     'h2': ('font-size': 28),
-    'h3': ('font-size': 22),
+    'h3': ('font-size': 20),
     'h4': ('font-size': 21),
     'h5': ('font-size': 20),
     'h6': ('font-size': 16),
@@ -133,12 +133,12 @@ $header-text-rendering: optimizeLegibility;
 $small-font-size: 80%;
 $header-small-font-color: $medium-gray;
 $paragraph-lineheight: $global-lineheight;
-$paragraph-margin-bottom: 1rem;
+$paragraph-margin-bottom: 1.2rem;
 $paragraph-text-rendering: optimizeLegibility;
 $code-color: $black;
 $code-font-family: $font-family-monospace;
 $code-font-weight: $global-weight-normal;
-$code-background: $light-gray;
+$code-background: #F2F2EE;
 $code-border: none;
 $code-padding: rem-calc(2 5 1);
 $anchor-color: $primary-color;
@@ -234,7 +234,7 @@ $breadcrumbs-item-color: $primary-color;
 $breadcrumbs-item-color-current: $black;
 $breadcrumbs-item-color-disabled: $medium-gray;
 $breadcrumbs-item-margin: 0.75rem;
-$breadcrumbs-item-uppercase: true;
+$breadcrumbs-item-uppercase: false;
 $breadcrumbs-item-slash: true;
 
 // 11. Button
@@ -371,7 +371,7 @@ $select-background: $white;
 $select-triangle-color: $dark-gray;
 $select-radius: $global-radius;
 $input-color: $black;
-$input-placeholder-color: $medium-gray;
+$input-placeholder-color: #6B7076;
 $input-font-family: inherit;
 $input-font-size: rem-calc(16);
 $input-font-weight: $global-weight-normal;

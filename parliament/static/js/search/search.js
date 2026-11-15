@@ -52,6 +52,7 @@
                 query: initialQuery,
                 showFacets: false,
                 remainder: gettext('text'),
+                placeholder: gettext('Enter a postal code, name, or phrase'),
                 callbacks: {
                     // facetMatches: OP.search.VSfacetMatches,
                     valueMatches: OP.search.VSvalueMatches,
@@ -97,7 +98,7 @@
             $('#search_leftbar_toggler').click(function(e) {
                 e.preventDefault();
                 $('#search_leftbar').slideToggle();
-                $(this).find('li').toggleClass('is-active');
+                $(this).attr('aria-expanded', $(this).attr('aria-expanded') !== 'true');
             });
 
             /* Initialize alert button */
@@ -137,6 +138,10 @@
                 OP.search.triggerSearch();
             });
 
+            $(document).on('contentLoad', function() {
+                $('body').toggleClass('search-empty', !OP.utils.getQueryParam('q'));
+            });
+
             /* Event on result loading */
             $(document).on('op_search_results_loaded', function(e, data) {
 
@@ -144,8 +149,9 @@
                     facetWidget.setValues(data.facets);
                 }
 
-                /* Display alert widget */
-                if (OP.search.getQuery().length) {
+                // Fixed document/date searches cannot match future content.
+                if (OP.search.getQuery().length
+                        && !OP.search.findFacet('Document') && !OP.search.findFacet('Date')) {
                     $('#add_alert').show();
                 }
                 else {
@@ -189,7 +195,7 @@
             });
 
             /* Sort links */
-            $('#content').on('click', '.sort_options a', function(e) {
+            $('#search_content').on('click', '.sort_options a', function(e) {
                 e.preventDefault();
                 currentSort = $(this).attr('data-sort');
                 OP.search.triggerSearch(OP.search.getQuery());

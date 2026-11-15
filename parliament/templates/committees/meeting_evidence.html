@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex">
 {% endif %}
 {% endblock %}
-{% block content %}
-<div class="row align-right">
-<div class="main-col">
+{% block pageheading_extra %}
 	<p>{% blocktrans with number=meeting.number committee_url=committee.get_absolute_url committee=committee.name session=meeting.session %}Evidence of meeting #{{ number }} for <a href="{{ committee_url }}">{{ committee }}</a> in the {{ session }}.{% endblocktrans %} {% with doc_url=document.url minutes_url=meeting.minutes_url %}{% if minutes_url %}{% blocktrans %}(The <a href="{{ doc_url }}" data-hoc-doc-url>original version</a> is on Parliament’s site, as are the <a href="{{ minutes_url }}">minutes</a>.){% endblocktrans %}{% else %}{% blocktrans %}(The <a href="{{ doc_url }}" data-hoc-doc-url>original version</a> is on Parliament’s site.){% endblocktrans %}{% endif %}{% endwith %}
 		{% if document.most_frequent_word %}{% blocktrans trimmed with word=document.most_frequent_word %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other similar meetings.">winning word</span> was <strong>{{ word }}</strong>.{% endblocktrans %}{% endif %}</p>
 {% if meeting.webcast_url %}<p>{% with url=meeting.webcast_url %}{% if meeting.televised %}{% blocktrans %}A <a href="{{ url }}" target="_blank">video</a> is available from Parliament.{% endblocktrans %}{% else %}{% blocktrans %}A <a href="{{ url }}" target="_blank">recording</a> is available from Parliament.{% endblocktrans %}{% endif %}{% endwith %}</p>{% endif %}
-</div>
-</div>
+{% endblock %}
 
-<div class="wordcloud"></div>
+{% block content %}
+<div class="row">
+	<div class="columns small-12"><div class="wordcloud"></div></div>
+</div>
 
 {% if meeting.activities_list %}
 	<div class="row">

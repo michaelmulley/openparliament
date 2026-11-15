@@ -8,22 +8,32 @@
 	<meta name="description" content="{% blocktrans with name=pol.name %}Search through {{ name }}'s recent activity, votes, and speeches in the House.{% endblocktrans %}">
 {% endblock headextra %}
 {% block contentclass %}politician wide-context-col{% endblock %}
-{% block contentdiv %} itemscope itemtype="http://schema.org/Person"{% endblock %}
 {% block pagetitle %}{{ pol }}{% if member.current %}, {% blocktrans with party=member.party.short_name riding=member.riding.name mp=pol|mp_title %}{{ party }} {{ mp }} for {{ riding }}{% endblocktrans %}{% endif %}{% endblock %}
 {% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> {% if not member.current %}<li><a href="{% url "former_mps" %}">{% trans "Former" %}</a></li> <li><a href="{% url "former_mps" %}#{{ member.riding.province }}">{% else %}<li><a href="{% url "politicians" %}#{{ member.riding.province }}">{% endif %}{{ member.riding.province|expand_province }}</a></li> <li>{{ pol.name}}</li>{% endblock %}
 
 {% block pageheading_override %}
-<div class="row align-right">
-    <div class="main-col pageheader"><h1 class="pol_name" itemprop="name">{{ pol.name }}</h1></div>
+<div class="row politician-header" itemscope itemtype="http://schema.org/Person">
+    <div class="context-col">{% if pol.headshot %}
+        <div class="headshot"><img class="headshot" src="{{ pol.headshot.url }}" itemprop="image" alt=""></div>
+    {% endif %}</div>
+    <div class="main-col politician-id">
+        <h1 class="pol_name" itemprop="name">{{ pol.name }}</h1>
+        {% if member %}
+            <p class="politician-post">{% if not member.current %}{% blocktrans with end=member.end_date|date:"F Y" %}Last in Parliament {{ end }}, as{% endblocktrans %} {% endif %}<span class="tag partytag_{{ member.party.slug|lower }}" itemprop="affiliation" itemscope itemtype="http://schema.org/Organization"><span itemprop="name">{{ member.party.short_name }}</span></span> <span {% if member.current %} itemprop="jobTitle"{% endif %}>{% blocktrans with riding=member.riding mp=pol|mp_title %}{{ mp }} for {{ riding }}{% endblocktrans %}</span></p>
+        {% endif %}
+        {% with pol.latest_candidate as candidate %}{% if candidate %}
+            <p>{% with hisher=pol|hisher:"f"|lower year=candidate.election.date|date:"Y" percent=candidate.votepercent|floatformat:"0" %}{% if candidate.elected %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% else %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% endif %}{% endwith %}</p>
+        {% endif %}{% endwith %}
+        <div class="politician-search">
+            {% include "search/searchbox.inc" with placeholder=search_placeholder prepend_filter="MP" prepend_value=pol.identifier %}
+        </div>
+    </div>
 </div>
 {% endblock %}
 
 {% block content %}
 <div class="row">
 <div class="context-col">
-    {% if pol.headshot %}
-        <div class="headshot"><img class="headshot" src="{{ pol.headshot.url }}" itemprop="image" alt=""><span>{% trans "House of Commons photo" %}</span></div>
-    {% endif %}
     {% if member.current %}
         <h3>{% blocktrans with name=pol.name_given %}Track {{ name }}{% endblocktrans %}</h3>
         <ul class="bulleted">
@@ -69,16 +79,6 @@
     {% endwith %}
 </div>
 <div class="main-col">
-    {% if member %}
-        <h2>{% if not member.current %}{% blocktrans with end=member.end_date|date:"F Y" %}Last in Parliament {{ end }}, as{% endblocktrans %} {% endif %}<span itemprop="affiliation" itemscope itemtype="http://schema.org/Organization"><span itemprop="name">{{ member.party.short_name }}</span></span> <span {% if member.current %} itemprop="jobTitle"{% endif %}>{% blocktrans with riding=member.riding mp=pol|mp_title %}{{ mp }} for {{ riding }}{% endblocktrans %}</span></h2>
-    {% endif %}
-
-    {% with pol.latest_candidate as candidate %}{% if candidate %}
-        <p>{% with hisher=pol|hisher:"f"|lower year=candidate.election.date|date:"Y" percent=candidate.votepercent|floatformat:"0" %}{% if candidate.elected %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Won</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% else %}{% if candidate.election.byelection %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, a byelection in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% else %}{% blocktrans %}<strong>Lost</strong> {{ hisher }} last election, in {{ year }}, with {{ percent }}% of the vote.{% endblocktrans %}{% endif %}{% endif %}{% endwith %}</p>
-    {% endif %}{% endwith %}
-
-    {% include "search/searchbox.inc" with placeholder=search_placeholder prepend_filter="MP" prepend_value=pol.identifier %}
-
     <div class="wordcloud"></div>
 
     {% if not show_statements %}

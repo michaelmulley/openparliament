@@ -4,6 +4,8 @@
 
 {% block breadcrumbs %}<li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li> <li><a href="{% url "politicians" %}#{{ pol.current_member.riding.province }}">{{ pol.current_member.riding.province|expand_province }}</a></li> <li><a href="{{ pol.get_absolute_url }}">{{ pol.name}}</a></li> <li>{% trans "Contact" %}</li>{% endblock %}
 
+{% block contentclass %}wide-context-col{% endblock %}
+
 {% block content %}
 <div class="row">
 	<div class="context-col"><h2>{% trans "Rules of Engagement" %}</h2></div>

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block pagetitle %}{% if pagetitle %}{{ pagetitle }}{% else %}{{ title }}{% endif %}{% endblock pagetitle %} | {% trans "openparliament.ca" %}</title>
   <link rel="icon" type="image/png" href="{{ STATIC_URL }}images/favicon.png">
+  <link rel="preload" href="{% static 'fonts/commissioner-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 
   {% compress css %}
     <link rel="stylesheet" type="text/x-scss" href="{% static 'scss/openparliament.scss' %}">
@@ -47,6 +48,7 @@
 </head>
 <body class="{% if fr %}fr{% else %}en{% endif %} {% block bodyclass %}{% endblock %}">
 
+<header class="site-header">
 <div class="navbar" id="navbar">
   <div class="row align-middle">
     <div class="logo-col">
@@ -59,7 +61,6 @@
     <li {% block navlinks_debates %}{% endblock %}><a href="{% url "debates" %}">{% trans "Debates" %}</a></li>
     <li {% block navlinks_committees %}{% endblock %}><a href="{% url "committee_list" %}">{% trans "Committees" %}</a></li>
     <li {% block navlinks_about %}{% endblock %}><a href="/about/">{% trans "About" %}</a></li>
-    <li {% block navlinks_labs %}{% endblock %}><a href="/labs/">{% trans "Labs" %}</a></li>
       </ul>
     </div>
     <div class="button-col">
@@ -79,17 +80,28 @@
 
 <div class="navbar-search" id="navbar-search" style="display: none">
   <div class="row columns small-12">
-    <form action="{% url 'search' %}" method="GET">
-    <div class="input-group">
-      <input type="text" class="input-group-field" name="q" placeholder="{% trans 'Enter a word, name, or postal code' %}">
-      <div class="input-group-button">
-        <button type="submit" class="button">{% trans "Search" %}</button>
-      </div>
-    </div>
-    </form>
+    {% trans 'Enter a word, name, or postal code' as navbar_search_placeholder %}
+    {% include "search/searchbox.inc" with placeholder=navbar_search_placeholder %}
   </div>
 </div>
 
+{% block titleband %}
+<div class="titleband">
+  <div class="row"><div class="columns small-12">
+    {% block breadcrumbs_nav %}
+    <nav aria-label="{% trans 'You are here:' %}" role="navigation">
+      <ul class="breadcrumbs{% block breadcrumbs_class %}{% endblock %}">{% block breadcrumbs_all %}
+        <li><a href="/">{% trans "Home" %}</a></li>
+        {% block breadcrumbs %}{% endblock %}{% endblock breadcrumbs_all %}
+      </ul>
+    </nav>
+    {% endblock breadcrumbs_nav %}
+    {% block pageheading_override %}<h1>{% block pageheading %}{{ title }}{% endblock pageheading %}</h1>{% endblock pageheading_override %}
+    {% block pageheading_extra %}{% endblock %}
+  </div></div>
+</div>
+{% endblock titleband %}
+</header>
 
 <div id="notifications">
   {% block notifications %}{# e.g. <div class="top-notification success"><div class="row columns">Hello!</div></div> #}{% endblock %}{% if fr %}<div class="top-notification warning"><div class="row columns">Ceci est un site <strong>expérimental</strong> et <strong>incomplet</strong>. Voir <a href="https://openparliament.ca/">openparliament.ca</a>, en anglais, pour un site plus fiable.</div></div>{% endif %}
@@ -99,38 +111,40 @@
 
 <div class="content {% block contentclass %}{% endblock %}" {% block contentdiv %}{% endblock %}>
 
-  <nav aria-label="{% trans 'You are here:' %}" role="navigation" class="row">
-    <ul class="breadcrumbs small-12 columns">{% block breadcrumbs_all %}
-      <li><a href="/">{% trans "Home" %}</a></li>
-      {% block breadcrumbs %}{% endblock %}{% endblock breadcrumbs_all %}
-    </ul>
-  </nav>
-
-  {% block pageheading_override %}<div class="row align-right"><div class="pageheader main-col"><h1>{% block pageheading %}{{ title }}{% endblock pageheading %}</h1></div></div>{% endblock pageheading_override %}
-
   {% block content %}{% endblock %}
 
 </div>
 
 <footer>
-  <div class="blurb-col">{% block footer_text %}<p><strong>{% trans "This is not a government site." %}</strong><br> {% trans "Not even sort of." %}</p>{% endblock footer_text %}</div>
-  <div class="links-col">
-    <strong>{% trans "Words" %}</strong><br>
-    <a href="{% url "debates" %}">{% trans "Debates" %}</a> ({% trans "Hansard" %})<br>
-    <a href="{% url "committee_list" %}">{% trans "Committees" %}</a><br>
-    <a href="{% url "search" %}">{% trans "Search" %}</a><br>
-    <a href="{% url "alerts_list" %}">{% trans "Alerts" %}</a>
-  </div>
-  <div class="links-col">
-    <strong>{% trans "Laws" %}</strong><br>
-    <a href="{% url "bills" %}">{% trans "Bills" %}</a><br>
-    <a href="{% url "votes" %}">{% trans "Votes" %}</a>
-  </div>
-  <div class="links-col">
-    <strong>{% trans "More" %}</strong><br>
-    <a href="/about/#contact">{% trans "Feedback / Contact" %}</a><br>
-    <a href="/labs/haiku/">{% trans "Haiku" %}</a><br>
-    <a href="/api/">{% trans "Developers" %}</a> {% if request.apibrowser_url %}(<a href="{{ request.apibrowser_url }}" rel="nofollow">JSON</a>){% endif %}
+  <div class="footer-row">
+    <div class="blurb-col">
+      {% block footer_text %}<p><strong>{% trans "This is not a government site." %}</strong><br> {% trans "Not even sort of." %}</p>{% endblock footer_text %}
+    </div>
+    <div class="links-col">
+      <h2>{% trans "Words" %}</h2>
+      <ul>
+        <li><a href="{% url "debates" %}">{% trans "Debates" %}</a> ({% trans "Hansard" %})</li>
+        <li><a href="{% url "committee_list" %}">{% trans "Committees" %}</a></li>
+        <li><a href="{% url "search" %}">{% trans "Search" %}</a></li>
+        <li><a href="{% url "alerts_list" %}">{% trans "Alerts" %}</a></li>
+      </ul>
+    </div>
+    <div class="links-col laws">
+      <h2>{% trans "Laws" %}</h2>
+      <ul>
+        <li><a href="{% url "bills" %}">{% trans "Bills" %}</a></li>
+        <li><a href="{% url "votes" %}">{% trans "Votes" %}</a></li>
+      </ul>
+    </div>
+    <div class="links-col">
+      <h2>{% trans "More" %}</h2>
+      <ul>
+        <li><a href="{% url "politicians" %}">{% trans "MPs" %}</a></li>
+        <li><a href="/about/">{% trans "About / Feedback" %}</a></li>
+        <li><a href="/labs/haiku/">{% trans "Haiku" %}</a></li>
+        <li><a href="/api/">{% trans "Developers" %}</a>{% if request.apibrowser_url %} (<a href="{{ request.apibrowser_url }}" rel="nofollow">JSON</a>){% endif %}</li>
+      </ul>
+    </div>
   </div>
 </footer>
 
