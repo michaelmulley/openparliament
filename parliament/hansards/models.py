@@ -217,8 +217,8 @@ class Document(models.Model):
             if st[3]:
                 who = st[3]
             else:
-                who = parsetools.r_parens.sub('', st[0])
-                who = re.sub(r'^\s*\S+\s+', '', who).strip() # strip honorific
+                who = parsetools.r_parens.sub('', st[0]).strip()
+                who = parsetools.r_name_title.sub('', who).strip()
             if who not in speakers:
                 info = {
                     'slug': st[2],

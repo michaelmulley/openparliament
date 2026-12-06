@@ -6,6 +6,19 @@ r_honorific = re.compile(r'^(Mr\.?|Mrs\.?|Ms\.?|Miss\.?|Hon\.?|Right Hon\.|The|A
 r_notamember = re.compile(r'^(The|A|Some|Acting|Santa|One|Assistant|An\.?|Le|La|Une|Des|Voices)\s')
 r_mister = re.compile(r'^(Mr|Mrs|Ms|Miss|Hon|Right Hon|M|Mme)\.?\s+')
 r_parens = re.compile(r'\s*\(.+\)\s*$')
+# Titles before a person's name, as in "Dr. Jane Smith" or "LGen Jane Smith", in
+# English and French: courtesy, academic and religious titles; military and RCMP
+# ranks; and other roles that witnesses appear under. ("Cam", the French rear
+# admiral, is left out: in English it's usually a first name.)
+r_name_title = re.compile(r"""^(?:
+    Mr|Mrs|Ms|Miss|M|Mme|Mlle|Me|Dr|Dre|Prof|Professor|Hon|L.hon|Right\sHon|Le\strès\shon|
+    H\.E|S\.E|S\.Em|Rev|Rév|Father|Sister|
+    Gen|Gén|LGen|Lgén|MGen|Mgén|BGen|Bgén|Col|Colonel|LCol|Lcol|Maj|Capt|Lt|LCdr|Cmdre|
+    Adm|VAdm|Vam|RAdm|CPO\s\d|PM\s\d|Sgt|S/Sgt|Serg|Sgt-dét|S\.é\.-m|Cpl|MCpl|Sdt|
+    Commr|D/Commr|A/Commr|D/Comm|Comm|S\.-comm|S/comm|Supt|C/Supt|S/Supt|Surint|
+    Insp|S/Insp|Inspector|Insp-dét|Dét|Cst|C/Cst|
+    Chief|D/Chief|Grand\sChief|Chef|Grand\s[Cc]hef|Senator|Judge
+    )\.?\s+""", re.VERBOSE)
 
 def time(hour, minute):
     if hour >= 24:

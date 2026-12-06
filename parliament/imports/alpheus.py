@@ -11,6 +11,9 @@ from xml.sax.saxutils import quoteattr
 from lxml import etree
 
 import logging
+
+from parliament.core.parsetools import r_name_title
+
 logger = logging.getLogger(__name__)
 
 __all__ = ['parse_bytes']
@@ -73,9 +76,10 @@ def escape(s):
 
 _r_housemet = re.compile(r'^\s*(?P<text>The\s+House\s+met\s+at|La\s+séance\s+est\s+ouverte\s+à)\s+(?P<number>\d[\d:\.]*)\s*(?P<ampm>[ap]\.m\.|)', re.I | re.UNICODE)
 _r_person_label = re.compile(r'^(Mr\.?\s|Mrs\.?\s|Ms\.?\s|Miss\.?s\|Hon\.?\s|Right\sHon\.\s|The\sSpeaker|Le\sprésident|The\sChair|The\sDeputy|The\sActing|An\s[hH]on\.?\s|Une\svoix|Des\svoix|Some\s[hH]on\.\s|M\.\s|Acting\s|L.hon\.?\s|Le\strès\s|Assistant\s|Mme\.?\s|Mlle\.?\s|Dr\.?\s)', re.UNICODE)
-_r_honorific = re.compile(r'^(Mr\.?\s|Mrs\.?\s|Ms\.?\s|Miss\.?\s|Hon\.?\s|Right\sHon\.\s|M\.\s|L.hon\.?\s|Mme\.?\s|Mlle\.?\s|Dr\.?\s)', re.UNICODE)
 _r_parens = re.compile(r'\s*\(.+\)\s*')
 _r_indeterminate = re.compile(r'^(An?|Une)\s')
+# A label for a role or unnamed speakers, e.g. "Some hon. members", "Le président", "Des voix"
+_r_generic_speaker = re.compile(r'^(The|Some|An?|Un|Une|Des|Hon\.?\s+members|Voices|(Le|La)(?!\s+très\s))(\s|$)')
 _r_bill_stage = re.compile(r'\s*(?:Projet de loi|Bill)\s+(?P<cs>[CS]).(?P<number_only>\d+)[,:\-\.\s]+(?P<stage>.+)', re.I)
 BILL_STAGES = [
     ('first reading', '1'),
@@ -127,7 +131,7 @@ def _time_to_datetime(hour, minute, date):
         )
         
 def _strip_person_name(n):
-    return _r_honorific.sub('', _r_parens.sub('', _tame_whitespace(n))).strip()
+    return r_name_title.sub('', _r_parens.sub('', _tame_whitespace(n))).strip()
         
 class AlpheusError(Exception):
     pass
@@ -409,10 +413,11 @@ class ParseHandler(object):
                 if (hoc_id != self.main_statement_speaker[0]
                   and (not _letters_only(self.main_statement_speaker[1]).startswith(
                   _letters_only(person_attribution)))
-                  and not _r_honorific.search(person_attribution)):
+                  and _r_generic_speaker.search(person_attribution)):
                   # If we're not switching back to the main speaker,
                   # and this is an interjection from a generic role -- e.g. Des voix --
                   # save a flag to switch back on the next line.
+                  # (Names need not have a title: the House stopped using them in 2025.)
                     self.one_liner = (True, el.getparent())
                 else:
                     self.one_liner = None
