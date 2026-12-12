@@ -130,6 +130,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.middleware.cache.UpdateCacheMiddleware',
+    'parliament.core.middleware.sentry_js_country_middleware',
     'django.middleware.common.CommonMiddleware',
     'parliament.accounts.middleware.AuthenticatedEmailMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',

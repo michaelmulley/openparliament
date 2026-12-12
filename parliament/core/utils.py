@@ -120,7 +120,7 @@ def settings_context(request):
         'fr': settings.LANGUAGE_CODE.startswith('fr'),
         'GOOGLE_CLIENT_ID': getattr(settings, 'GOOGLE_CLIENT_ID', None),
         'GOOGLE_ANALYTICS_ID': getattr(settings, 'GOOGLE_ANALYTICS_ID', None),        
-        'SENTRY_JS_ID': getattr(settings, 'SENTRY_JS_ID', None),
+        'SENTRY_JS_ID': getattr(settings, 'SENTRY_JS_ID', None) if request.load_sentry_js else None,
         'SENTRY_JS_OPTIONS': getattr(settings, 'SENTRY_JS_OPTIONS', None),
         'GLOBAL_BANNER': getattr(settings, 'PARLIAMENT_GLOBAL_BANNER', None),
     }

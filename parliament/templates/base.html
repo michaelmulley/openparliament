@@ -12,15 +12,28 @@
     <link rel="stylesheet" type="text/x-scss" href="{% static 'scss/openparliament.scss' %}">
   {% endcompress %}
   {% if SENTRY_JS_ID %}
-    {% if SENTRY_JS_OPTIONS %}
-    <script>
+  <script>
     window.sentryOnLoad = function () {
-      Sentry.init({
-          {{ SENTRY_JS_OPTIONS|safe }}
-      });
+      var options = {
+          {{ SENTRY_JS_OPTIONS|default:""|safe }}
+      };
+      options.ignoreErrors = [
+        'Script error.',
+        'Failed to fetch',
+        'Non-Error promise rejection captured with value: Object Not Found Matching'
+      ];
+      options.beforeSend = function (event) {
+        // If jQuery or the translation catalog didn't load, every error on the
+        // page is a consequence of that; in practice it's crawlers that don't
+        // load page resources.
+        if (typeof window.jQuery === 'undefined' || typeof window.gettext === 'undefined') {
+          return null;
+        }
+        return event;
+      };
+      Sentry.init(options);
     };
-    </script>
-    {% endif %}
+  </script>
   <script src="https://js.sentry-cdn.com/{{ SENTRY_JS_ID }}.min.js" crossorigin="anonymous"></script>
   {% endif %}
   <script type="text/javascript">
