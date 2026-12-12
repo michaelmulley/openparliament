@@ -28,45 +28,6 @@ wheels = [
 ]
 
 [[package]]
-name = "calmjs"
-version = "3.4.4"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "calmjs-parse" },
-    { name = "calmjs-types" },
-    { name = "setuptools" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4a/3d/4720e9a896b20a453ffdb201126ae250110e2f22a382c49dbca2f179943b/calmjs-3.4.4.zip", hash = "sha256:ef7350898d5131d06b308966fd54ef1d8e1d0872f5a50a23e9ae3c096468b37a", size = 296016, upload-time = "2023-03-07T05:39:57.304Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/e1/f0e700f02edb2ff0d2ed70f58004c0cad2052bfc1f6cf57cb1c2ae308c10/calmjs-3.4.4-py2.py3-none-any.whl", hash = "sha256:22f00c3e6d0607579817d4867f3258f50642ce53a899fa67ab1a608bd17513a4", size = 218383, upload-time = "2023-03-07T05:39:53.847Z" },
-]
-
-[[package]]
-name = "calmjs-parse"
-version = "1.3.4"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "ply" },
-    { name = "setuptools" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/67/d8/e477bffda4c06dc2114d537320f2fd39f00f938bec7d024c052a5f488ebc/calmjs_parse-1.3.4.tar.gz", hash = "sha256:6dd0360d8badacd28bda552a9c56cf5ab474d42156ce6aafa021accd93098366", size = 291507, upload-time = "2025-11-08T05:43:51.695Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/a3/80faf034b345399e9643039dad13683fb6138f50a1e6e16801a3f3b50526/calmjs_parse-1.3.4-py3-none-any.whl", hash = "sha256:1b6364392fb6c115a1618df37aa54490475316b0612557df1793f948e6bcd6b7", size = 297081, upload-time = "2025-11-08T05:37:52.778Z" },
-]
-
-[[package]]
-name = "calmjs-types"
-version = "1.0.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "setuptools" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4e/9c/e54779442314ed55a20cf1f1bf284fac13979c7f270a6128688d16ede828/calmjs.types-1.0.1.zip", hash = "sha256:106598bfd9b1dd13eab3d767079b7706ede18ae8cbdb2fd7c7230fec99238c04", size = 9223, upload-time = "2020-01-18T04:04:58.481Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/08/77564d39e3a6d2450908b136251e21352da97d37d96a1fa8af2e87c21e53/calmjs.types-1.0.1-py2.py3-none-any.whl", hash = "sha256:806ebc4a5ccf546db0cb86ed2c5590f1f4233fc50254ca9651b182b51f89a669", size = 5221, upload-time = "2020-01-18T04:04:56.679Z" },
-]
-
-[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -293,6 +254,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/bd/a2/480cd2df8031c30afe0d67b0a5e6299ced20f2e65135a3c160c4031d7052/django_recaptcha-4.1.0.tar.gz", hash = "sha256:73097b958733f65b729d4e4630c51fc2bf147aca6f026017d18898dfc25cb4c5", size = 28676, upload-time = "2025-03-28T13:52:26.589Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8b/e7/0765f98e4953e26573512284995648c439b0eb252877b655683d28c90be2/django_recaptcha-4.1.0-py3-none-any.whl", hash = "sha256:463aa65967e973de466b28ce8e8b6abb2faffb1ce0c7faa1bf0e5b041e0497cb", size = 39473, upload-time = "2025-03-28T13:52:24.92Z" },
+]
+
+[[package]]
+name = "django-statici18n"
+version = "2.8.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "django-appconf" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/33/2d/c5e7450c5f9569f08b4ce48ffea5c6d2120649c57f0c3bf23df16b3984e7/django_statici18n-2.8.0.tar.gz", hash = "sha256:0b5d99e5e6a2f6ef6c02103eb8751a0182ec7e24d5b7ea823fe41fa088798d30", size = 8015, upload-time = "2026-09-02T17:17:51.911Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/12/129f6c0fcc4e45dbce5b409f90006f9d24a8000ca78886a735be630cd62a/django_statici18n-2.8.0-py2.py3-none-any.whl", hash = "sha256:e0ceb493d54e784bf58103d2e806df7d26fcdced088c25309c514ffb8f2c6e23", size = 9363, upload-time = "2026-09-02T17:18:01.991Z" },
 ]
 
 [[package]]
@@ -684,6 +658,7 @@ dependencies = [
     { name = "django-extensions" },
     { name = "django-libsass" },
     { name = "django-recaptcha" },
+    { name = "django-statici18n" },
     { name = "elasticsearch" },
     { name = "jinja2" },
     { name = "lxml" },
@@ -700,7 +675,6 @@ dependencies = [
 
 [package.optional-dependencies]
 production = [
-    { name = "calmjs" },
     { name = "gunicorn", extra = ["gevent"] },
     { name = "hiredis" },
     { name = "redis" },
@@ -709,7 +683,6 @@ production = [
 
 [package.metadata]
 requires-dist = [
-    { name = "calmjs", marker = "extra == 'production'" },
     { name = "cssselect" },
     { name = "dj-database-url" },
     { name = "django", specifier = ">=6.1,<6.2" },
@@ -717,6 +690,7 @@ requires-dist = [
     { name = "django-extensions" },
     { name = "django-libsass" },
     { name = "django-recaptcha" },
+    { name = "django-statici18n" },
     { name = "elasticsearch", specifier = ">=9,<10" },
     { name = "gunicorn", extras = ["gevent"], marker = "extra == 'production'" },
     { name = "hiredis", marker = "extra == 'production'" },
@@ -793,15 +767,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/fc/96/d6b82e8b8c06ad143b66b12e0b31051e4bf489b4fabca1f390a14fe1ebde/pillow-13.0.0-cp315-cp315t-win32.whl", hash = "sha256:c50c80e3591e5cf9a8dfa6007d4f10732f02e32263850999286e56ccd650cfb2", size = 6517200, upload-time = "2026-10-16T22:17:42.886Z" },
     { url = "https://files.pythonhosted.org/packages/60/d4/0062e6005e9b270b165015aafd343364ac378ec5a685431ea42baad33357/pillow-13.0.0-cp315-cp315t-win_amd64.whl", hash = "sha256:adb3c2124c68e480f4632d06cb7caa3b48a51678475f483b4edb1c6dee29ea43", size = 7287488, upload-time = "2026-10-16T22:17:45.56Z" },
     { url = "https://files.pythonhosted.org/packages/e4/81/b8eb349746be7bce47dd95337c6634e84910af91b59aaa9159c034c614fa/pillow-13.0.0-cp315-cp315t-win_arm64.whl", hash = "sha256:4a25756244bdcce3b50580baadf320fa48297f0eeb8e114ba64139a40d4d0fc8", size = 2698073, upload-time = "2026-10-16T22:17:47.556Z" },
-]
-
-[[package]]
-name = "ply"
-version = "3.11"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e5/69/882ee5c9d017149285cab114ebeab373308ef0f874fcdac9beb90e0ac4da/ply-3.11.tar.gz", hash = "sha256:00c7c1aaa88358b9c765b6d3000c6eec0ba42abca5351b095321aef446081da3", size = 159130, upload-time = "2018-02-15T19:01:31.097Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/58/35da89ee790598a0700ea49b2a66594140f44dec458c07e8e3d4979137fc/ply-3.11-py2.py3-none-any.whl", hash = "sha256:096f9b8350b65ebd2fd1346b12452efe5b9607f7482813ffca50c22722a807ce", size = 49567, upload-time = "2018-02-15T19:01:27.172Z" },
 ]
 
 [[package]]
@@ -971,15 +936,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9a/e7/c504a4bd2d95df2e0ab73714a9161ff1cf6ff1486922685e5f46dfd9eba8/sentry_sdk-2.68.1.tar.gz", hash = "sha256:6a97895230b04bc35d4d8d2e51e3b9e21902dfb0086ccf1f131a80c15c7b997a", size = 1019262, upload-time = "2026-08-24T13:09:38.108Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2b/28/465ad9382be98f2172e691f5836cf87f936773913ad7ab85ba1ba1d6706e/sentry_sdk-2.68.1-py3-none-any.whl", hash = "sha256:775b78871783a0ffd758276ad01b3bb2b1ebcdad8f9d2f0a7723f76b73c99b65", size = 520851, upload-time = "2026-08-24T13:09:36.186Z" },
-]
-
-[[package]]
-name = "setuptools"
-version = "84.2.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc", size = 1230289, upload-time = "2026-10-20T19:01:37.742Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2", size = 876263, upload-time = "2026-10-20T19:01:35.678Z" },
 ]
 
 [[package]]

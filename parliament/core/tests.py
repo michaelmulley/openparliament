@@ -3,8 +3,10 @@ import datetime
 import gettext
 import os
 import re
+import tempfile
 
 from django.conf import settings
+from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 from django.utils import translation
 
@@ -122,6 +124,17 @@ class FrenchTranslationTest(SimpleTestCase):
                 mo_catalog = gettext.GNUTranslations(f)._catalog
             mo_catalog.pop('')  # header
             self.assertEqual(self._po_catalog(po_path)[0], mo_catalog, "Run compilemessages: " + po_path)
+
+    def test_js_catalogs_compiled_from_current_mo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with translation.override('en'):  # the command changes the active language
+                call_command('compilejsi18n', outputdir=tmp, verbosity=0)
+            for lang, _ in settings.LANGUAGES:
+                path = os.path.join(lang, 'djangojs.js')
+                with open(os.path.join(tmp, path), encoding='utf-8') as f:
+                    current = f.read()
+                with open(os.path.join(settings.STATICI18N_ROOT, 'jsi18n', path), encoding='utf-8') as f:
+                    self.assertEqual(f.read(), current, "Run compilemessages: jsi18n/" + path)
 
     def test_format_modules_match(self):
         names = lambda m: {n for n in dir(m) if n.isupper()}

@@ -23,6 +23,7 @@ USE_TZ = False
 # Language code for this installation.
 # MUST BE either 'en' or 'fr'
 LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English'), ('fr', 'Français')]
 
 # The site for each language
 PARLIAMENT_SITE_URLS = {
@@ -73,16 +74,11 @@ COMPRESS_PRECOMPILERS = (
     # ('es6', 'cat {infile} | ./node_modules/.bin/babel --presets es2015 > {outfile}'),
 )
 # COMPRESS_CACHEABLE_PRECOMPILERS = ['es6']
-COMPRESS_FILTERS = {
-    'css': [
-        'compressor.filters.css_default.CssAbsoluteFilter',
-        'compressor.filters.cssmin.rCSSMinFilter'
-    ], 
-    'js': [
-         'compressor.filters.jsmin.CalmjsFilter' # the rjsmin filter conflicts with some vendor js
-    ]
-}
+COMPRESS_OFFLINE_CONTEXT = [{'STATIC_URL': STATIC_URL, 'fr': fr} for fr in (False, True)]
 COMPRESS_ROOT = os.path.realpath(os.path.join(PROJ_ROOT, '..', '..', 'frontend_bundles'))
+
+STATICI18N_ROOT = STATICFILES_DIRS[0]
+STATICI18N_PACKAGES = 'parliament.core'
 
 PARLIAMENT_LANGUAGE_MODEL_PATH = os.path.realpath(os.path.join(PROJ_ROOT, '..', '..', 'language_models'))
 PARLIAMENT_GENERATE_TEXT_ANALYSIS = False
@@ -161,6 +157,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'compressor',
     'django_recaptcha',
+    'statici18n',
     'parliament.core',
     'parliament.accounts',
     'parliament.hansards',
