@@ -292,9 +292,8 @@ OP.wordcloud.calculate = function(words, opts) {
 
 OP.wordcloud.drawSVG = function(words, opts) {
 	// Canvas measurements require the web font to be loaded.
-	document.fonts.load('700 32px Commissioner').finally(function() {
-		OP.wordcloud._drawSVG(words, opts);
-	});
+	var draw = function() { OP.wordcloud._drawSVG(words, opts); };
+	document.fonts.load('700 32px Commissioner').then(draw, draw);
 };
 
 OP.wordcloud._drawSVG = function(words, opts) {

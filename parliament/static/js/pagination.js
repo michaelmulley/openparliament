@@ -38,8 +38,11 @@ $(function() {
         last_navigated_url = url;
         var $paginated = $('#paginated');
         $paginated.find('.pagination').addClass('loading');
-        $paginated.load(url + (url.indexOf('?') === -1 ? '?' : '&') + 'partial=1',
-            '', function() {
+        $.get(url + (url.indexOf('?') === -1 ? '?' : '&') + 'partial=1').done(function(html) {
+            // Ignore responses to navigations that a later click has superseded.
+            if (url === last_navigated_url) $paginated.html(html);
+        }).always(function() {
+            if (url !== last_navigated_url) return;
             $paginated.css({opacity: 1.0});
             $(document).trigger('contentLoad');
             var scrollDown = Boolean($(document).scrollTop() > $paginated.offset().top);
@@ -59,7 +62,10 @@ $(function() {
             }
             
             if (scrollDown) {
-                $('html,body').animate({scrollTop: $('.pagination').offset().top - 15});
+                // The single-page view has no paginator; fall back to the top of the content.
+                var $pagination = $('.pagination');
+                var $scrollTarget = $pagination.length ? $pagination : $paginated;
+                $('html,body').animate({scrollTop: $scrollTarget.offset().top - 15});
             }
         });
 
