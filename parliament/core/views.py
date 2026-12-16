@@ -95,7 +95,7 @@ def flatpage_response(request, title, message):
 class SiteNewsFeed(Feed):
     
     title = "openparliament.ca: Site news"
-    link = "http://openparliament.ca/"
+    link = "https://openparliament.ca/"
     description = "Announcements about the openparliament.ca site"
     
     def items(self):
@@ -108,7 +108,7 @@ class SiteNewsFeed(Feed):
         return markdown(item.text)
         
     def item_link(self):
-        return 'http://openparliament.ca/'
+        return 'https://openparliament.ca/'
         
     def item_guid(self, item):
         return str(item.id)

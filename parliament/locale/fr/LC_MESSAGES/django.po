@@ -577,9 +577,9 @@ msgstr "Code postal introuvable"
 
 #: parliament/search/views.py:118
 msgid ""
-"We’re having trouble figuring out where that postcode is. Try asking <a href=\"http://elections.ca/\">Elections Canada</a> who your MP is."
+"We’re having trouble figuring out where that postcode is. Try asking <a href=\"https://elections.ca/\">Elections Canada</a> who your MP is."
 msgstr ""
-"Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"http://elections.ca/\">Élections Canada</a> qui est votre député."
+"Nous n’arrivons pas à situer ce code postal. Demandez à <a href=\"https://elections.ca/\">Élections Canada</a> qui est votre député."
 
 #: parliament/search/views.py:124
 msgid "Ain’t nobody lookin’ out for you"

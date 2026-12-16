@@ -251,7 +251,7 @@ class PoliticianStatementFeed(Feed):
         return "%s in the House of Commons" % pol.name
 
     def link(self, pol):
-        return "http://openparliament.ca" + pol.get_absolute_url()
+        return "https://openparliament.ca" + pol.get_absolute_url()
 
     def description(self, pol):
         return "Statements by %s in the House of Commons, from openparliament.ca." % pol.name
@@ -288,7 +288,7 @@ class PoliticianActivityFeed(Feed):
         return pol.name
 
     def link(self, pol):
-        return "http://openparliament.ca" + pol.get_absolute_url()
+        return "https://openparliament.ca" + pol.get_absolute_url()
 
     def description(self, pol):
         return "Recent news about %s, from openparliament.ca." % pol.name

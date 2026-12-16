@@ -352,7 +352,7 @@ class BillFeed(Feed):
         return "Bill %s" % bill.number
 
     def link(self, bill):
-        return "http://openparliament.ca" + bill.get_absolute_url()
+        return "https://openparliament.ca" + bill.get_absolute_url()
 
     def description(self, bill):
         return "From openparliament.ca, speeches about Bill %s, %s" % (bill.number, bill.name)

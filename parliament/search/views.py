@@ -116,7 +116,7 @@ def try_postcode_first(request):
     if not riding:
         return flatpage_response(request, _("Can’t find that postcode"),
             mark_safe(_('We’re having trouble figuring out where that postcode is. '
-                'Try asking <a href="http://elections.ca/">Elections Canada</a> who your MP is.')))
+                'Try asking <a href="https://elections.ca/">Elections Canada</a> who your MP is.')))
     try:
         member = ElectedMember.objects.get(end_date__isnull=True, riding=riding)
         return adaptive_redirect(request, member.politician.get_absolute_url())

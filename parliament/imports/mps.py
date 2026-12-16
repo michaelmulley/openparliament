@@ -117,7 +117,7 @@ def update_ridings_from_represent(boundary_set='federal-electoral-districts'):
 
     Riding.objects.filter(current=True).update(current=False)
 
-    base_url = 'http://represent.opennorth.ca/'
+    base_url = 'https://represent.opennorth.ca/'
     riding_list = requests.get(
         urljoin(base_url, f'/boundaries/{boundary_set}/?limit=500')).json()
     riding_urls = [r['url'] for r in riding_list['objects']]

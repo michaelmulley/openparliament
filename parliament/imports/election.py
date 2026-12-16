@@ -13,7 +13,7 @@ class PreliminaryResultsError(Exception):
     pass
 
 @transaction.atomic
-def import_ec_results(election, url="http://enr.elections.ca/DownloadResults.aspx",
+def import_ec_results(election, url="https://enr.elections.ca/DownloadResults.aspx",
         allow_preliminary=False):
     """Import an election from the text format used on enr.elections.ca
     (after the 2011 general election)"""
