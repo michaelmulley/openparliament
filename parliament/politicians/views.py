@@ -143,7 +143,8 @@ class PoliticianView(ModelDetailView):
         if show_statements:
             STATEMENTS_PER_PAGE = 10
             statements = pol.statement_set.filter(
-                procedural=False, document__document_type=Document.DEBATE).order_by('-time', '-sequence')
+                procedural=False, document__document_type=Document.DEBATE).select_related(
+                'document').defer('document__video_data').order_by('-time', '-sequence')
             paginator = Paginator(statements, STATEMENTS_PER_PAGE)
             try:
                 pagenum = int(request.GET.get('page', '1'))

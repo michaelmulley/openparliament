@@ -11,7 +11,7 @@ class PoliticianSitemap(Sitemap):
 class HansardSitemap(Sitemap):
     
     def items(self):
-        return Document.objects.all()
+        return Document.objects.defer('video_data')
         
     def lastmod(self, obj):
         return obj.date

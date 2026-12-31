@@ -15,7 +15,7 @@
 		<h3>{% trans "On Parliament’s site" %}</h3>
 		<div class="share-buttons">
 			<a class="share-button transcript" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5M7.5 12h9M7.5 15.5h9M7.5 19h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>{% trans "Transcript" %}</a>
-			<a class="share-button video" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6l5-3Z"/></svg>{% trans "Video" %}</a>
+			<a class="share-button video" target="_blank" data-player-title="{% trans "Player from Parliament’s site" %}" data-close-label="{% trans "Close video" %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6l5-3Z"/></svg>{% trans "Video" %}</a>
 		</div>
 	</div>
 </div>

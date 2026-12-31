@@ -82,7 +82,8 @@
 
   // Long statement truncation
   .text-col {
-    max-height: $paragraph_lineheight * 25rem;
+    // --video-height is set while a video is open, so it doesn't take space from the text
+    max-height: calc(#{$paragraph_lineheight * 25rem} + var(--video-height, 0px));
     position: relative;
     // Preserve descenders at the clipping boundary.
     overflow: clip;

@@ -135,6 +135,7 @@ def import_document(document: Document, allow_reimport=True, prompt_on_slug_chan
             bill.latest_debate_date = document.date
             bill.save()
 
+    document.video_data = None # The statements may have changed
     document.last_imported = datetime.datetime.now()
     if not (old_statements or document.first_imported):
         document.first_imported = document.last_imported

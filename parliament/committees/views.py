@@ -11,7 +11,8 @@ from django.utils.translation import gettext as _
 from parliament.committees.models import Committee, CommitteeMeeting, CommitteeActivity
 from parliament.core.api import ModelListView, ModelDetailView, APIFilters
 from parliament.core.models import Session
-from parliament.hansards.views import document_view, statement_permalink, statement_ourcommons_redirect
+from parliament.hansards.views import (document_view, statement_permalink,
+    statement_ourcommons_redirect, statement_video_redirect)
 from parliament.hansards.models import Statement, Document
 from parliament.text_analysis.models import TextAnalysis
 from parliament.text_analysis.views import TextAnalysisView
@@ -196,6 +197,10 @@ committee_meeting = CommitteeMeetingView.as_view()
 def evidence_ourcommons_redirect(request, committee_slug, session_id, number, slug):
     meeting = _get_meeting_with_evidence(committee_slug, session_id, number)
     return statement_ourcommons_redirect(meeting.evidence, slug)
+
+def evidence_video_redirect(request, committee_slug, session_id, number, slug):
+    meeting = _get_meeting_with_evidence(committee_slug, session_id, number)
+    return statement_video_redirect(request, meeting.evidence, slug)
 
 class EvidenceAnalysisView(TextAnalysisView):
 

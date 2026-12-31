@@ -140,6 +140,11 @@ class ListingCompressorFinder(staticfiles.finders.BaseStorageFinder):
     storage = CompressorFileStorage
 
 
+def get_video_embed_url(video_id: int) -> str:
+    """The URL of Parliament's embeddable player for a House sitting or committee meeting."""
+    lang = settings.LANGUAGE_CODE[:2]
+    return f'https://www.ourcommons.ca/embed/{lang}/m/{video_id}?ml={lang}&vt=watch'
+
 def is_ajax(request):
     # Duplicates Django's removed request.is_ajax() function
     return 'XMLHttpRequest' in request.headers.get('X-Requested_With', '')

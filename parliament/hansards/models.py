@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from typing import Literal
 
+from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.conf import settings
 from django.urls import reverse
@@ -16,7 +17,7 @@ from django.utils.safestring import mark_safe
 
 from parliament.core.models import Session, ElectedMember, Politician
 from parliament.core import parsetools
-from parliament.core.utils import memoize_property, language_property
+from parliament.core.utils import memoize_property, language_property, get_video_embed_url
 from parliament.activity import utils as activity
 from parliament.search.index import register_search_model
 
@@ -60,6 +61,11 @@ class Document(models.Model):
     most_frequent_word_en = models.CharField(max_length=50, blank=True)
     most_frequent_word_fr = models.CharField(max_length=50, blank=True)
     wordcloud = models.ImageField(upload_to='autoimg/wordcloud', blank=True, null=True)
+
+    video_id = models.IntegerField(blank=True, null=True,
+        help_text="ID of the video on Parliament's site (House debates only).")
+    video_data = models.JSONField(blank=True, null=True, editable=False,
+        help_text="When statements start in the video, and its audio streams. Filled in when first needed.")
 
     downloaded = models.BooleanField(default=False,
         help_text="Has the source data been downloaded?")
@@ -137,6 +143,15 @@ class Document(models.Model):
         elif self.document_type == self.EVIDENCE:
             return self.committeemeeting.evidence_url
         
+    @property
+    def video_embed_url(self):
+        if self.document_type == self.EVIDENCE:
+            try:
+                return self.committeemeeting.video_embed_url
+            except ObjectDoesNotExist:
+                return None
+        return get_video_embed_url(self.video_id) if self.video_id else None
+
     def get_xml_url(self, lang: Literal['en', 'fr']):
         """Returns the URL of the source XML for this document on Parliament's site."""
         if self.xml_source_url:
@@ -393,6 +408,25 @@ class Statement(models.Model):
     def date(self):
         return datetime.date(self.time.year, self.time.month, self.time.day)
     
+    # Deliberately on the fast side: better to start a video too early than too late
+    WORDS_PER_MINUTE = 150
+
+    def estimate_start_time(self) -> datetime.datetime:
+        """Estimates when this statement began, for finding it in a video.
+
+        Transcripts are only timestamped every five minutes or so, and self.time is
+        the last timestamp before the statement. So this adds the time it'd take to say
+        everything between that timestamp and this statement. Written questions and
+        their responses are printed in the transcript, but not said."""
+        siblings = Statement.objects.filter(document=self.document_id)
+        words = siblings.filter(
+            time=self.time, sequence__lt=self.sequence, written_question='').aggregate(
+            words=models.Sum('wordcount'))['words'] or 0
+        estimate = self.time + datetime.timedelta(minutes=words / self.WORDS_PER_MINUTE)
+        next_time = siblings.filter(time__gt=self.time, sequence__gt=self.sequence).aggregate(
+            time=models.Min('time'))['time']
+        return min(estimate, next_time) if next_time else estimate
+
     def generate_url(self):
         self.urlcache = "%s%s/" % (
             self.document.get_absolute_url(),

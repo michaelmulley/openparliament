@@ -14,7 +14,7 @@ class LegacyAPIHansardListView(JSONView):
             'id': h.id,
             'number': h.number,
             'api_url': '/api/hansards/%s/' % h.id
-        } for h in Document.debates.all()]
+        } for h in Document.debates.defer('video_data')]
 
 hansard_list = LegacyAPIHansardListView.as_view()
 

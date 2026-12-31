@@ -1,0 +1,43 @@
+%video-player {
+  display: block;
+  width: 100%;
+  max-width: 854px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.statement-video {
+  max-width: 854px;
+  margin-bottom: $space-m;
+
+  iframe {
+    @extend %video-player;
+  }
+
+  .close-video {
+    display: block;
+    margin: 0 0 $space-xs auto;
+    color: $link_color;
+    cursor: pointer;
+
+    &::before { content: '\00d7\00a0'; }
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.video-embed {
+  margin-bottom: $space-m;
+
+  summary {
+    cursor: pointer;
+    color: $link_color;
+
+    // On the dark title band
+    header & { color: #FFE08A; }
+  }
+
+  iframe {
+    @extend %video-player;
+    margin-top: $space-s;
+  }
+}

@@ -24,6 +24,74 @@
     _addDropdownBodyHandler();
   });
 
+  // The video's audio matches the text: as spoken, or else in the language of the site
+  var _getVideoURL = function($statement) {
+    var status = $statement.attr('data-languagestatus');
+    var asSpoken = status === 'FLOOR' && $statement[0].hasAttribute('data-original-languagestatus');
+    if (status !== 'TRANSLATED' && status !== 'PARTIALLY_TRANSLATED') {
+      // There's nothing to translate here, but there may be in what follows
+      try {
+        asSpoken = asSpoken || window.localStorage.getItem('op_translate') === 'NEVER';
+      }
+      catch (err) {}
+    }
+    return $statement.attr('data-url') + 'video/' + (asSpoken ? '?audio=floor' : '');
+  };
+
+  $('body').on('languageswitch', '.statement', function() {
+    var url = _getVideoURL($(this));
+    $(this).find('.statement-video iframe').each(function() {
+      if (this.getAttribute('src') !== url) this.src = url;
+    });
+  });
+
+  var _videoResizeObserver;
+
+  // Long statements are cut off at a maximum height; add the video's height to that
+  var _makeRoomForVideo = function($player) {
+    var setHeight = function() {
+      $player.closest('.text-col')[0].style.setProperty(
+        '--video-height', Math.ceil($player.outerHeight(true)) + 'px');
+    };
+    setHeight();
+    if (window.ResizeObserver) {
+      _videoResizeObserver = new ResizeObserver(setHeight);
+      _videoResizeObserver.observe($player[0]);
+    }
+  };
+
+  var _closeVideo = function() {
+    if (_videoResizeObserver) {
+      _videoResizeObserver.disconnect();
+      _videoResizeObserver = null;
+    }
+    // Removing the player, rather than hiding it, also stops the sound
+    $('.statement-video').each(function() {
+      $(this).closest('.text-col')[0].style.removeProperty('--video-height');
+      $(this).remove();
+    });
+  };
+
+  $('body').on('click', '.statement-video .close-video', function() {
+    var $sharing = $(this).closest('.statement').find('.sharing-tools');
+    _closeVideo();
+    $sharing.focus();
+  });
+
+  // Opening the full video closes any statement's video, so that two never play at once.
+  // Collapsing the full video doesn't stop it, so reset the player.
+  // (toggle events don't bubble, so this has to capture them)
+  document.addEventListener('toggle', function(e) {
+    if (!$(e.target).is('details.video-embed')) return;
+    if (e.target.open) {
+      _closeVideo();
+    }
+    else {
+      var iframe = e.target.querySelector('iframe');
+      iframe.src = iframe.src;
+    }
+  }, true);
+
   $(document).on('keydown', function(e) {
     if (e.key === 'Escape' && $element && $element.hasClass('is-open')) {
       _closeDropdown();
@@ -81,9 +149,9 @@
         var parlstateurl = $statement.attr('data-url') + 'parl-redirect/';
       }
       $element.find('.parl-links').show().find('.transcript').attr('href', parlstateurl);
-      $element.find('.parl-links .video').attr('href', 
-        'https://www.ourcommons.ca/embed/' + OP.LANG.toLowerCase() + '/i/' + statementid + '?ml='
-        + OP.LANG.toLowerCase() + '&vt=watch');
+      $element.find('.parl-links .video')
+        .toggle($statement[0].hasAttribute('data-has-video'))
+        .attr('href', _getVideoURL($statement));
     }
     else {
       $element.find('.parl-links').hide();
@@ -121,6 +189,21 @@
       var description = _statementDescription();
       OP.utils.openShareWindow('https://bsky.app/intent/compose?'
         + $.param({'text': (description ? description + ' ' : '') + $element.find('.statement-url').val()}));
+    })
+    .on('click', '.video', function(e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // let it open in a new tab
+      e.preventDefault();
+      // One player at a time, so that two videos never play at once
+      _closeVideo();
+      $('details.video-embed').prop('open', false); // the toggle handler stops it
+      var $player = $('<div class="statement-video"><button type="button" class="close-video"></button>'
+        + '<iframe allow="autoplay; fullscreen" allowfullscreen></iframe></div>');
+      $player.find('button').text($(this).attr('data-close-label'));
+      $player.find('iframe').attr({'src': this.getAttribute('href'), 'title': $(this).attr('data-player-title')});
+      $player.insertBefore($statement.find('.text').first());
+      _makeRoomForVideo($player);
+      _closeDropdown();
+      $player.find('button').focus();
     })
     .on('click', '.statement-url-group', function(e) {
       e.preventDefault();
