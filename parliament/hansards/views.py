@@ -1,6 +1,7 @@
 import datetime
 from urllib.parse import urlencode
 
+from django.conf import settings
 from django.core.paginator import Paginator, InvalidPage, EmptyPage
 from django.urls import reverse
 from django.http import HttpResponse, Http404, HttpResponsePermanentRedirect, HttpResponseRedirect
@@ -8,6 +9,7 @@ from django.shortcuts import get_object_or_404
 from django.template import loader
 from django.utils.translation import gettext as _, gettext_lazy
 from django.views.generic.dates import (ArchiveIndexView, YearArchiveView, MonthArchiveView)
+from django.views.decorators.cache import never_cache
 from django.views.decorators.vary import vary_on_headers
 
 from parliament.committees.models import CommitteeMeeting
@@ -16,6 +18,7 @@ from parliament.core.utils import is_ajax
 from parliament.hansards.models import Document, Statement, OldSlugMapping
 from parliament.text_analysis.models import TextAnalysis
 from parliament.text_analysis.views import TextAnalysisView
+from parliament.imports import parlvu
 from .utils import get_hansard_sections_or_summary
 
 def _get_hansard(year, month, day):
@@ -99,7 +102,9 @@ def document_view(request, document, meeting=None, slug=None):
         per_page = 50000
     
     statement_qs = Statement.objects.filter(document=document)\
-        .select_related('member__politician', 'member__riding', 'member__party', 'bill_debated')
+        .select_related('member__politician', 'member__riding', 'member__party', 'bill_debated',
+            'document__committeemeeting')\
+        .defer('document__video_data') # Large, and would be repeated for every statement
     paginator = Paginator(statement_qs, per_page)
 
     highlight_statement_seq = highlight_statement = None
@@ -272,6 +277,23 @@ def statement_ourcommons_redirect(doc, slug):
 def hansard_ourcommons_redirect(request, year, month, day, slug):
     return statement_ourcommons_redirect(_get_hansard(year, month, day), slug)
     
+@never_cache
+def statement_video_redirect(request, doc, slug):
+    """Redirect to Parliament's video player, starting around the time of the statement."""
+    embed_url = doc.video_embed_url
+    if not embed_url:
+        raise Http404
+    statement = _get_statement_by_slug(doc, slug)
+    audio = 'floor' if request.GET.get('audio') == 'floor' else settings.LANGUAGE_CODE[:2]
+    player_url = parlvu.get_player_url(embed_url)
+    if not player_url:
+        return HttpResponseRedirect(embed_url)
+    return HttpResponseRedirect(
+        parlvu.get_statement_player_url(statement, player_url, audio=audio))
+
+def hansard_video_redirect(request, year, month, day, slug):
+    return statement_video_redirect(request, _get_hansard(year, month, day), slug)
+
 def document_cache(request, document_id, language):
     document = get_object_or_404(Document, pk=document_id)
     xml_content = document.get_cached_xml(language)
@@ -303,14 +325,14 @@ class APIArchiveView(ModelListView):
         return self.get_dated_items()[1]
 
 class DebateIndexView(TitleAdder, ArchiveIndexView, APIArchiveView):
-    queryset = Document.debates.all()
+    queryset = Document.debates.defer('video_data')
     date_field = 'date'
     template_name = "hansards/hansard_archive.html"
     page_title = gettext_lazy('The Debates of the House of Commons')
 index = DebateIndexView.as_view()
 
 class DebateYearArchive(TitleAdder, YearArchiveView, APIArchiveView):
-    queryset = Document.debates.all().order_by('date')
+    queryset = Document.debates.defer('video_data').order_by('date')
     date_field = 'date'
     make_object_list = True
     template_name = "hansards/hansard_archive_year.html"
@@ -318,7 +340,7 @@ class DebateYearArchive(TitleAdder, YearArchiveView, APIArchiveView):
 by_year = DebateYearArchive.as_view()
 
 class DebateMonthArchive(TitleAdder, MonthArchiveView, APIArchiveView):
-    queryset = Document.debates.all().order_by('date')
+    queryset = Document.debates.defer('video_data').order_by('date')
     date_field = 'date'
     make_object_list = True
     month_format = "%m"

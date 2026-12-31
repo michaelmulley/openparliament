@@ -63,7 +63,8 @@ class BillDetailView(ModelDetailView):
         bill = get_object_or_404(Bill, session=session_id, number=bill_number)
 
         mentions = Statement.objects.filter(mentioned_bills=bill, document__document_type=Document.DEBATE).order_by(
-            '-time', '-sequence').select_related('member', 'member__politician', 'member__riding', 'member__party')
+            '-time', '-sequence').select_related('member', 'member__politician', 'member__riding', 'member__party',
+            'document__committeemeeting').defer('document__video_data')
         
         debate_stages = {
             r['bill_debate_stage']: r['words']
@@ -113,7 +114,8 @@ class BillDetailView(ModelDetailView):
             if debate_stages.get(stage_code):
                 qs = bill.get_debate_at_stage(stage_code)
                 reading_speeches = qs.select_related(
-                    'member', 'member__politician', 'member__riding', 'member__party')            
+                    'member', 'member__politician', 'member__riding', 'member__party', 'document').defer(
+                    'document__video_data')
                 c['page'] = self._render_page(request, reading_speeches, per_page=per_page)
                 if stage_code in ('2', '3', 'report'):
                     try:

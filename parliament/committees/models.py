@@ -10,7 +10,7 @@ from django.utils.translation import gettext as _
 from parliament.core.models import Session
 from parliament.core.parsetools import slugify
 from parliament.core.templatetags.ours import english_list
-from parliament.core.utils import memoize_property, language_property
+from parliament.core.utils import memoize_property, language_property, get_video_embed_url
 from parliament.hansards.models import Document
 
 class CommitteeManager(models.Manager):
@@ -262,6 +262,12 @@ class CommitteeMeeting(models.Model):
         return 'https://www.ourcommons.ca/webcast/{}/{}/{}'.format(
             self.session.id, self.committee.get_acronym(self.session), self.number)
     
+    @property
+    def video_embed_url(self):
+        if not (self.webcast and self.source_id) or self.future:
+            return None
+        return get_video_embed_url(self.source_id)
+
     @property
     def datetime(self):
         return datetime.datetime.combine(self.date, self.start_time)

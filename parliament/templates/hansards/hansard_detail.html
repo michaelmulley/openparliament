@@ -15,6 +15,7 @@
 {% block pageheading_extra %}
 <p>{% blocktrans trimmed with number=hansard.number session=hansard.session url=hansard.url %}House of Commons Hansard #{{ number }} of the {{ session }}. (The <a href="{{ url }}" data-hoc-doc-url>original version</a> is on Parliament's site.){% endblocktrans %}
 {% with hansard.most_frequent_word as wotd %}{% if wotd %}{% blocktrans trimmed %}The <span class="tipunderline" data-tooltip title="Most frequently spoken word, compared to other recent debates.">word of the day</span> was <strong>{{ wotd }}</strong>.{% endblocktrans %}{% endif %}{% endwith %}</p>
+{% if hansard.video_embed_url %}{% include "video_embed.inc" with url=hansard.video_embed_url only %}{% endif %}
 {% endblock %}
 
 {% block content %}

@@ -152,6 +152,7 @@
     $text.append(new_content);
     statement.setAttribute('data-languagestatus', new_status);
     displayLanguageStatus(statement);
+    $(statement).trigger('languageswitch');
   };
 
   var showLanguagePreferenceButton = function(statement, mode) {

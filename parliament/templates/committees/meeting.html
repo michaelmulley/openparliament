@@ -14,6 +14,7 @@
 	{% endif %}
 	</p>
 	{% if meeting.webcast_url %}<p>{% with url=meeting.webcast_url %}{% if meeting.televised %}{% blocktrans %}A <a href="{{ url }}" target="_blank">video</a> is available from Parliament.{% endblocktrans %}{% else %}{% blocktrans %}A <a href="{{ url }}" target="_blank">recording</a> is available from Parliament.{% endblocktrans %}{% endif %}{% endwith %}</p>{% endif %}
+	{% if meeting.video_embed_url %}{% include "video_embed.inc" with url=meeting.video_embed_url audio=meeting.televised|yesno:",1" only %}{% endif %}
 </div>
 </div>
 

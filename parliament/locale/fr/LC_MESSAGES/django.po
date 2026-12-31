@@ -2373,3 +2373,19 @@ msgstr ""
 msgid "Sorry, there was an error recording your vote. Please try again later."
 msgstr ""
 "Désolé, une erreur est survenue lors de l’enregistrement de votre vote. Veuillez réessayer plus tard."
+
+#: parliament/templates/video_embed.inc:3
+msgid "Play the recording"
+msgstr "Écouter l’enregistrement"
+
+#: parliament/templates/video_embed.inc:3
+msgid "Watch the video"
+msgstr "Regarder la vidéo"
+
+#: parliament/templates/video_embed.inc:4
+msgid "Player from Parliament’s site"
+msgstr "Lecteur du site du Parlement"
+
+#: parliament/templates/hansards/sharing_tools.inc:18
+msgid "Close video"
+msgstr "Fermer la vidéo"

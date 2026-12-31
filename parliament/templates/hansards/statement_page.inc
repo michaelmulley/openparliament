@@ -25,7 +25,7 @@
 	{% with statement.get_absolute_url as statementurl %}
 		<div class="row statement_browser statement transcript{% if forloop.first %} first{% endif %}{% if highlight_statement == statement %} highlighted{% endif %}"
 			 {% if highlight_statement == statement %}id="hl"{% else %}id="s{{ statement.slug }}"{% endif %}
-			 data-url="{{ statementurl }}" data-floor="{{ statement.content_floor_if_necessary }}" {% if statement.source_id and statement.source_id.isdigit %}data-hocid="{{ statement.source_id }}"{% endif %}>
+			 data-url="{{ statementurl }}" data-floor="{{ statement.content_floor_if_necessary }}" {% if statement.source_id and statement.source_id.isdigit %}data-hocid="{{ statement.source_id }}"{% endif %}{% if statement.document.video_embed_url %} data-has-video{% endif %}>
 			<div class="text-col{% if not statement.member.politician.headshot_thumbnail %} nophoto{% endif %}{% if not statement.who %} nospeaker{% endif %}">
 				{% if statement.member.politician.headshot_thumbnail %}
 					<a class="headshot" href="{{ statement.member.politician.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{{ statement.member.politician.headshot_thumbnail.url }}" class="headshot_thumb" alt=""></a>
